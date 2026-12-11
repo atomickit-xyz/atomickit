@@ -20,7 +20,9 @@
     "compat": "node scripts/compat.mjs",
     "record-demo": "node scripts/record-demo.mjs",
     "web": "pnpm --filter @onchain-nomad/newl1-web-scanner dev",
-    "web:build": "pnpm --filter @onchain-nomad/newl1-web-scanner build"
+    "web:build": "pnpm --filter @onchain-nomad/newl1-web-scanner build",
+    "rust:vectors": "node packages/sdk/scripts/rust-vectors.mjs",
+    "rust:test": "cd rust && cargo test"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

@@ -1,0 +1,24 @@
+[package]
+name = "newl1"
+version = "0.0.1"
+description = "Unofficial Rust SDK for BNB Chain New L1: 0x76 batch codec, secp256k1 and post-quantum signing"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+default = ["pq"]
+# ML-DSA-44 keygen, signing and verification (FIPS 204).
+pq = ["dep:fips204"]
+
+[dependencies]
+alloy-primitives = { version = "1", default-features = false, features = ["std"] }
+k256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+hkdf = "0.12"
+sha2 = "0.10"
+fips204 = { version = "0.4", optional = true }
+
+[dev-dependencies]
+serde_json = "1"

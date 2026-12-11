@@ -44,3 +44,23 @@ jobs:
       - run: node packages/sdk/scripts/export-vectors.mjs > vectors.json
       - run: python -I scripts/kat/ml_dsa_check.py vectors.json
       - run: node scripts/kat/verify-foreign.mjs vectors.json.foreign.json
+
+  rust:
+    # Rust port: tests against vectors exported from the TypeScript SDK, and checks the vectors are current.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm rust:vectors
+      - run: git diff --exit-code rust/newl1/tests/vectors
+      - working-directory: rust
+        run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo test --no-default-features

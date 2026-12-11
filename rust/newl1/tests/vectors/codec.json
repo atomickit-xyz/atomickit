@@ -1,0 +1,154 @@
+{
+  "keys": {
+    "rootKey": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "accessKey": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "sponsorKey": "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "account": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A"
+  },
+  "cases": [
+    {
+      "name": "single-call",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "0",
+        "gas": "100000",
+        "maxFeePerGas": "2000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "data": "0x1234"
+          }
+        ]
+      },
+      "signPayload": "0x909b728f1c317e9820562305bc3f9cb8285d49ee3668a2c49914aa9d292a4763",
+      "accessKeySignPayload": "0x6090c68931b62086ca522592f86ccf3bcb2ea139c9a0760abfb5cd17923d3680",
+      "rootSigned": "0x76f8778204518080843b9aca008477359400830186a0dad994aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa80821234c08080808080b8414eb5aae632b1b09b23a569f8213ef6373ec5ccdff161ef767089b0e41f50b740245917561ce038d3432accfae464381e5d4439ec370ac4ac6b75912557223f1f00",
+      "accessKeySigned": "0x76f88c8204518080843b9aca008477359400830186a0dad994aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa80821234c08080808080b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2ab7636e992fc88c6a1b3a8023338532bf160d28a7e2af9fde551447546009877063f6fbe771474e13f14d86bea54b2ca6e15b80c6ea0fd95712f4a592548c696d01"
+    },
+    {
+      "name": "two-calls-validity-window",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "7",
+        "gas": "100000",
+        "maxFeePerGas": "2000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "data": "0x1234"
+          },
+          {
+            "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "5"
+          }
+        ],
+        "validAfter": 10,
+        "validBefore": 2000000000
+      },
+      "signPayload": "0x216195c4709ee99c7575548065b36effd950ee16d8c27bae9d847a861d8d9038",
+      "accessKeySignPayload": "0xb1da0dd2a902ee619a7f35ba73bd3cdebc65fda6c0d88ca1dc47e8ef26826d06",
+      "rootSigned": "0x76f8938204518007843b9aca008477359400830186a0f2d994aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa80821234d794bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0580c00a8477359400808080b84163b6ea8652b26f7bc66f37b6fdf5321dd27e9a7c15e759c0d58729c02aecec7c60b33ed921d02447b12e0dacb4c2d8abce255cb756cf45fb37a38a9f96704d3901",
+      "accessKeySigned": "0x76f8a88204518007843b9aca008477359400830186a0f2d994aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa80821234d794bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb0580c00a8477359400808080b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2a99c519d762db188f1659faaafad1c9d8135418ae1a304962f6cd202fcda2d65f2c06abfc848e16aa7789a739063286d092710a484dbca2b1d17db24738ba281601"
+    },
+    {
+      "name": "create-first",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "1",
+        "gas": "16777216",
+        "maxFeePerGas": "2000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "calls": [
+          {
+            "to": null,
+            "data": "0x6080604052"
+          },
+          {
+            "to": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "value": "1000000000000000000000000000000"
+          }
+        ]
+      },
+      "signPayload": "0x96709bcb7804c7edaf8e3f181a02e76ca98f76eeb7387222f7409cdacdcc738b",
+      "accessKeySignPayload": "0xe7f5fe53342cbb102f89ac859aa3f8a4cc396dbe6997ae6c9a8b40e2986bd87d",
+      "rootSigned": "0x76f88c8204518001843b9aca0084773594008401000000eec88080856080604052e494aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8d0c9f2c9cd04674edea4000000080c08080808080b841248d344db6bcb2c1eeffdc7087505ea54d894b51c9b1cae141be02d955df65841808cdd916a9c40195905c8750c6df03c2b63546458a03ecdd2b2d6c3508761c00",
+      "accessKeySigned": "0x76f8a18204518001843b9aca0084773594008401000000eec88080856080604052e494aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8d0c9f2c9cd04674edea4000000080c08080808080b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2afe8b018b6028c4155e49afe64eafdd130bf13fa67d729bd935c82175627be22101440d75c14f38cc65a85fa9640829ca587e14355f4f1abf9e01a656ced25dec01"
+    },
+    {
+      "name": "large-fees",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "9223372036854775808",
+        "gas": "100000",
+        "maxFeePerGas": "1267650600228229401496703205376",
+        "maxPriorityFeePerGas": "18446744073709551616",
+        "calls": [
+          {
+            "to": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "value": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+            "data": "0xabababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+          }
+        ]
+      },
+      "signPayload": "0x92e3782c31e4bcea16d3012b1a683e2cc07ef956c42bbaa9de5ffb45264e8e40",
+      "accessKeySignPayload": "0xba2732aad997bcb3a8c992c4fb7ad8b1b171ddfa82b792dd27e425ea4f6812a6",
+      "rootSigned": "0x76f9011282045180888000000000000000890100000000000000008d10000000000000000000000000830186a0f89ef89c94bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba08000000000000000000000000000000000000000000000000000000000000000b864ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababc08080808080b84183174479c79238c1da20898026a224d61517ffcf8aaf22de561fb8fed3a051ce005c5870fe9ea67284fa54b9d919f77235b0067f382c5a5956750ffe8a6e36b900",
+      "accessKeySigned": "0x76f9012782045180888000000000000000890100000000000000008d10000000000000000000000000830186a0f89ef89c94bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba08000000000000000000000000000000000000000000000000000000000000000b864ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababc08080808080b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2acb4194b8bab2ce09c0b14c6ba6e43b30ea4291bd86a184f9d1c890ee84516fd15d5cdfabfeb3efffe0f619aa05f8b6fcfba27fb7677e107715d832cfaa72932800"
+    },
+    {
+      "name": "sponsored",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "3",
+        "gas": "100000",
+        "maxFeePerGas": "2000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "sponsored": true,
+        "calls": [
+          {
+            "to": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "data": "0xdeadbeef"
+          }
+        ]
+      },
+      "signPayload": "0xde61fccf0885f61c384d593044b7e64e7458c6110d76bb86a9ef2a38fb9fc2fb",
+      "accessKeySignPayload": "0xa6b2c8d6dd017aef9d32013d94d6d379298b266f6ed118c401240fe69444a140",
+      "rootSigned": "0x76f8bb8204518003843b9aca008477359400830186a0dcdb94aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8084deadbeefc08080b84191a6a0d566b72d906f6d5fcffeeea1a1e3b8911589e733659cf2ed00690e03097a7179e15bb60f70729e3e3577800366b5879d05472c6fb7449196f5bfeadea4008080b841aa2d3d1f6783cd642d89d06389b61f7213634d1de02f88860e4d87961354dd7b5643cd37c1e481f89a2bfc4711daa86ef5a69e2e83856fa9ecc7948c0ef86d4800",
+      "accessKeySigned": "0x76f8d08204518003843b9aca008477359400830186a0dcdb94aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8084deadbeefc08080b84191a6a0d566b72d906f6d5fcffeeea1a1e3b8911589e733659cf2ed00690e03097a7179e15bb60f70729e3e3577800366b5879d05472c6fb7449196f5bfeadea4008080b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2a7d74e87114a8f63e5f74dc0d27637065f3486905da817cfe4269b71a0cdc3e00194a7a9cfc67585345beb7fbad23b2cc6a8643e8be6c6925b3ebb5dfbb513fce00",
+      "feePayerSignPayload": "0x6e297db770e74b257c9462427aef6c760c260b380ae21082fd6824aaf55e1165",
+      "feePayerSignature": "0x91a6a0d566b72d906f6d5fcffeeea1a1e3b8911589e733659cf2ed00690e03097a7179e15bb60f70729e3e3577800366b5879d05472c6fb7449196f5bfeadea400"
+    },
+    {
+      "name": "inline-key-grant",
+      "fields": {
+        "chainId": 1105,
+        "nonce": "4",
+        "gas": "100000",
+        "maxFeePerGas": "2000000000",
+        "maxPriorityFeePerGas": "1000000000",
+        "keyAuthorization": {
+          "chainId": 1105,
+          "keyType": 0,
+          "keyId": "0x1563915e194D8CfBA1943570603F7606A3115508",
+          "account": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+          "f4": "1900000000",
+          "f7": "1",
+          "signature": "0x2646d3a61b4d37372c39514e6281271df0e16e99ee6725da3c3c705442f39bdb109cc11f5548277edfaac2b5a6f8d270913b40a8e2e0d473569ccf74d952e80b01"
+        },
+        "calls": [
+          {
+            "to": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "data": "0x"
+          }
+        ]
+      },
+      "signPayload": "0x3a63977aa6ccee4dd1b903768458a2cf9addc63f30b48d532be86ccd7e76f512",
+      "accessKeySignPayload": "0xd18127e113fad456ab0bc9bedee2d4c243e6bd550f7bc7141c2467e7888c01b1",
+      "rootSigned": "0x76f8f08204518004843b9aca008477359400830186a0d8d794aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8080c0808080f87af682045180941563915e194d8cfba1943570603f7606a31155089419e7e376e7c213b7e7e7e46cc70a5dd086daff2a84713fb300808001b8412646d3a61b4d37372c39514e6281271df0e16e99ee6725da3c3c705442f39bdb109cc11f5548277edfaac2b5a6f8d270913b40a8e2e0d473569ccf74d952e80b0180b841e2b1936569fa7d30b6cb8926079c9ca25076ac362663644b2462da7cbd37e2642c424db59105d6b39e6f7b8f88b5e0953a454ce4fbefc5536054fcc64a2774fe00",
+      "accessKeySigned": "0x76f901058204518004843b9aca008477359400830186a0d8d794aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8080c0808080f87af682045180941563915e194d8cfba1943570603f7606a31155089419e7e376e7c213b7e7e7e46cc70a5dd086daff2a84713fb300808001b8412646d3a61b4d37372c39514e6281271df0e16e99ee6725da3c3c705442f39bdb109cc11f5548277edfaac2b5a6f8d270913b40a8e2e0d473569ccf74d952e80b0180b8560419e7e376e7c213b7e7e7e46cc70a5dd086daff2aad1499ce33cc2ee60ee62e5309d4753f2ab2e0c6add7242ecb862a1c9ff3037761ee69c72d80f68a317b97ffa4d52d93b3e87dcddb5115d3312a207b0f55c78d00",
+      "keyAuthorizationHash": "0x3ffe89fce0d918220a2f01b3c002d66f998652ac7d31ed45d589eef116ba0a03"
+    }
+  ]
+}

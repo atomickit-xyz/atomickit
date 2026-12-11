@@ -1,0 +1,224 @@
+//! Byte-for-byte checks against vectors exported from the TypeScript SDK
+//! (packages/sdk/scripts/rust-vectors.mjs). Regenerate with `pnpm rust:vectors`.
+
+use alloy_primitives::hex;
+use newl1::pq::{derive_scheme_seed, PqScheme};
+use newl1::tx::*;
+use newl1::{Address, Bytes, Secp256k1Key, U256};
+use serde_json::Value;
+use std::str::FromStr;
+
+const CODEC: &str = include_str!("vectors/codec.json");
+const PQ: &str = include_str!("vectors/pq.json");
+
+fn s<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
+    v.get(k).and_then(Value::as_str)
+}
+
+fn bytes(v: &str) -> Vec<u8> {
+    hex::decode(v).unwrap()
+}
+
+fn hx(b: impl AsRef<[u8]>) -> String {
+    format!("0x{}", hex::encode(b))
+}
+
+fn num<T: FromStr>(v: &Value, k: &str) -> T
+where
+    T::Err: std::fmt::Debug,
+{
+    match v.get(k) {
+        Some(Value::String(x)) => x.parse().unwrap(),
+        Some(Value::Number(n)) => n.to_string().parse().unwrap(),
+        None => "0".parse().unwrap(),
+        other => panic!("{k}: unexpected {other:?}"),
+    }
+}
+
+fn addr(v: &str) -> Address {
+    Address::from_str(v).unwrap()
+}
+
+fn key(hex_key: &str) -> Secp256k1Key {
+    Secp256k1Key::from_slice(&bytes(hex_key)).unwrap()
+}
+
+fn fields(f: &Value) -> BatchFields {
+    let calls = f["calls"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| BatchCall {
+            to: s(c, "to").map(addr),
+            value: s(c, "value").map_or(U256::ZERO, |v| U256::from_str_radix(v, 10).unwrap()),
+            data: s(c, "data").map_or_else(Bytes::new, |d| Bytes::from(bytes(d))),
+        })
+        .collect();
+    let key_authorization = f.get("keyAuthorization").map(|k| KeyAuthorization {
+        chain_id: num(k, "chainId"),
+        key_type: num(k, "keyType"),
+        key_id: Bytes::from(bytes(s(k, "keyId").unwrap())),
+        account: s(k, "account").map(addr),
+        f4: num(k, "f4"),
+        f5: None,
+        f6: None,
+        f7: num(k, "f7"),
+        signature: s(k, "signature").map(|x| Bytes::from(bytes(x))),
+    });
+    BatchFields {
+        chain_id: num(f, "chainId"),
+        nonce: num(f, "nonce"),
+        calls,
+        gas: num(f, "gas"),
+        max_fee_per_gas: num(f, "maxFeePerGas"),
+        max_priority_fee_per_gas: num(f, "maxPriorityFeePerGas"),
+        valid_after: f.get("validAfter").map(|_| num(f, "validAfter")),
+        valid_before: f.get("validBefore").map(|_| num(f, "validBefore")),
+        key_authorization,
+        sponsored: f.get("sponsored").and_then(Value::as_bool).unwrap_or(false),
+    }
+}
+
+#[test]
+fn codec_matches_typescript() {
+    let v: Value = serde_json::from_str(CODEC).unwrap();
+    let keys = &v["keys"];
+    let root = key(s(keys, "rootKey").unwrap());
+    let access = key(s(keys, "accessKey").unwrap());
+    let sponsor = key(s(keys, "sponsorKey").unwrap());
+    let account = addr(s(keys, "account").unwrap());
+    assert_eq!(root.address(), account);
+
+    let cases = v["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 6);
+    for c in cases {
+        let name = s(c, "name").unwrap();
+        let mut tx = build_batch(fields(&c["fields"])).unwrap();
+        assert_eq!(hx(batch_sign_payload(&tx)), s(c, "signPayload").unwrap(), "{name}: sign payload");
+        assert_eq!(
+            hx(access_key_sign_payload(&tx, account)),
+            s(c, "accessKeySignPayload").unwrap(),
+            "{name}: access-key payload"
+        );
+
+        if let Some(k) = &tx.key_authorization {
+            assert_eq!(hx(key_authorization_hash(k)), s(c, "keyAuthorizationHash").unwrap(), "{name}: key auth hash");
+            let resigned = sign_key_authorization(k, &root).unwrap();
+            assert_eq!(resigned.signature, k.signature, "{name}: key auth signature");
+        }
+        if tx.sponsored {
+            assert_eq!(
+                hx(fee_payer_sign_payload(&tx, account)),
+                s(c, "feePayerSignPayload").unwrap(),
+                "{name}: sponsor payload"
+            );
+            tx = sign_fee_payer(&tx, account, &sponsor).unwrap();
+            assert_eq!(
+                hx(tx.fee_payer_signature.as_ref().unwrap()),
+                s(c, "feePayerSignature").unwrap(),
+                "{name}: sponsor sig"
+            );
+            // Sponsoring does not change what the account signs.
+            assert_eq!(hx(batch_sign_payload(&tx)), s(c, "signPayload").unwrap(), "{name}: payload after sponsor");
+        }
+
+        let root_signed = sign_batch_secp256k1(&tx, &root).unwrap();
+        assert_eq!(hx(&root_signed), s(c, "rootSigned").unwrap(), "{name}: root-signed bytes");
+        let ak_signed = sign_batch_with_access_key(&tx, account, &access).unwrap();
+        assert_eq!(hx(&ak_signed), s(c, "accessKeySigned").unwrap(), "{name}: access-key-signed bytes");
+
+        // parse -> re-serialize is the identity, and the signature recovers the account.
+        for raw in [&root_signed, &ak_signed] {
+            let parsed = parse_batch(raw).unwrap();
+            let sig = parsed.signature.clone().unwrap();
+            assert_eq!(&serialize_signed_batch(&parsed, &sig).unwrap(), raw, "{name}: round trip");
+            assert_eq!(parsed.calls, tx.calls, "{name}: calls");
+            assert_eq!(parsed.sponsored, tx.sponsored, "{name}: sponsored flag");
+        }
+        let parsed = parse_batch(&root_signed).unwrap();
+        let recovered = newl1::secp::recover_address(&batch_sign_payload(&parsed), &parsed.signature.unwrap()).unwrap();
+        assert_eq!(recovered, account, "{name}: recovery");
+    }
+}
+
+#[test]
+fn validation_errors() {
+    let a = Address::repeat_byte(0xaa);
+    let base = || BatchFields {
+        chain_id: 1105,
+        gas: 100_000,
+        calls: vec![BatchCall { to: Some(a), ..Default::default() }],
+        ..Default::default()
+    };
+    let code = |f: BatchFields| match build_batch(f) {
+        Err(newl1::Error::Validation(i)) => i.iter().map(|i| i.code).collect::<Vec<_>>(),
+        other => panic!("expected a validation error, got {other:?}"),
+    };
+    assert_eq!(code(BatchFields { calls: vec![], ..base() }), ["BATCH_EMPTY"]);
+    assert_eq!(code(BatchFields { gas: 16_777_217, ..base() }), ["BATCH_GAS_CAP"]);
+    let create = BatchCall { to: None, ..Default::default() };
+    assert_eq!(
+        code(BatchFields { calls: vec![base().calls[0].clone(), create.clone()], ..base() }),
+        ["BATCH_CREATE_NOT_FIRST"]
+    );
+    assert_eq!(
+        code(BatchFields { calls: vec![create], key_authorization: Some(KeyAuthorization::default()), ..base() }),
+        ["BATCH_CREATE_WITH_KEYAUTH"]
+    );
+    let big = BatchCall { to: Some(a), data: Bytes::from(vec![1u8; 130 * 1024]), ..Default::default() };
+    let tx = build_batch(BatchFields { calls: vec![big], ..base() }).unwrap();
+    assert!(
+        matches!(serialize_signed_batch(&tx, &[0u8; 65]), Err(newl1::Error::Validation(i)) if i[0].code == "BATCH_TOO_LARGE")
+    );
+}
+
+#[test]
+fn parse_rejects_bad_input() {
+    assert!(parse_batch(&[]).is_err());
+    assert!(parse_batch(&bytes("02c0")).is_err()); // wrong type byte
+    assert!(parse_batch(&bytes("76c0")).is_err()); // wrong field count
+    let self_sponsor = Secp256k1Key::from_slice(&[0x11; 32]).unwrap();
+    let tx = build_batch(BatchFields {
+        chain_id: 1105,
+        gas: 21_000,
+        sponsored: true,
+        calls: vec![BatchCall { to: Some(Address::ZERO), ..Default::default() }],
+        ..Default::default()
+    })
+    .unwrap();
+    assert!(sign_fee_payer(&tx, self_sponsor.address(), &self_sponsor).is_err());
+}
+
+#[test]
+fn pq_seeds_match_typescript() {
+    let v: Value = serde_json::from_str(PQ).unwrap();
+    for c in v.as_array().unwrap() {
+        let master: [u8; 32] = bytes(s(c, "masterSeed").unwrap()).try_into().unwrap();
+        assert_eq!(hx(derive_scheme_seed(&master, PqScheme::MlDsa44)), s(c, "derivedSeed").unwrap());
+        assert_eq!(hx(derive_scheme_seed(&master, PqScheme::SlhDsaSha2_128s)), s(c, "slhDsaSha2DerivedSeed").unwrap());
+        assert_eq!(hx(derive_scheme_seed(&master, PqScheme::SlhDsaShake128s)), s(c, "slhDsaShakeDerivedSeed").unwrap());
+    }
+}
+
+#[cfg(feature = "pq")]
+#[test]
+fn ml_dsa_44_matches_typescript() {
+    use newl1::pq::{ml_dsa_44_verify, MlDsa44KeyPair};
+    let v: Value = serde_json::from_str(PQ).unwrap();
+    for c in v.as_array().unwrap() {
+        let master: [u8; 32] = bytes(s(c, "masterSeed").unwrap()).try_into().unwrap();
+        let digest: [u8; 32] = bytes(s(c, "digest").unwrap()).try_into().unwrap();
+        let kp = MlDsa44KeyPair::from_master_seed(&master);
+        assert_eq!(hx(&kp.public_key), s(c, "publicKey").unwrap());
+        assert_eq!(hx(kp.secret_key()), s(c, "secretKey").unwrap());
+        let det = kp.sign_deterministic(&digest).unwrap();
+        assert_eq!(hx(&det), s(c, "deterministicSignature").unwrap());
+        assert!(ml_dsa_44_verify(&kp.public_key, &digest, &det));
+        let hedged = kp.sign(&digest).unwrap();
+        assert!(ml_dsa_44_verify(&kp.public_key, &digest, &hedged));
+        let mut other = digest;
+        other[0] ^= 1;
+        assert!(!ml_dsa_44_verify(&kp.public_key, &other, &det));
+        assert!(!ml_dsa_44_verify(&kp.public_key, &digest, &det[1..]));
+    }
+}

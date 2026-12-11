@@ -5,3 +5,6 @@ coverage/
 .env
 *.keystore.json
 .kat-vectors.json*
+
+# Rust
+rust/target/

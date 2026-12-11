@@ -1,0 +1,86 @@
+// Export reference vectors from the TypeScript SDK for the Rust port's tests.
+// Usage: pnpm build && pnpm rust:vectors   (writes rust/newl1/tests/vectors/*.json)
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { privateKeyToAccount } from "viem/accounts";
+import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
+import {
+  buildBatch, batchSignPayload, batchAccessKeySignPayload, feePayerSignPayload, keyAuthorizationHash,
+  signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization, deriveSchemeSeed, pqKeygen,
+} from "../dist/index.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+const outDir = join(root, "rust/newl1/tests/vectors");
+const hex = (b) => "0x" + Buffer.from(b).toString("hex");
+const str = (v) => (typeof v === "bigint" ? v.toString() : v);
+
+const rootKey = "0x" + "11".repeat(32);
+const accessKey = "0x" + "22".repeat(32);
+const sponsorKey = "0x" + "33".repeat(32);
+const account = privateKeyToAccount(rootKey).address;
+const A = "0x" + "aa".repeat(20);
+const B = "0x" + "bb".repeat(20);
+const base = { chainId: 1105, nonce: 0n, gas: 100_000n, maxFeePerGas: 2_000_000_000n, maxPriorityFeePerGas: 1_000_000_000n };
+
+const grant = await signKeyAuthorization(
+  { chainId: 1105, keyType: 0, keyId: privateKeyToAccount(accessKey).address, account, f4: 1_900_000_000n, f7: 1n },
+  rootKey,
+);
+
+const cases = [
+  ["single-call", { ...base, calls: [{ to: A, data: "0x1234" }] }],
+  ["two-calls-validity-window", { ...base, nonce: 7n, calls: [{ to: A, data: "0x1234" }, { to: B, value: 5n }], validAfter: 10, validBefore: 2_000_000_000 }],
+  ["create-first", { ...base, nonce: 1n, gas: 16_777_216n, calls: [{ to: null, data: "0x6080604052" }, { to: A, value: 10n ** 30n }] }],
+  ["large-fees", { ...base, nonce: 2n ** 63n, maxFeePerGas: 2n ** 100n, maxPriorityFeePerGas: 2n ** 64n, calls: [{ to: B, value: 2n ** 255n, data: "0x" + "ab".repeat(100) }] }],
+  ["sponsored", { ...base, nonce: 3n, sponsored: true, calls: [{ to: A, data: "0xdeadbeef" }] }],
+  ["inline-key-grant", { ...base, nonce: 4n, keyAuthorization: grant, calls: [{ to: A, data: "0x" }] }],
+];
+
+const codec = [];
+for (const [name, fields] of cases) {
+  const tx = buildBatch(fields);
+  const v = {
+    name,
+    fields: JSON.parse(JSON.stringify(fields, (_, x) => str(x))),
+    signPayload: batchSignPayload(tx),
+    accessKeySignPayload: batchAccessKeySignPayload(tx, account),
+    rootSigned: null,
+    accessKeySigned: null,
+  };
+  if (tx.sponsored) {
+    v.feePayerSignPayload = feePayerSignPayload(tx, account);
+    const sponsoredTx = await signFeePayer(tx, account, sponsorKey);
+    v.feePayerSignature = sponsoredTx.feePayerSignature;
+    v.rootSigned = await signBatchSecp256k1(sponsoredTx, rootKey);
+    v.accessKeySigned = await signBatchWithAccessKey(sponsoredTx, account, accessKey);
+  } else {
+    v.rootSigned = await signBatchSecp256k1(tx, rootKey);
+    v.accessKeySigned = await signBatchWithAccessKey(tx, account, accessKey);
+  }
+  if (tx.keyAuthorization) v.keyAuthorizationHash = keyAuthorizationHash(tx.keyAuthorization);
+  codec.push(v);
+}
+
+const mlDsa = [];
+for (let i = 0; i < 3; i++) {
+  const master = new Uint8Array(32).map((_, j) => (i * 31 + j * 7) & 0xff);
+  const digest = new Uint8Array(32).map((_, j) => (i * 13 + j * 3 + 1) & 0xff);
+  const kp = pqKeygen("ml-dsa-44", master);
+  mlDsa.push({
+    masterSeed: hex(master),
+    derivedSeed: hex(deriveSchemeSeed(master, "ml-dsa-44")),
+    slhDsaSha2DerivedSeed: hex(deriveSchemeSeed(master, "slh-dsa-sha2-128s")),
+    slhDsaShakeDerivedSeed: hex(deriveSchemeSeed(master, "slh-dsa-shake-128s")),
+    publicKey: hex(kp.publicKey),
+    secretKey: hex(kp.secretKey),
+    digest: hex(digest),
+    deterministicSignature: hex(ml_dsa44.sign(digest, kp.secretKey, { extraEntropy: false })),
+  });
+}
+
+mkdirSync(outDir, { recursive: true });
+const keys = { rootKey, accessKey, sponsorKey, account };
+writeFileSync(join(outDir, "codec.json"), JSON.stringify({ keys, cases: codec }, null, 2) + "\n");
+writeFileSync(join(outDir, "pq.json"), JSON.stringify(mlDsa, null, 2) + "\n");
+console.log(`wrote ${codec.length} codec cases and ${mlDsa.length} ML-DSA-44 cases to ${outDir}`);
