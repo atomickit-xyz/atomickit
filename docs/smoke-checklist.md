@@ -11,7 +11,7 @@ NEWL1_RPC=<url> NEWL1_GATEWAY=<url> pnpm smoke --network   # also runs D against
 
 Tick the manual items by hand. Untick everything when starting a new release or after a devnet reset.
 
-Ticks below show the latest run: **Dec 11, 2026, `ca98e1a`: 37/37 automated checks passed.** Section D ran against **Devnet-2** (Devnet-3 starts Dec 14): rerun it on Devnet-3. ⏸ = cannot run yet, 👤 = needs you. Details per run: [smoke-results.md](smoke-results.md).
+Ticks below show the latest run: **Dec 11, 2026 (evening): 38/38 automated checks passed.** Section D ran against **Devnet-2** (Devnet-3 starts Dec 14): rerun it on Devnet-3. ⏸ = cannot run yet, 👤 = needs you. Details per run: [smoke-results.md](smoke-results.md).
 
 ## A. Build and unit tests (automated)
 
@@ -34,6 +34,7 @@ Offline:
 - [x] `registry sign` / `verify`; a registry from an untrusted signer is refused
 - [x] `scan --ignore` and inline suppression remove findings
 - [x] `send`, `sim`, `keys`, `bundle` reject bad arguments
+- [x] Web scanner type-checks and builds (`pnpm web:build`); in a browser, an address and the example source both give findings
 - [x] `newl1 scan examples` reports at least PQ001, PQ002, PQ005, PQ006
 - [x] `newl1 scan examples --fail-on high` exits 1
 - [x] `newl1 scan examples --format sarif` is valid JSON with `version: "2.1.0"`
@@ -65,20 +66,20 @@ Automated with `NEWL1_RPC` (and optionally `NEWL1_GATEWAY`):
 - [x] `genesis` hash recorded and pinned in the profile (Devnet-2: `0x0f4f5040…c68a13`)
 - [x] `newl1_*` methods reported; note which exist (Devnet-2: `newl1_getKey` only)
 - [ ] Gateway reachable (if URL known)  ⏸ no Gateway URL published
-- [x] `codec-probe`: `root-secp256k1` and `access-key-secp256k1` say "decoded", `self-sponsored` says "hash-confirmed"; PQ result recorded (Devnet-2: PQ = signature-rejected)
+- [x] `codec-probe`: `root-secp256k1` and `access-key-secp256k1` say "decoded", `self-sponsored` says "hash-confirmed"; PQ and `inline-key-grant` results recorded (Devnet-2: PQ = signature-rejected, inline grant = not-supported)
 - [x] `keys` (newl1_getKey), `sim`, `send --dry-run` work; unfunded `send` is refused only for funds
 - [x] `pnpm compat --rpc <url>` says COMPATIBLE; report committed under `docs/compat/`
 
 Manual:
 - [ ] Profile updated in `packages/profiles/src/index.ts`; `doctor` with no flags passes  ⏸ Devnet-3 values not published
-- [ ] tBNB bridged; balance > 0  👤 needs your tBNB
-- [ ] One 1559 transaction sent and mined (receipt status 1)  ⏸ needs Devnet-3 + tBNB
+- ~~tBNB bridged; balance > 0~~  dropped: no funded tests (decision Dec 11)
+- ~~One 1559 transaction sent and mined (receipt status 1)~~  dropped: no funded tests (decision Dec 11)
 - [ ] 2-tx Gateway bundle submitted; response saved as a test fixture  ⏸ needs Devnet-3 Gateway + tBNB
 - [ ] Bundle with one reverting tx: confirm and record whether the other tx still lands  ⏸ needs Devnet-3 Gateway + tBNB
 - [ ] Wrong chain ID in the profile → `sendBundle` refuses to submit  ⏸ live check needs Devnet-3 (unit-tested)
-- [ ] Funded 2-call 0x76 batch via `client.sendBatch` lands  ⏸ needs tBNB
-- [ ] Sponsored batch (`signFeePayer`) lands with the sponsor paying  ⏸ needs tBNB (hashes confirmed without funds)
-- [ ] Same batch with call 2 reverting: whole batch reverts  ⏸ needs tBNB
+- ~~Funded 2-call 0x76 batch via `client.sendBatch` lands~~  dropped: no funded tests (decision Dec 11)
+- ~~Sponsored batch (`signFeePayer`) lands with the sponsor paying~~  dropped: no funded tests (decision Dec 11)
+- ~~Same batch with call 2 reverting: whole batch reverts~~  dropped: no funded tests (decision Dec 11)
 - [ ] Official 0x76 codec / test vectors: found or not found; if found, compare byte-for-byte with ours  ⏸ not found as of Dec 11; recheck on Devnet-3
 - [ ] PQ signing spec: found or not found (write it in `docs/status.md` and `docs/0x76-format.md`)  ⏸ not found as of Dec 11; recheck on Devnet-3
 

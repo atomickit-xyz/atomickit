@@ -39,14 +39,17 @@ export interface BatchCall {
 /** Inline key grant. Wire shape confirmed (8 fields); field meanings after key_id are inferred. */
 export interface KeyAuthorizationFields {
   chainId: number;
-  /** 0 = secp256k1, 1 = P256, 2 = WebAuthn (from newl1_getKey sigType). PQ: unknown. */
+  /** Signature kind: 0 = secp256k1, 1 = P256, 2 = WebAuthn. 3+ → "invalid NewL1 signature kind" on Devnet-2. */
   keyType: number;
   keyId: Hex;
   /** Account the grant is bound to (field 3 accepts a 20-byte address). */
   account?: Hex;
   /** Field 4: 64-bit integer (likely expiry, unix seconds; 0 = never). */
   f4?: bigint;
-  /** List fields 5 and 6 (likely spend limits and scopes). Empty = unrestricted. */
+  /**
+   * Fields 5 and 6: optional, empty byte string = none (an empty RLP list fails to decode).
+   * Devnet-2 decoder errors suggest field 5 holds [token, [...]] entries and field 6 holds integers.
+   */
   f5?: unknown[];
   f6?: unknown[];
   /** Field 7: small integer (likely the admin flag, 0 or 1). */

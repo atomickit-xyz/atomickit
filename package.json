@@ -18,7 +18,9 @@
     "pack-test": "node scripts/pack-test.mjs",
     "kat": "node packages/sdk/scripts/export-vectors.mjs > .kat-vectors.json && python3 -I scripts/kat/ml_dsa_check.py .kat-vectors.json && node scripts/kat/verify-foreign.mjs .kat-vectors.json.foreign.json",
     "compat": "node scripts/compat.mjs",
-    "record-demo": "node scripts/record-demo.mjs"
+    "record-demo": "node scripts/record-demo.mjs",
+    "web": "pnpm --filter @onchain-nomad/newl1-web-scanner dev",
+    "web:build": "pnpm --filter @onchain-nomad/newl1-web-scanner build"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

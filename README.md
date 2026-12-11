@@ -20,6 +20,7 @@ New L1 has a native atomic batch transaction (type `0x76`, 1 to 64 calls) and a 
 | [`@onchain-nomad/newl1-profiles`](packages/profiles) | Network profiles with per-field provenance (confirmed / draft / unknown) |
 | [`@onchain-nomad/newl1-sdk`](packages/sdk) | 0x76 batch codec (incl. sponsored), viem extension, nonce/retry, Gateway bundles, PQ signers, BSC ERC-4337 PQ accounts |
 | [`@onchain-nomad/newl1-scanner`](packages/scanner) | PQ readiness scan of Solidity, off-chain code, bytecode and deployed contracts |
+| [web scanner](apps/web-scanner) | The scanner as a static page: paste an address or Solidity source (`pnpm web`) |
 | [`@onchain-nomad/newl1-cli`](packages/cli) | `newl1 doctor`, `send`, `sim`, `bundle`, `keys`, `scan`, `keygen`, `codec-probe`, `registry`, `limits`, `profiles` |
 
 ## Quickstart
@@ -87,12 +88,12 @@ The SDK never reports a Gateway bundle as atomic.
 | Feature | Status |
 | --- | --- |
 | Network profiles + `doctor` | Works (Devnet-3 values pending) |
-| PQ readiness scanner | Works (heuristic, advisory) |
+| PQ readiness scanner | Works (heuristic, advisory); CLI and web page |
 | ML-DSA-44 / SLH-DSA keys and signatures | Works (BEP-736 sizes) |
 | Gateway `newl1_sendBundle` | Experimental (docs PR #983, unmerged) |
 | `0x76` codec, incl. sponsored | **Layout and signing hashes confirmed on Devnet-2** (our own codec, found by probing the node; see docs/0x76-format.md). Execution not yet seen (needs funds) |
 | viem extension, nonce manager, retry, bundle tracking | Works (unit-tested with a mock node) |
-| Inline key authorization | Shape only: signing hash unknown |
+| Inline key authorization | Not supported on Devnet-2 (rejected before signature checks); retest on Devnet-3 with `codec-probe` |
 | New L1 native PQ signing | **Candidate** (SLH-DSA access key on your existing address); test with `newl1 codec-probe` on Devnet-3 |
 | BSC ERC-4337 PQ account helper | Works offline, compatible with BNB's demo; live once BEP-736 is active ([notes](docs/bsc-pq-accounts.md)) |
 | ML-DSA-44 correctness | Byte-identical to an independent implementation (`pnpm kat`) |

@@ -40,6 +40,21 @@ its balance. Tools: `packages/sdk/scripts/discover-0x76.mjs` and `newl1 codec-pr
 Tempo's 0x76 (in `ox`) is **not** the same layout: it puts the fee fields before `nonce_key` and orders the tail
 differently. The node rejects it with `unexpected list`.
 
+## Inline key authorization: what Devnet-2 tells us (Dec 11)
+
+| Probe | Node answer | Meaning |
+| --- | --- | --- |
+| Field 0 ≠ 1105 | `inline key_authorization chain_id mismatch` | Field 0 is the chain ID and is checked |
+| Field 1 = 3 or 4 | `invalid NewL1 signature kind` | Field 1 is the signature kind; 0, 1, 2 valid. No PQ kind on Devnet-2 |
+| Fields 5/6 = `[]` | `input too short` | Optional fields: empty = byte string `0x`, not an empty list |
+| Field 6 = `[address]` | `leading zero` | Field 6 entries are integers |
+| Field 5 = `[[token, [limit, period]]]` | `unexpected length` | Field 5 entries look like `[token, [...]]` |
+| Everything else (account, expiry, flags, tx validity window, sponsor, signer type, zero signature) | `AA shape is not executable (…)` | Rejected before signature checks: inline grants appear unsupported in Devnet-2's v1 rules |
+| `nonce_key` = 1 | `nonce_key must be zero in v1` | Only nonce_key 0 in v1 |
+
+`newl1 codec-probe` sends an `inline-key-grant` variant: `not-supported` on Devnet-2. On Devnet-3, anything else
+(especially a funds error) means grants pass the shape check and the hash can finally be tested.
+
 ## Signing hashes (confirmed Dec 11 without funds)
 
 ```
@@ -58,7 +73,7 @@ balance`). `newl1 codec-probe` repeats this check as the `self-sponsored` varian
 
 | Item | Status | How to confirm |
 | --- | --- | --- |
-| Key-authorization signing hash | 771 candidates rejected (no prefix and every one-byte prefix, over 3 inner shapes): all give `AA shape is not executable (… invalid inline authorization binding …)` | Needs the spec or a working example; try again on Devnet-3 |
+| Key-authorization signing hash | **Not reachable on Devnet-2.** The node rejects every inline grant with `AA shape is not executable (…)` *before* checking signatures: a zero signature gets the same answer as a real one, for root-signed, keychain-signed and sponsored transactions. So no hash can be confirmed there; the 771 earlier hash candidates were never actually tested | Needs the spec or a working example; try again on Devnet-3 |
 | Meaning of key-authorization fields 4–7 | Types known; field 7 overflows at 2^64−1, so it is smaller than u64 (likely a flag); names inferred from docs (expiry, admin, limits, scopes) | Spec or `newl1_getKey` after a successful grant |
 | `token_fee` structure | Only the empty form tested | Token-fee tx on Devnet-3 |
 | Post-quantum signature | Devnet-2: `invalid NewL1 signature kind` for SLH-DSA `0x06 ‖ pk ‖ sig` | `newl1 codec-probe` on Devnet-3 |
@@ -72,5 +87,6 @@ pnpm exec node packages/cli/dist/index.js codec-probe --rpc <devnet-3 rpc>
 - `root-secp256k1` and `access-key-secp256k1` should say **decoded**. If either says **format-rejected**, the layout
   changed in Devnet-3: re-run the discovery script.
 - `self-sponsored` should say **hash-confirmed**. Anything else means the signing hash changed.
+- `inline-key-grant`: `not-supported` on Devnet-2. If Devnet-3 says anything else, inline grants are live: test the key-authorization hash.
 - `pq-access-key` tells us whether Devnet-3 accepts our post-quantum candidate.
 - Or run the whole suite: `pnpm compat --rpc <devnet-3 rpc>` (writes `docs/compat/<profile>-<date>.json`).

@@ -135,3 +135,20 @@ describe("onchain key check (PQ010)", () => {
     expect(f[0]!.evidence).toContain("p256");
   });
 });
+
+describe("bytecode selector forms", () => {
+  // PUSH1 0x01 ... STATICCALL = ecrecover; then the EIP-1271 magic value in the given form.
+  const ecrecover = "6001" + "5a" + "fa";
+  it("finds isValidSignature as PUSH4", () => {
+    const f = scanBytecode("c", "0x" + ecrecover + "631626ba7e");
+    expect(f.map((x) => x.id)).not.toContain("PQ005");
+  });
+  it("finds isValidSignature as a left-aligned PUSH32 bytes4 constant (Permit2 style)", () => {
+    const f = scanBytecode("c", "0x" + ecrecover + "7f1626ba7e" + "00".repeat(28));
+    expect(f.map((x) => x.id)).not.toContain("PQ005");
+  });
+  it("still reports PQ005 when the constant is not a padded selector", () => {
+    const f = scanBytecode("c", "0x" + ecrecover + "7f1626ba7e" + "11".repeat(28));
+    expect(f.map((x) => x.id)).toContain("PQ005");
+  });
+});

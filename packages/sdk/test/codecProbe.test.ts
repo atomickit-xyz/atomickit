@@ -28,13 +28,19 @@ describe("codec probe", () => {
     const { url, server } = await fakeNode("insufficient funds for gas * price + value");
     nodes.push(server);
     const r = await probeCodec(url);
-    expect(r.map((x) => x.verdict)).toEqual(["decoded", "decoded", "decoded", "decoded"]);
+    expect(r.map((x) => x.verdict)).toEqual(["decoded", "decoded", "decoded", "decoded", "decoded"]);
   });
 
   it("reports format-rejected on a decode error", async () => {
     const { url, server } = await fakeNode("invalid params: decode_2718 failed: unexpected list");
     nodes.push(server);
     expect((await probeCodec(url))[0]?.verdict).toBe("format-rejected");
+  });
+
+  it("reports not-supported (not a format failure) for the AA shape rejection", async () => {
+    const { url, server } = await fakeNode("invalid AA transaction: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)");
+    nodes.push(server);
+    expect((await probeCodec(url))[3]?.verdict).toBe("not-supported");
   });
 
   it("reports hash-confirmed on a self-sponsorship rejection", async () => {
@@ -52,6 +58,6 @@ describe("codec probe", () => {
   it("reports signature-rejected when the key authorization is refused", async () => {
     const { url, server } = await fakeNode("invalid key authorization signature");
     nodes.push(server);
-    expect((await probeCodec(url))[3]?.verdict).toBe("signature-rejected");
+    expect((await probeCodec(url))[4]?.verdict).toBe("signature-rejected");
   });
 });

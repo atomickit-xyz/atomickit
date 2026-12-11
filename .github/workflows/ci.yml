@@ -23,6 +23,7 @@ jobs:
       # Dogfood: the example contract must keep producing findings.
       - run: node packages/cli/dist/index.js scan examples --format sarif --out scan.sarif
       - run: pnpm smoke --skip-build
+      - run: pnpm web:build
 
   kat:
     # Known-answer cross-check of ML-DSA-44 against an independent implementation.

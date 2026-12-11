@@ -31,7 +31,7 @@ export function disassemble(code: Uint8Array): Instr[] {
     if (op >= OP.PUSH1 && op <= OP.PUSH32) {
       const n = op - OP.PUSH1 + 1;
       const data = code.subarray(pc + 1, pc + 1 + n);
-      out.push({ pc, op, push: Buffer.from(data).toString("hex") });
+      out.push({ pc, op, push: Array.from(data, (b) => b.toString(16).padStart(2, "0")).join("") });
       pc += n;
     } else out.push({ pc, op });
   }
@@ -46,7 +46,9 @@ export function scanBytecode(label: string, hex: string): Finding[] {
   const h = hex.startsWith("0x") ? hex.slice(2) : hex;
   if (h.length === 0)
     return [{ id: "PQ000", title: "No code at address", severity: "info", why: "EOA or not deployed; nothing to scan.", location: { path: label, line: 0 }, evidence: "eth_getCode returned 0x" }];
-  const code = Uint8Array.from(Buffer.from(h, "hex"));
+  if (h.length % 2 !== 0 || /[^0-9a-fA-F]/.test(h)) throw new Error(`${label}: bytecode is not valid hex`);
+  const code = new Uint8Array(h.length / 2);
+  for (let i = 0; i < code.length; i++) code[i] = Number.parseInt(h.slice(i * 2, i * 2 + 2), 16);
   const ins = disassemble(code);
   const findings: Finding[] = [];
   const at = (pc: number, evidence: string, rule: Rule) =>
@@ -65,12 +67,14 @@ export function scanBytecode(label: string, hex: string): Finding[] {
     }
     if (x.op === OP.ORIGIN) at(x.pc, "ORIGIN opcode (tx.origin)", RULES.TX_ORIGIN);
     if (x.op === OP.EXTCODESIZE) at(x.pc, "EXTCODESIZE (possible isContract / EOA gate)", { ...RULES.TX_ORIGIN, severity: "low" });
-    if (x.op === OP.PUSH4 && x.push && SELECTORS[x.push]) {
-      const s = SELECTORS[x.push]!;
+    // Selectors appear as PUSH4, or as a left-aligned bytes4 constant (PUSH32 selector || 28 zero bytes).
+    const sel = x.push === undefined ? undefined : x.push.length === 8 ? x.push : /^[0-9a-f]{8}0{56}$/.test(x.push) ? x.push.slice(0, 8) : undefined;
+    if (sel && SELECTORS[sel]) {
+      const s = SELECTORS[sel]!;
       if (s.kind === "eip1271") has1271 = true;
       else if (!hasPermit) {
         hasPermit = true;
-        at(x.pc, `selector 0x${x.push} ${s.label}`, RULES.PERMIT);
+        at(x.pc, `selector 0x${sel} ${s.label}`, RULES.PERMIT);
       }
     }
   });

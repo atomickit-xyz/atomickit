@@ -1,0 +1,15 @@
+{
+  "name": "@onchain-nomad/newl1-web-scanner",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Browser version of the newl1 post-quantum readiness scanner",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}

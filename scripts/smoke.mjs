@@ -153,6 +153,7 @@ check("send / sim / keys / bundle validate their arguments", () => {
   assert(cli("keys").code === 1, "keys without args");
   assert(cli("bundle").code === 1, "bundle without file");
 });
+check("web scanner type-checks and builds", () => run("pnpm", ["web:build"]));
 check("codec-probe without --rpc fails", () => {
   const r = cli("codec-probe");
   assert(r.code === 1 && r.out.includes("--rpc"), r.out);
@@ -231,6 +232,8 @@ if (network) {
       }
       const pq = res.find((y) => y.variant === "pq-access-key");
       console.log(`        pq-access-key: ${pq?.verdict} (${pq?.nodeMessage})`);
+      const kg = res.find((y) => y.variant === "inline-key-grant");
+      console.log(`        inline-key-grant: ${kg?.verdict} (${kg?.nodeMessage?.slice(0, 80)})`);
       const sp = res.find((y) => y.variant === "self-sponsored");
       assert(sp?.verdict === "hash-confirmed", `self-sponsored: ${sp?.verdict} (${sp?.nodeMessage})`);
     });

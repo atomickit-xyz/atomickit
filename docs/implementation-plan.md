@@ -5,6 +5,20 @@ Each phase ends with a release and a pass of the [smoke checklist](smoke-checkli
 
 Status as of Dec 11, 2026 (after the build round). Legend: ✅ done · 🔲 to do · ⛔ blocked on information BNB hasn't published · 👤 needs you (accounts, funds, decisions)
 
+## Decisions (Dec 11, 2026)
+
+| Item | Decision |
+| --- | --- |
+| 1.1 npm scope | Keep `@onchain-nomad`; you create the free npm org |
+| 1.2 Publishing | Granular npm token (org write only, 30-day expiry) as `NPM_TOKEN` for v0.0.1, then switch the release workflow to npm trusted publishing (OIDC) and delete the token |
+| 1.9 Go public | Dec 13, before Devnet-3, after a final review |
+| 1.8 / 2.4 Test funds | **No funded tests.** Items that need tBNB (2.5, 2.6, 2.8b, 3.1 atomic revert and `token_fee`, smoke D funded items) are dropped; we rely on unfunded node checks |
+| 2.9 Launch posts | You write and post; I supply the facts |
+| 3.10 Grant | Not applying; dropped |
+| 4.6 Web scanner | Built Dec 11 |
+| 3.1 Key-authorization hash | Probed again (time-boxed): Devnet-2 rejects inline grants before signature checks, so stop until Devnet-3 |
+| 4.7 Port | Rust port planned, starting after v0.1 |
+
 ## Phase 0: Scaffold (Dec 11) ✅
 
 | Item | Status | Where |
@@ -45,7 +59,7 @@ Goal: `npm i -g @onchain-nomad/newl1-cli` works and `newl1 scan` is useful on da
 | 1.5 | Pack test: install the packed tarballs in an empty folder, run `newl1 --version` | ✅ | Smoke section C passes |
 | 1.6 | `scan`: add `--ignore <glob>` and a `// newl1-scan-ignore PQ00x` inline suppression | ✅ | Unit tests for both |
 | 1.7 | Encrypted keystore for `keygen --out` (scrypt + AES-GCM, seed only) | ✅ | Round-trip test; plain-seed output needs `--insecure-plaintext` |
-| 1.8 | Bridge Devnet-2 tBNB back to BSC Testnet; keep tBNB ready to bridge | 👤 | Balance visible on testnet.bscscan.com |
+| 1.8 | ~~Bridge Devnet-2 tBNB back to BSC Testnet; keep tBNB ready to bridge~~ dropped (no funded tests) | — | Balance visible on testnet.bscscan.com |
 | 1.9 | Make repo public, tag `v0.0.1`, publish | 👤 + 🔲 | Smoke sections A to C pass on the published packages |
 | 1.10 | Terminal demo (asciinema or GIF) of `doctor` + `scan` | ✅ | Linked from README |
 
@@ -60,13 +74,13 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 | 2.1 | Collect chain ID, RPC, WS, explorer, Gateway URL from BNB docs | 🔲 | Values with source links in `docs/status.md` |
 | 2.2 | `newl1 doctor --profile newl1-devnet-3 --rpc … --gateway …` | 🔲 | Output saved in `docs/devnet-3-doctor.txt` |
 | 2.3 | Fill `newl1Devnet3` profile, pin `genesisHash`, statuses → `confirmed` | 🔲 | `doctor` with no flags passes `chainId` and `genesis` |
-| 2.4 | Bridge tBNB to Devnet-3 | 👤 | Balance > 0 via `eth_getBalance` |
-| 2.5 | Send one legacy/1559 tx with viem using the profile | 🔲 | Receipt status 1 |
-| 2.6 | Send a 2-tx Gateway bundle; record exact request/response shapes | 🔲 | Response fixture saved in `packages/sdk/test/fixtures/` and `BundleResult` parses it |
+| 2.4 | ~~Bridge tBNB to Devnet-3~~ dropped (no funded tests) | — | Balance > 0 via `eth_getBalance` |
+| 2.5 | ~~Send one legacy/1559 tx with viem using the profile~~ dropped; `send --dry-run` + unfunded `send` instead | — | Receipt status 1 |
+| 2.6 | Gateway bundle: submit 2 unfunded signed txs and record the request/response or error shapes (funded landing dropped) | 🔲 | Response fixture saved in `packages/sdk/test/fixtures/` and `BundleResult` parses it |
 | 2.7 | Answer open questions 1, 3, 4, 5, 8 from `day-one.md` where possible | 🔲 | `docs/status.md` updated |
 | 2.8 | `newl1 codec-probe --rpc <devnet-3>`: root and access-key variants must say "decoded"; record the PQ result | 🔲 | Output saved in `docs/0x76-format.md` |
-| 2.8b | Send one funded 2-call 0x76 batch with `client.sendBatch` | 🔲 | Receipt status 1: confirms the signing hash |
-| 2.9 | Release `v0.0.2`, post launch thread and forum post | 👤 + 🔲 | Smoke D passes |
+| 2.8b | ~~Send one funded 2-call 0x76 batch~~ dropped; signing hashes already confirmed without funds | — | Receipt status 1: confirms the signing hash |
+| 2.9 | Release `v0.0.2` (me); launch thread and forum post (you write and post) | 👤 + 🔲 | Smoke D passes |
 
 **Exit criteria:** smoke D passes against Devnet-3.
 
@@ -74,7 +88,7 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 
 | # | Task | Gate | Done when |
 | --- | --- | --- | --- |
-| 3.1 | 0x76 codec hardening: atomic-revert test, ✅ fee-payer signing hash (confirmed Dec 11 via the node's self-sponsorship check), `token_fee`, ⛔ key-authorization signing hash (771 candidate hashes rejected) | Our layout (Phase 0.5); a funded Devnet-3 account | A 2-call batch reverts atomically when call 2 reverts; a sponsored tx lands; an inline grant lands |
+| 3.1 | 0x76 codec hardening: atomic-revert test, ✅ fee-payer signing hash (confirmed Dec 11 via the node's self-sponsorship check), `token_fee`, ⛔ key-authorization signing hash: not testable on Devnet-2 (inline grants rejected before signature checks; see 0x76-format.md); `codec-probe` checks Devnet-3 | Our layout (Phase 0.5); a funded Devnet-3 account | A 2-call batch reverts atomically when call 2 reverts; a sponsored tx lands; an inline grant lands |
 | 3.2 | Switch to the official codec/vectors if BNB publishes them; keep ours as a cross-check | BNB release | Byte-exact agreement |
 | 3.3 | ✅ `newl1Chain`, `signBatchWithAccount`, `newl1Actions` (`packages/sdk/src/viem.ts`). viem extension: chain factory + serializer + `walletClient.extend(newl1Actions)` | 3.1 | `viem` users can call `sendBatch` from a wallet client |
 | 3.4 | ✅ `NonceManager`, `sendRawWithRetry` (`txflow.ts`). Nonce handling: serialize per account, wait for ordering, retry -38004, stop on -38001 | — | Unit tests with a mock RPC |
@@ -83,9 +97,9 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 | 3.7 | ✅ offline (`bscPq.ts`, demo-compatible); live precompile test waits for BEP-736 activation. BSC ERC-4337 PQ account helper, ported from `bnb-chain/erc4337-pqc-wallet-demo`, config-driven precompile addresses | precompiles active on BSC Testnet for live test; unit tests can start now | UserOp signed with ML-DSA-44 verifies via the precompile (or the ZKNox verifier as fallback) |
 | 3.8 | ✅ ML-DSA-44 vs dilithium-py (Python; Go not available), byte-identical; CI job `kat`. SLH-DSA: noble 0.6.1 only. Known-answer cross-check: noble vs `circl` (Go) in CI for ML-DSA-44 and SLH-DSA | — | CI job compares signatures/verification on fixed vectors |
 | 3.9 | ✅ pure, empty context, over the 32-byte userOpHash; cross-verified with noble 0.6.1. Confirm pure vs pre-hash ML-DSA and context string against BNB demo (noble 0.6.1) | — | Test vector from the demo verifies with `pqVerify` |
-| 3.10 | Grant application (BNB Chain builder grants) | 👤 | Submitted |
+| 3.10 | ~~Grant application~~ dropped (decision Dec 11) | — | — |
 
-## Phase 4: Weeks 3 to 8 (to BSC PQ testnet, about January 2027): 3 of 7 done
+## Phase 4: Weeks 3 to 8 (to BSC PQ testnet, about January 2027): 4 of 7 done
 
 | # | Task | Gate |
 | --- | --- | --- |
@@ -94,8 +108,8 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 | 4.3 | ✅ [bsc-pq-accounts.md](bsc-pq-accounts.md). Bundler compatibility notes (SLH-DSA needs larger UserOp limits) | 3.7 |
 | 4.4 | ✅ `pnpm compat --rpc …` → `docs/compat/`. Compatibility suite that runs against each devnet reset | — |
 | 4.5 | ✅ `newl1 registry sign/verify`; `NEWL1_TRUSTED_SIGNERS`. Signed remote profile registry (verify signature in `mergeRegistry`) | — |
-| 4.6 | Web version of the scanner (paste address → report) | optional |
-| 4.7 | Decide Go or Rust port based on users | API stable |
+| 4.6 | ✅ Web version of the scanner: `apps/web-scanner` (address or source → report, JSON/SARIF, share links); deploy with the `web-scanner` workflow once public | — |
+| 4.7 | Rust port (decided Dec 11) | after v0.1 |
 
 ## Risks to watch
 

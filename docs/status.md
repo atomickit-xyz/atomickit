@@ -11,7 +11,7 @@ Keep this page current. It is the project's main trust signal.
 | 0x76 wire encoding | **Layout and signing hashes confirmed on Devnet-2** (Dec 11). The node answered `self-sponsored fee payer` when one key signed both the account and sponsor hashes, so both hashes recover correctly. Execution not yet seen (needs funds) | `sdk/tx0x76.ts`, evidence in [0x76-format.md](0x76-format.md) |
 | Keychain (access key) signature `0x04 ‖ account ‖ sig` | Confirmed on Devnet-2 | `keychainSignature` |
 | Sponsored (fee-payer) 0x76 | Confirmed on Devnet-2: account signs with slot 10 = `0x00`, sponsor signs with slot 10 = sender address | `signFeePayer` |
-| Inline key authorization | Shape confirmed (8 fields; field 7 < 2^64); signing hash **unknown** after 771 candidates | `signKeyAuthorization` |
+| Inline key authorization | Field meanings partly confirmed (chain ID, signature kind 0–2, optional fields 5/6). **Not supported on Devnet-2**: rejected by a shape check before any signature check, so the signing hash cannot be tested there | `signKeyAuthorization`; `codec-probe` variant `inline-key-grant` |
 | Gateway bundle: 32 txs, 5M gas, 254 KiB, 60 s, per-tx outcomes | Documented, unmerged (PR #983) | `sdk/limits.ts` `GATEWAY_BUNDLE` |
 | New L1 PQ signing format | **Announced only**. Our candidate (SLH-DSA-SHAKE-128s access key, Tempo-style) is rejected by Devnet-2, as expected | `sdk/pqAccount.ts`; test with `newl1 codec-probe` on Devnet-3 |
 | BEP-736 sizes and gas | Draft | `sdk/pq.ts` `PQ_TABLE` |
@@ -19,4 +19,5 @@ Keep this page current. It is the project's main trust signal.
 | BEP-736 pure vs pre-hash ML-DSA, context string | Pure, empty context: **matches BNB's ERC-4337 demo** (noble 0.6.1, cross-verified Dec 11) | `sdk/pq.ts` `pqSign`, `sdk/bscPq.ts` |
 | ML-DSA-44 correctness | Byte-identical to dilithium-py (independent implementation) | `pnpm kat` |
 | Devnet-2 genesis hash | Observed Dec 11, pinned | `newl1Devnet2.genesisHash` |
+| Browser access to New L1 RPC | Devnet-2 sends no CORS headers (web scanner cannot call it); BSC mainnet and testnet RPCs allow it | `apps/web-scanner` |
 | BSC Testnet genesis hash | Observed live Dec 11 | `bscTestnet.genesisHash` |

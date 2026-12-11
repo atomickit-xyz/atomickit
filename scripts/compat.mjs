@@ -42,7 +42,7 @@ const summary = {
   clientVersion: caps.clientVersion ?? null,
   newl1Methods: caps.newl1Methods ?? {},
   gatewayReachable: caps.gatewayReachable ?? null,
-  codec: Object.fromEntries(["root-secp256k1", "access-key-secp256k1", "self-sponsored", "pq-access-key"].map((v) => [v, verdict(v)])),
+  codec: Object.fromEntries(["root-secp256k1", "access-key-secp256k1", "self-sponsored", "inline-key-grant", "pq-access-key"].map((v) => [v, verdict(v)])),
   getKeyWorks: keys.code === 0,
   simWorks: sim.code === 0,
 };

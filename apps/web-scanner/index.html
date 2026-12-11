@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PQ readiness scanner for BNB Chain contracts</title>
+    <meta name="description" content="Check whether a contract keeps working when accounts switch to post-quantum keys. Runs in your browser." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='2' height='10' fill='%231b2330'/%3E%3Crect x='5' y='3' width='10' height='10' fill='%232f4ba6'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <p class="unofficial">Unofficial community tool, not affiliated with BNB Chain.</p>
+      <h1>Will this contract still work when accounts move to post‑quantum keys?</h1>
+      <p class="lede">
+        A post-quantum signature is dozens of times longer than today's. Contracts that expect 65-byte signatures,
+        call <code>ecrecover</code>, or only trust externally owned accounts stop working for those accounts.
+      </p>
+
+      <figure class="ruler" aria-labelledby="ruler-caption">
+        <div class="bar" style="--bytes: 65"><span class="fill"></span><span class="label">ECDSA, today</span><span class="size">65 bytes</span></div>
+        <div class="bar" style="--bytes: 2420"><span class="fill"></span><span class="label">ML-DSA-44</span><span class="size">2,420 bytes</span></div>
+        <div class="bar" style="--bytes: 7856"><span class="fill"></span><span class="label">SLH-DSA-128s</span><span class="size">7,856 bytes</span></div>
+        <figcaption id="ruler-caption">Signature size, drawn to scale. Sizes from the BEP-736 draft.</figcaption>
+      </figure>
+    </header>
+
+    <main>
+      <section class="scan" aria-labelledby="scan-title">
+        <h2 id="scan-title">Check a contract</h2>
+
+        <div class="modes" role="tablist" aria-label="What to check">
+          <button role="tab" id="tab-address" aria-controls="panel-address" aria-selected="true">Deployed address</button>
+          <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">Solidity source</button>
+        </div>
+
+        <form id="panel-address" role="tabpanel" aria-labelledby="tab-address" novalidate>
+          <label for="address">Contract address</label>
+          <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="0x…" inputmode="text" />
+
+          <div class="row">
+            <div class="field">
+              <label for="network">Network</label>
+              <select id="network" name="network">
+                <option value="bsc">BNB Smart Chain</option>
+                <option value="bsc-testnet">BSC Testnet</option>
+                <option value="newl1-devnet-2">New L1 Devnet-2</option>
+                <option value="custom">Other RPC URL</option>
+              </select>
+            </div>
+            <div class="field" id="rpc-field" hidden>
+              <label for="rpc">RPC URL</label>
+              <input id="rpc" name="rpc" type="url" spellcheck="false" placeholder="https://" />
+            </div>
+          </div>
+
+          <div class="field" id="keys-field" hidden>
+            <label for="keys">Access key IDs to check <span class="hint">(New L1 accounts, optional, one per line)</span></label>
+            <textarea id="keys" name="keys" rows="2" spellcheck="false" placeholder="0x…"></textarea>
+          </div>
+
+          <button type="submit" class="primary">Check address</button>
+        </form>
+
+        <form id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden novalidate>
+          <label for="source">Paste a Solidity file</label>
+          <textarea id="source" name="source" rows="12" spellcheck="false" placeholder="// SPDX-License-Identifier: MIT&#10;pragma solidity ^0.8.24;&#10;…"></textarea>
+          <div class="row actions">
+            <button type="submit" class="primary">Check source</button>
+            <button type="button" class="quiet" id="load-example">Use an example contract</button>
+          </div>
+        </form>
+
+        <p class="privacy">Runs in your browser. The only request is <code>eth_getCode</code> (and <code>newl1_getKey</code> for key IDs) to the RPC you pick. Pasted source never leaves this page.</p>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden></section>
+    </main>
+
+    <footer>
+      <p>
+        Heuristic and advisory: expect false positives. The same checks run in CI with the
+        <a href="https://github.com/knoxpqc/newl1-sdk/tree/main/packages/cli">newl1 CLI</a>
+        (<code>newl1 scan ./contracts --format sarif</code>). Source on
+        <a href="https://github.com/knoxpqc/newl1-sdk">GitHub</a>, MIT licensed.
+      </p>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

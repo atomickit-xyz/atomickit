@@ -1,11 +1,11 @@
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";
 import { rpcCall, RpcError } from "./rpc.js";
-import { buildBatch, signBatchSecp256k1, signBatchWithAccessKey, signFeePayer } from "./tx0x76.js";
+import { buildBatch, signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization } from "./tx0x76.js";
 import { pqAccessKey, buildPqKeyAuthorization, signBatchWithPqAccessKey } from "./pqAccount.js";
 
-export type ProbeVerdict = "hash-confirmed" | "decoded" | "format-rejected" | "signature-rejected" | "unknown";
-export type ProbeVariant = "root-secp256k1" | "access-key-secp256k1" | "self-sponsored" | "pq-access-key";
+export type ProbeVerdict = "hash-confirmed" | "decoded" | "not-supported" | "format-rejected" | "signature-rejected" | "unknown";
+export type ProbeVariant = "root-secp256k1" | "access-key-secp256k1" | "self-sponsored" | "inline-key-grant" | "pq-access-key";
 
 export interface CodecProbeResult {
   variant: ProbeVariant;
@@ -27,6 +27,8 @@ export function classifyProbe(variant: ProbeVariant, sender: Hex, msg: string, s
     return r("hash-confirmed", "Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct.");
   if (FUNDS_RE.test(msg)) return r("decoded", "Node decoded the tx and checked the sender's balance.");
   if (KEY_INACTIVE_RE.test(msg)) return r("decoded", "Node decoded the keychain signature and looked up the access key (expected: the key is not registered).");
+  if (/shape is not executable/i.test(msg))
+    return r("not-supported", "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents.");
   if (/invalid NewL1 signature/i.test(msg)) return r("signature-rejected", "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).");
   if (FORMAT_RE.test(msg)) return r("format-rejected", "Node could not decode the tx: the 0x76 layout changed. Re-run packages/sdk/scripts/discover-0x76.mjs.");
   if (SIG_RE.test(msg)) return r("signature-rejected", "Node decoded the tx but rejected the signature or key authorization.");
@@ -68,6 +70,12 @@ export async function probeCodec(rpcUrl: string): Promise<CodecProbeResult[]> {
   // Same key as sender and sponsor: a node that recovers both correctly answers "self-sponsored".
   const txS = await signFeePayer(buildBatch({ chainId, nonce: 0n, gas: 100_000n, ...fees, calls: [{ to: target }], sponsored: true }), sender, pk);
   results.push(await send("self-sponsored", await signBatchSecp256k1(txS, pk)));
+
+  // Inline grant of a new secp256k1 access key, used in the same tx (keychain-signed by that key).
+  const grantKey = generatePrivateKey();
+  const grant = await signKeyAuthorization({ chainId, keyType: 0, keyId: privateKeyToAccount(grantKey).address, account: sender }, pk);
+  const txG = buildBatch({ chainId, nonce: 0n, gas: 300_000n, ...fees, calls: [{ to: target }], keyAuthorization: grant });
+  results.push(await send("inline-key-grant", await signBatchWithAccessKey(txG, sender, grantKey)));
 
   const key = pqAccessKey(crypto.getRandomValues(new Uint8Array(32)));
   const keyAuthorization = await buildPqKeyAuthorization({ chainId, account: sender, key, rootPrivateKey: pk });

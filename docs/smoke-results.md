@@ -3,6 +3,22 @@
 One entry per run of [smoke-checklist.md](smoke-checklist.md), newest first.
 ✅ passed · ⏸ cannot run yet (reason given) · 👤 needs the maintainer
 
+## Dec 11, 2026 (evening): web scanner and key-authorization probe
+
+**Result: 38 of 38 automated checks passed** (one more than the morning run: the web scanner build). 74 unit tests.
+Same commands as below, on the commit that adds this entry.
+
+Changes since `ca98e1a`, and their checks:
+
+| Check | Result |
+| --- | --- |
+| `pnpm web:build` (type-check and build) | ✅ |
+| Web scanner in headless Chromium: invalid address message, BSC mainnet scan, share link, wallet address, Devnet-2 CORS message, custom RPC, keyboard tabs, example source findings, SARIF download, no horizontal scroll at 375 px | ✅ 12 of 12 (console shows only Chrome's own logs of the expected Devnet-2 CORS block) |
+| Permit2 on BSC mainnet | ✅ 3 findings; the false PQ005 (missed padded EIP-1271 selector) is fixed and covered by tests |
+| `codec-probe` on Devnet-2 | ✅ root and access-key: decoded; self-sponsored: hash-confirmed; inline-key-grant: not-supported; PQ: signature-rejected |
+
+Everything ⏸ or 👤 in the morning entry is unchanged, except that funded checks are now dropped by decision (see the implementation plan).
+
 ## Dec 11, 2026, commit `ca98e1a` (pre-Devnet-3, v0.0.1 candidate)
 
 **Result: 37 of 37 automated checks passed; packaging also passed on Node 20.19.0. Not released.**
