@@ -92,7 +92,7 @@ await client.sendBatch({ calls: [approve, swap], gas: 120_000n });
 // one 0x76 transaction: both calls succeed, or neither does</code></pre>
         <figure class="demo">
           <div class="scroll" tabindex="0" role="region" aria-label="Terminal output, scrolls sideways on small screens">
-          <img src="../../docs/media/demo.svg" width="883" height="907" loading="lazy"
+          <img id="demo" width="883" height="907" loading="lazy"
             alt="Terminal output. newl1 doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. newl1 codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes, and rejects the candidate post-quantum signature as expected. newl1 scan: two high and two medium post-quantum findings in an example contract." />
           </div>
           <figcaption>Real output from <code>doctor</code>, <code>codec-probe</code> and <code>scan</code>, recorded on December 11.</figcaption>

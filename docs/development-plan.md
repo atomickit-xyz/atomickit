@@ -32,7 +32,7 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
 - [x] 1.5 Pack test: install the tarballs in an empty project (Node 20.19 and 22)
 - [x] 1.6 `scan --ignore` and inline suppressions
 - [x] 1.7 Encrypted keystore by default for `keygen --out`
-- [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the web scanner
+- [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the site (landing page and scanner)
 - [x] 1.10 Terminal demo (`docs/media/demo.svg`, `demo.cast`)
 - [x] Exit check: smoke A, B and C pass
 
