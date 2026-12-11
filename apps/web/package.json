@@ -1,8 +1,8 @@
 {
-  "name": "@onchain-nomad/newl1-web-scanner",
+  "name": "@onchain-nomad/newl1-web",
   "version": "0.0.1",
   "private": true,
-  "description": "Browser version of the newl1 post-quantum readiness scanner",
+  "description": "Project landing page and the browser version of the newl1 post-quantum readiness scanner",
   "type": "module",
   "scripts": {
     "dev": "vite",

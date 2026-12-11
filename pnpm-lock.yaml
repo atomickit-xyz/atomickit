@@ -179,7 +179,7 @@ importers:
         specifier: ^4.0.0
         version: 4.1.12(@types/node@22.20.8)(vite@8.4.2(@types/node@22.20.8))
 
-  apps/web-scanner:
+  apps/web:
     devDependencies:
       vite:
         specifier: 8.4.2

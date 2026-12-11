@@ -20,7 +20,8 @@
 - Scanner: `--ignore <glob>`, `newl1-scan-ignore` inline and file suppressions, PQ010 classical access keys via `newl1_getKey` (`--key-id`).
 - BSC ERC-4337 PQ accounts: `bscPqOwner`, `signUserOperationPq`, `verifyPqUserOpSignature`, `verifyViaPrecompile` (compatible with bnb-chain/erc4337-pqc-wallet-demo).
 - ML-DSA-44 known-answer check against dilithium-py (`pnpm kat`, CI job `kat`); compatibility suite (`pnpm compat`); demo recording (`pnpm record-demo`).
-- Web scanner (`apps/web-scanner`): address or Solidity source → findings in the browser, JSON/SARIF download, share links; GitHub Pages workflow.
+- Web scanner (`apps/web`, at `/scan/`): address or Solidity source → findings in the browser, JSON/SARIF download, share links; GitHub Pages workflow.
+- Landing page (`apps/web`): what is confirmed vs unknown about New L1, the three kinds of bundle, PQ readiness, install commands.
 - Scanner: detects selectors stored as left-aligned `PUSH32` constants (fixes a false PQ005 on Permit2); bytecode scanning no longer needs Node's `Buffer`.
 - `codec-probe`: `inline-key-grant` variant and `not-supported` verdict.
 - Release workflow (tag `v*` → build, test, smoke, publish with provenance); pack test (`pnpm pack-test`).

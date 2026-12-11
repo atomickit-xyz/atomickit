@@ -57,7 +57,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 ### Dec 12 (T-2): get ready
 - [ ] 👤 Create npm org, X handle, forum account; join BNB developer chats (A12)
 - [ ] 👤 Bridge Devnet-2 tBNB back to BSC Testnet; keep some to bridge to Devnet-3
-- [ ] 🤖 Polish README (A2), draft landing page (A5), logo (A11)
+- [ ] 🤖 Polish README (A2), logo (A11). Landing page (A5) drafted Dec 11 in `apps/web`
 - [ ] 🤖 Release workflow + publish dry run (implementation plan 1.4, 1.5)
 
 ### Dec 13 (T-1): pre-launch

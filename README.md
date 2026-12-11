@@ -20,7 +20,7 @@ New L1 has a native atomic batch transaction (type `0x76`, 1 to 64 calls) and a 
 | [`@onchain-nomad/newl1-profiles`](packages/profiles) | Network profiles with per-field provenance (confirmed / draft / unknown) |
 | [`@onchain-nomad/newl1-sdk`](packages/sdk) | 0x76 batch codec (incl. sponsored), viem extension, nonce/retry, Gateway bundles, PQ signers, BSC ERC-4337 PQ accounts |
 | [`@onchain-nomad/newl1-scanner`](packages/scanner) | PQ readiness scan of Solidity, off-chain code, bytecode and deployed contracts |
-| [web scanner](apps/web-scanner) | The scanner as a static page: paste an address or Solidity source (`pnpm web`) |
+| [web](apps/web) | Landing page, and the scanner as a static page at `/scan/`: paste an address or Solidity source (`pnpm web`) |
 | [`@onchain-nomad/newl1-cli`](packages/cli) | `newl1 doctor`, `send`, `sim`, `bundle`, `keys`, `scan`, `keygen`, `codec-probe`, `registry`, `limits`, `profiles` |
 
 ## Quickstart

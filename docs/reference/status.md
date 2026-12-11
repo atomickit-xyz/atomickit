@@ -20,7 +20,7 @@ Keep this page current. It is the project's main trust signal.
 | ML-DSA-44 correctness | Byte-identical to dilithium-py and to the Rust `fips204` crate (independent implementations) | `pnpm kat`; `cargo test` in `rust/` |
 | SLH-DSA-128s correctness | Byte-identical to the Rust `fips205` crate (independent implementation) | `cargo test` in `rust/` |
 | Devnet-2 genesis hash | Observed Dec 11, pinned | `newl1Devnet2.genesisHash` |
-| Browser access to New L1 RPC | Devnet-2 sends no CORS headers (web scanner cannot call it); BSC mainnet and testnet RPCs allow it | `apps/web-scanner` |
+| Browser access to New L1 RPC | Devnet-2 sends no CORS headers (web scanner cannot call it); BSC mainnet and testnet RPCs allow it | `apps/web` (`/scan/`) |
 | BSC Testnet genesis hash | Observed live Dec 11 | `bscTestnet.genesisHash` |
 
 ## Risks to watch

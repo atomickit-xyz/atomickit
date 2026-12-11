@@ -1,0 +1,28 @@
+# newl1 web
+
+The project's static site, built with Vite:
+
+- `/` (`index.html`): the landing page. Its New L1 facts mirror [status.md](../../docs/reference/status.md);
+  update both together. The terminal demo is `docs/media/demo.svg`, bundled at build time, so
+  `pnpm record-demo` updates the page too.
+- `/scan/` (`scan/index.html`): the post-quantum readiness scanner as a static page. Paste a contract address
+  (BNB Smart Chain, BSC Testnet, New L1, or any RPC that allows browser requests) or Solidity source and get
+  the same findings as `newl1 scan`.
+
+Scanner details:
+
+- Runs entirely in the browser. Requests go only to the RPC the user picks (`eth_chainId`, `eth_getCode`,
+  `newl1_getKey`). Pasted source never leaves the page.
+- Shareable results: `#network=bsc&address=0x…` runs the check on load.
+- Downloads JSON and SARIF.
+- Uses the scanner's own source (`packages/scanner/src`), so the web page and the CLI cannot drift apart.
+
+```bash
+pnpm web          # dev server
+pnpm web:build    # static files in apps/web/dist
+```
+
+Deploy: run the `site` workflow (GitHub Pages) once the repository is public and Pages is enabled.
+
+Known limit: New L1 Devnet-2's RPC does not send CORS headers, so browsers cannot call it. The page says so and
+points to the CLI.
