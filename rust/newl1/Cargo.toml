@@ -10,8 +10,8 @@ publish = false
 
 [features]
 default = ["pq"]
-# ML-DSA-44 keygen, signing and verification (FIPS 204).
-pq = ["dep:fips204"]
+# ML-DSA-44 (FIPS 204) and SLH-DSA-128s (FIPS 205) keygen, signing and verification.
+pq = ["dep:fips204", "dep:fips205"]
 
 [dependencies]
 alloy-primitives = { version = "1", default-features = false, features = ["std"] }
@@ -19,6 +19,7 @@ k256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"]
 hkdf = "0.12"
 sha2 = "0.10"
 fips204 = { version = "0.4", optional = true }
+fips205 = { version = "0.4", optional = true, default-features = false, features = ["default-rng", "slh_dsa_sha2_128s", "slh_dsa_shake_128s"] }
 
 [dev-dependencies]
 serde_json = "1"

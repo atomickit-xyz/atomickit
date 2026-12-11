@@ -17,7 +17,8 @@ Keep this page current. It is the project's main trust signal.
 | BEP-736 sizes and gas | Draft | `sdk/pq.ts` `PQ_TABLE` |
 | BEP-736 precompile addresses | **Conflict**: 0x71/0x72 vs 0x101/0x102 | `bscTestnet.pqPrecompiles`; `doctor` probes both. Not active on BSC Testnet as of Dec 11. |
 | BEP-736 pure vs pre-hash ML-DSA, context string | Pure, empty context: **matches BNB's ERC-4337 demo** (noble 0.6.1, cross-verified Dec 11) | `sdk/pq.ts` `pqSign`, `sdk/bscPq.ts` |
-| ML-DSA-44 correctness | Byte-identical to dilithium-py (independent implementation) | `pnpm kat` |
+| ML-DSA-44 correctness | Byte-identical to dilithium-py and to the Rust `fips204` crate (independent implementations) | `pnpm kat`; `cargo test` in `rust/` |
+| SLH-DSA-128s correctness | Byte-identical to the Rust `fips205` crate (independent implementation) | `cargo test` in `rust/` |
 | Devnet-2 genesis hash | Observed Dec 11, pinned | `newl1Devnet2.genesisHash` |
 | Browser access to New L1 RPC | Devnet-2 sends no CORS headers (web scanner cannot call it); BSC mainnet and testnet RPCs allow it | `apps/web-scanner` |
 | BSC Testnet genesis hash | Observed live Dec 11 | `bscTestnet.genesisHash` |

@@ -222,3 +222,43 @@ fn ml_dsa_44_matches_typescript() {
         assert!(!ml_dsa_44_verify(&kp.public_key, &digest, &det[1..]));
     }
 }
+
+#[cfg(feature = "pq")]
+#[test]
+fn slh_dsa_matches_typescript() {
+    use newl1::pq::{slh_dsa_verify, SlhDsaKeyPair, SLH_DSA_128S_SIGNATURE_LEN};
+    let v: Value = serde_json::from_str(include_str!("vectors/slh-dsa.json")).unwrap();
+    let cases = v.as_array().unwrap();
+    assert_eq!(cases.len(), 4);
+    for (i, c) in cases.iter().enumerate() {
+        let scheme = match s(c, "scheme").unwrap() {
+            "slh-dsa-sha2-128s" => PqScheme::SlhDsaSha2_128s,
+            "slh-dsa-shake-128s" => PqScheme::SlhDsaShake128s,
+            other => panic!("unknown scheme {other}"),
+        };
+        let master: [u8; 32] = bytes(s(c, "masterSeed").unwrap()).try_into().unwrap();
+        let digest: [u8; 32] = bytes(s(c, "digest").unwrap()).try_into().unwrap();
+        let kp = SlhDsaKeyPair::from_master_seed(scheme, &master).unwrap();
+        assert_eq!(hx(&kp.public_key), s(c, "publicKey").unwrap(), "{scheme:?}: public key");
+        assert_eq!(hx(kp.secret_key()), s(c, "secretKey").unwrap(), "{scheme:?}: secret key");
+        let det = kp.sign_deterministic(&digest).unwrap();
+        assert_eq!(det.len(), SLH_DSA_128S_SIGNATURE_LEN);
+        assert_eq!(hx(&det), s(c, "deterministicSignature").unwrap(), "{scheme:?}: deterministic signature");
+        assert!(slh_dsa_verify(scheme, &kp.public_key, &digest, &det));
+        let mut other = digest;
+        other[31] ^= 1;
+        assert!(!slh_dsa_verify(scheme, &kp.public_key, &other, &det));
+        let wrong_scheme =
+            if scheme == PqScheme::SlhDsaSha2_128s { PqScheme::SlhDsaShake128s } else { PqScheme::SlhDsaSha2_128s };
+        assert!(!slh_dsa_verify(wrong_scheme, &kp.public_key, &digest, &det));
+        assert!(!slh_dsa_verify(PqScheme::MlDsa44, &kp.public_key, &digest, &det));
+        assert!(!slh_dsa_verify(scheme, &kp.public_key, &digest, &det[1..]));
+        if i < 2 {
+            // Hedged signatures differ from the deterministic one but still verify.
+            let hedged = kp.sign(&digest).unwrap();
+            assert_ne!(hedged, det);
+            assert!(slh_dsa_verify(scheme, &kp.public_key, &digest, &hedged));
+        }
+    }
+    assert!(SlhDsaKeyPair::from_master_seed(PqScheme::MlDsa44, &[0; 32]).is_err());
+}

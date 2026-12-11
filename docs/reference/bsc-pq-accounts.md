@@ -19,7 +19,7 @@ verifyPqUserOpSignature("ml-dsa-44", userOperation.signature, hash, owner.ownerK
 | Signing mode: pure FIPS 204/205, empty context, over the 32-byte userOpHash | Matches the demo's `@noble/post-quantum` 0.6.1 calls |
 | SDK signatures verify in noble 0.6.1, and 0.6.1 signatures verify in the SDK | ✅ all three schemes |
 | ML-DSA-44 vs **dilithium-py** (independent implementation) | ✅ byte-identical keys and deterministic signatures (`pnpm kat`, CI job `kat`) |
-| SLH-DSA vs an independent implementation | ⚠️ not yet: no trusted independent package available here; checked against noble 0.6.1 only |
+| SLH-DSA vs an independent implementation | ✅ SHA2-128s and SHAKE-128s keys and deterministic signatures byte-identical to the Rust `fips205` crate (`cargo test` in `rust/`, CI job `rust`) |
 | userOpHash | viem `getUserOperationHash` v0.8 (EIP-712), computed locally |
 | Precompile verification on BSC Testnet | ⚠️ precompiles not active yet (`newl1 doctor --profile bsc-testnet`) |
 

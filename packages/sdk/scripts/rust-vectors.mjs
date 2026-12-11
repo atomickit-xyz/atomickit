@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { privateKeyToAccount } from "viem/accounts";
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
+import { slh_dsa_sha2_128s, slh_dsa_shake_128s } from "@noble/post-quantum/slh-dsa.js";
 import {
   buildBatch, batchSignPayload, batchAccessKeySignPayload, feePayerSignPayload, keyAuthorizationHash,
   signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization, deriveSchemeSeed, pqKeygen,
@@ -79,8 +80,28 @@ for (let i = 0; i < 3; i++) {
   });
 }
 
+// SLH-DSA signing is slow, so two cases per scheme.
+const slhImpl = { "slh-dsa-sha2-128s": slh_dsa_sha2_128s, "slh-dsa-shake-128s": slh_dsa_shake_128s };
+const slhDsa = [];
+for (let i = 0; i < 2; i++) {
+  const master = new Uint8Array(32).map((_, j) => (i * 17 + j * 5 + 3) & 0xff);
+  const digest = new Uint8Array(32).map((_, j) => (i * 7 + j * 11 + 2) & 0xff);
+  for (const [scheme, impl] of Object.entries(slhImpl)) {
+    const kp = pqKeygen(scheme, master);
+    slhDsa.push({
+      scheme,
+      masterSeed: hex(master),
+      publicKey: hex(kp.publicKey),
+      secretKey: hex(kp.secretKey),
+      digest: hex(digest),
+      deterministicSignature: hex(impl.sign(digest, kp.secretKey, { extraEntropy: false })),
+    });
+  }
+}
+
 mkdirSync(outDir, { recursive: true });
 const keys = { rootKey, accessKey, sponsorKey, account };
 writeFileSync(join(outDir, "codec.json"), JSON.stringify({ keys, cases: codec }, null, 2) + "\n");
 writeFileSync(join(outDir, "pq.json"), JSON.stringify(mlDsa, null, 2) + "\n");
-console.log(`wrote ${codec.length} codec cases and ${mlDsa.length} ML-DSA-44 cases to ${outDir}`);
+writeFileSync(join(outDir, "slh-dsa.json"), JSON.stringify(slhDsa, null, 2) + "\n");
+console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases and ${slhDsa.length} SLH-DSA cases to ${outDir}`);
