@@ -2,7 +2,8 @@
 //!
 //! - [`tx`]: the 0x76 batch codec (build, sign, sponsor, serialize, parse).
 //! - [`secp`]: 65-byte secp256k1 signatures that match viem byte for byte.
-//! - [`pq`]: post-quantum seed derivation and ML-DSA-44 (feature `pq`).
+//! - [`pq`]: post-quantum seed derivation, ML-DSA-44 and SLH-DSA-128s (feature `pq`).
+//! - `pq_account`: candidate PQ access keys for an existing address (feature `pq`; format unverified).
 //! - [`rlp`], [`limits`]: the pieces underneath.
 //!
 //! Tests check every output against vectors exported from the TypeScript SDK
@@ -17,6 +18,8 @@ pub struct ReadmeDoctests;
 
 pub mod limits;
 pub mod pq;
+#[cfg(feature = "pq")]
+pub mod pq_account;
 pub mod rlp;
 pub mod secp;
 pub mod tx;

@@ -262,3 +262,58 @@ fn slh_dsa_matches_typescript() {
     }
     assert!(SlhDsaKeyPair::from_master_seed(PqScheme::MlDsa44, &[0; 32]).is_err());
 }
+
+#[cfg(feature = "pq")]
+#[test]
+fn pq_access_key_matches_typescript() {
+    use newl1::pq_account::*;
+    let v: Value = serde_json::from_str(include_str!("vectors/pq-account.json")).unwrap();
+    let master: [u8; 32] = bytes(s(&v, "masterSeed").unwrap()).try_into().unwrap();
+    let account = addr(s(&v, "account").unwrap());
+    let root = Secp256k1Key::from_slice(&[0x11; 32]).unwrap();
+    assert_eq!(root.address(), account);
+    assert_eq!(v["keyType"], PQ_KEY_TYPE);
+    assert_eq!(s(&v, "signaturePrefix").unwrap(), hx([PQ_SIGNATURE_PREFIX]));
+
+    let key = PqAccessKey::from_master_seed(&master).unwrap().deterministic();
+    assert_eq!(hx(key.public_key()), s(&v, "publicKey").unwrap());
+    assert_eq!(key.key_id(), addr(s(&v, "keyId").unwrap()), "key ID (ox deriveSlhDsa128Address)");
+
+    // The grant Rust builds equals the one TS built and signed.
+    let grant = build_pq_key_authorization(1105, account, &key, &root).unwrap();
+    let f = fields(&v["fields"]);
+    assert_eq!(Some(&grant), f.key_authorization.as_ref());
+    assert_eq!(hx(key_authorization_hash(&grant)), s(&v, "keyAuthorizationHash").unwrap());
+
+    let tx = build_batch(f).unwrap();
+    assert_eq!(hx(access_key_sign_payload(&tx, account)), s(&v, "accessKeySignPayload").unwrap());
+    let raw = sign_batch_with_pq_access_key(&tx, account, &key).unwrap();
+    assert_eq!(hx(&raw), s(&v, "deterministicSigned").unwrap(), "deterministic PQ batch");
+
+    let ok = PqVerification { ok: true, account: Some(account), key_id: Some(key.key_id()) };
+    assert_eq!(verify_pq_batch_signature(&raw).unwrap(), ok);
+
+    // Hedged signing (the default) verifies too.
+    let hedged_key = PqAccessKey::from_master_seed(&master).unwrap();
+    let hedged = sign_batch_with_pq_access_key(&tx, account, &hedged_key).unwrap();
+    assert_ne!(hedged, raw);
+    assert_eq!(verify_pq_batch_signature(&hedged).unwrap(), ok);
+
+    // A signature made for another account does not verify when moved to this one.
+    let other = Address::repeat_byte(0xbb);
+    let mut moved =
+        parse_batch(&sign_batch_with_pq_access_key(&tx, other, &key).unwrap()).unwrap().signature.unwrap().to_vec();
+    moved[1..21].copy_from_slice(account.as_slice());
+    let moved_raw = serialize_signed_batch(&tx, &moved).unwrap();
+    assert!(!verify_pq_batch_signature(&moved_raw).unwrap().ok);
+
+    // Wrong shapes: secp256k1 access-key signature, and a non-0x06 inner prefix.
+    let secp = sign_batch_with_access_key(&tx, account, &root).unwrap();
+    assert_eq!(verify_pq_batch_signature(&secp).unwrap(), PqVerification { ok: false, account: None, key_id: None });
+    let mut bad_prefix = parse_batch(&raw).unwrap().signature.unwrap().to_vec();
+    bad_prefix[21] = 0x05;
+    let r = verify_pq_batch_signature(&serialize_signed_batch(&tx, &bad_prefix).unwrap()).unwrap();
+    assert_eq!(r, PqVerification { ok: false, account: Some(account), key_id: None });
+
+    assert!(pq_key_id(&[0u8; 31]).is_err());
+}

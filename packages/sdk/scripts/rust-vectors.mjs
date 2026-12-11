@@ -6,9 +6,12 @@ import { fileURLToPath } from "node:url";
 import { privateKeyToAccount } from "viem/accounts";
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
 import { slh_dsa_sha2_128s, slh_dsa_shake_128s } from "@noble/post-quantum/slh-dsa.js";
+import { concatHex } from "viem";
 import {
   buildBatch, batchSignPayload, batchAccessKeySignPayload, feePayerSignPayload, keyAuthorizationHash,
   signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization, deriveSchemeSeed, pqKeygen,
+  pqAccessKey, buildPqKeyAuthorization, signBatchWithPqAccessKey, keychainSignature, serializeSignedBatch,
+  PQ_SIGNATURE_PREFIX, PQ_KEY_TYPE,
 } from "../dist/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -99,9 +102,37 @@ for (let i = 0; i < 2; i++) {
   }
 }
 
+// PQ access key (candidate format, pqAccount.ts). TS signs hedged, so the deterministic batch is
+// assembled from the same pieces with extraEntropy: false, then checked against TS's own output
+// everywhere except the random signature bytes.
+const pqMaster = new Uint8Array(32).fill(5);
+const pqKey = pqAccessKey(pqMaster);
+const pqGrant = await buildPqKeyAuthorization({ chainId: 1105, account, key: pqKey, rootPrivateKey: rootKey });
+const pqTx = buildBatch({ ...base, gas: 500_000n, nonce: 9n, calls: [{ to: A }], keyAuthorization: pqGrant });
+const pqPayload = batchAccessKeySignPayload(pqTx, account);
+const pqSecret = pqKeygen("slh-dsa-shake-128s", pqMaster).secretKey;
+const pqDetSig = hex(slh_dsa_shake_128s.sign(Buffer.from(pqPayload.slice(2), "hex"), pqSecret, { extraEntropy: false }));
+const pqAccount = {
+  keyType: PQ_KEY_TYPE,
+  signaturePrefix: PQ_SIGNATURE_PREFIX,
+  masterSeed: hex(pqMaster),
+  publicKey: pqKey.publicKey,
+  keyId: pqKey.keyId,
+  account,
+  fields: JSON.parse(JSON.stringify({ ...base, gas: 500_000n, nonce: 9n, calls: [{ to: A }], keyAuthorization: pqGrant }, (_, x) => str(x))),
+  keyAuthorizationHash: keyAuthorizationHash(pqGrant),
+  accessKeySignPayload: pqPayload,
+  deterministicSigned: serializeSignedBatch(pqTx, keychainSignature(account, concatHex([PQ_SIGNATURE_PREFIX, pqKey.publicKey, pqDetSig]))),
+};
+const hedged = signBatchWithPqAccessKey(pqTx, account, pqKey);
+const sigHexLen = 2 * 7856;
+if (hedged.length !== pqAccount.deterministicSigned.length || hedged.slice(0, -sigHexLen) !== pqAccount.deterministicSigned.slice(0, -sigHexLen))
+  throw new Error("deterministic PQ batch does not match signBatchWithPqAccessKey's layout");
+
 mkdirSync(outDir, { recursive: true });
 const keys = { rootKey, accessKey, sponsorKey, account };
 writeFileSync(join(outDir, "codec.json"), JSON.stringify({ keys, cases: codec }, null, 2) + "\n");
 writeFileSync(join(outDir, "pq.json"), JSON.stringify(mlDsa, null, 2) + "\n");
+writeFileSync(join(outDir, "pq-account.json"), JSON.stringify(pqAccount, null, 2) + "\n");
 writeFileSync(join(outDir, "slh-dsa.json"), JSON.stringify(slhDsa, null, 2) + "\n");
-console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases and ${slhDsa.length} SLH-DSA cases to ${outDir}`);
+console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases, ${slhDsa.length} SLH-DSA cases and 1 PQ access-key case to ${outDir}`);

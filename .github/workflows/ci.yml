@@ -63,4 +63,4 @@ jobs:
       - run: pnpm rust:vectors
       - run: git diff --exit-code rust/newl1/tests/vectors
       - working-directory: rust
-        run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo test --no-default-features
+        run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo clippy --all-targets --no-default-features -- -D warnings && cargo test && cargo test --no-default-features

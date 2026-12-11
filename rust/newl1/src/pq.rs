@@ -4,6 +4,7 @@
 //! and SLH-DSA-SHA2-128s / SHAKE-128s need the `pq` feature (on by default).
 //! All signing is pure (not pre-hash) with an empty context, like the TypeScript SDK.
 
+#[cfg(feature = "pq")]
 use crate::Error;
 use hkdf::Hkdf;
 use sha2::Sha256;
