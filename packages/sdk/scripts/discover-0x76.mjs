@@ -2,7 +2,7 @@
 // Sends candidate encodings from a fresh, EMPTY key and prints each node error.
 // "insufficient funds" (or a sender-related error) means the node decoded the tx.
 // Usage (from repo root): pnpm exec node packages/sdk/scripts/discover-0x76.mjs <rpc-url>
-// Stage 1 of the Dec 11, 2026 discovery (outer layout + signature form). See docs/0x76-format.md.
+// Stage 1 of the Dec 11, 2026 discovery (outer layout + signature form). See docs/reference/0x76-format.md.
 import { toRlp, keccak256, concatHex, numberToHex, toHex } from "viem";
 import { generatePrivateKey, privateKeyToAccount, sign as viemSign } from "viem/accounts";
 

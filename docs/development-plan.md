@@ -1,0 +1,78 @@
+# Development plan
+
+Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
+👤 = needs you. Everything else is mine. Release checks: [smoke-checklist.md](smoke-checklist.md).
+
+## Phase 0: Scaffold (Dec 11)
+
+- [x] Monorepo, TypeScript project references, Node 22 via pnpm
+- [x] Network profiles with per-field provenance
+- [x] `doctor`: chain ID pin, client, genesis, `newl1_*` methods, Gateway, BEP-736 known-answer probe
+- [x] ML-DSA-44 / SLH-DSA keygen, sign, verify, BEP-736 input encoding
+- [x] 0x76 and Gateway limit validators, declared-gas check
+- [x] Gateway `newl1_sendBundle` client (experimental)
+- [x] Readiness scanner for source, bytecode and addresses; text, JSON and SARIF output
+- [x] CLI: `profiles`, `doctor`, `scan`, `keygen`, `limits`, `bundle-check`
+- [x] CI: build, test, scan dogfood
+
+## Phase 0.5: Our own 0x76 codec (Dec 11)
+
+- [x] 0x76 layout found from Devnet-2 decoder errors ([evidence](reference/0x76-format.md))
+- [x] Root secp256k1 and keychain V2 access-key signing (decode on Devnet-2)
+- [x] `client.sendBatch` builds, signs and sends
+- [x] `newl1 codec-probe` (no funds needed)
+- [x] PQ access-key candidate (SLH-DSA-SHAKE-128s); confirmation is item 4.1
+
+## Phase 1: First release (by Dec 13)
+
+- [ ] 1.1 👤 Create the free npm org `onchain-nomad`
+- [ ] 1.2 👤 Add `NPM_TOKEN` (granular, org write only, 30-day expiry); after v0.0.1 I switch to trusted publishing and you delete the token
+- [x] 1.3 Per-package READMEs
+- [x] 1.4 Release workflow: tag `v*` → build, test, smoke, publish with provenance
+- [x] 1.5 Pack test: install the tarballs in an empty project (Node 20.19 and 22)
+- [x] 1.6 `scan --ignore` and inline suppressions
+- [x] 1.7 Encrypted keystore by default for `keygen --out`
+- [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the web scanner
+- [x] 1.10 Terminal demo (`docs/media/demo.svg`, `demo.cast`)
+- [x] Exit check: smoke A, B and C pass
+
+## Phase 2: Devnet-3 day one (Dec 14 to 15)
+
+Runbook: [day-one.md](day-one.md).
+
+- [ ] 2.1 Collect chain ID, RPC, WS, explorer and Gateway URL, with sources, into [status](reference/status.md)
+- [ ] 2.2 Run `doctor` against Devnet-3 and save the output
+- [ ] 2.3 Fill the `newl1Devnet3` profile and pin its genesis hash
+- [ ] 2.6 Submit 2 unfunded signed txs to the Gateway; save the response shape as a test fixture
+- [ ] 2.7 Answer the open questions in `day-one.md`
+- [ ] 2.8 Run `codec-probe` and `pnpm compat` against Devnet-3; record every variant, including `inline-key-grant` and PQ
+- [ ] 2.9 Release `v0.0.2` (me); 👤 write and post the launch thread and forum post
+- [ ] Exit check: smoke D passes against Devnet-3
+
+## Phase 3: Weeks 1 to 2 (to about Dec 28)
+
+- [x] 3.1a Sponsored (fee-payer) signing hash confirmed on Devnet-2
+- [ ] 3.1b Key-authorization signing hash: Devnet-2 rejects inline grants before checking signatures, so this waits for a network that accepts them (`codec-probe` `inline-key-grant` stops saying `not-supported`)
+- [ ] 3.2 Switch to BNB's official codec and test vectors if published; keep ours as a cross-check (waits on BNB)
+- [x] 3.3 viem extension: `newl1Chain`, `signBatchWithAccount`, `walletClient.extend(newl1Actions())`
+- [x] 3.4 Nonce manager and retries (retry -38004, stop on -38001)
+- [ ] 3.5 Live bundle tracking with `newl1_subscribe` (waits on Devnet-3 and 2.6; receipt-based tracking already works)
+- [x] 3.6 Onchain key check PQ010 via `newl1_getKey`
+- [x] 3.7 BSC ERC-4337 PQ account helper, compatible with BNB's demo (live test waits on 4.2)
+- [x] 3.8 ML-DSA-44 known-answer check against dilithium-py (CI job `kat`)
+- [x] 3.9 Confirmed signing mode against BNB's demo: pure, empty context, over the 32-byte userOpHash
+
+## Phase 4: Weeks 3 to 8 (to about January 2027)
+
+- [ ] 4.1 Confirm or fix the New L1 PQ access-key candidate with `codec-probe` (done when the PQ variant gets past `signature-rejected`; waits on Devnet-3 PQ support)
+- [ ] 4.2 BSC PQ testnet profile, `PQ_TIMESTAMP`, settle precompile addresses 0x71/0x72 vs 0x101/0x102 (waits on BEP-736 activation)
+- [x] 4.3 Bundler notes for PQ UserOperations ([bsc-pq-accounts.md](reference/bsc-pq-accounts.md))
+- [x] 4.4 Compatibility suite: `pnpm compat --rpc …` → `docs/compat/`
+- [x] 4.5 Signed profile registry: `newl1 registry sign/verify`
+- [x] 4.6 Web scanner: `apps/web-scanner`
+- [ ] 4.7 Rust port (after v0.1)
+
+## Not doing (decided Dec 11)
+
+No funded tests: bridging tBNB (1.8, 2.4), a funded ordinary tx (2.5), a funded 0x76 batch (2.8b), the atomic-revert
+and `token_fee` tests (3.1), and the funded smoke D items. No grant application (3.10).

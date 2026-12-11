@@ -21,3 +21,12 @@ Keep this page current. It is the project's main trust signal.
 | Devnet-2 genesis hash | Observed Dec 11, pinned | `newl1Devnet2.genesisHash` |
 | Browser access to New L1 RPC | Devnet-2 sends no CORS headers (web scanner cannot call it); BSC mainnet and testnet RPCs allow it | `apps/web-scanner` |
 | BSC Testnet genesis hash | Observed live Dec 11 | `bscTestnet.genesisHash` |
+
+## Risks to watch
+
+| Risk | Signal | Response |
+| --- | --- | --- |
+| Devnet-3 changes the 0x76 layout | `codec-probe` says format-rejected | Re-run `packages/sdk/scripts/discover-0x76.mjs` against Devnet-3 (same method as Dec 11) |
+| Gateway semantics differ from PR #983 | The Gateway fixture from day one disagrees | Update `GATEWAY_BUNDLE`, `BundleResult`, README table |
+| Devnet reset | `doctor` reports a genesis change | Redo day-one steps 2.1 to 2.3, patch release |
+| noble API or behavior change | CI cross-check fails | Pin stays exact; upgrade only with vectors green |

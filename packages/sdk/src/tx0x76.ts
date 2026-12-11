@@ -3,7 +3,7 @@
  *
  * BNB has not published the wire format. This layout was found on Dec 11, 2026 by
  * sending encodings from an empty key to New L1 Devnet-2 and reading the node's
- * decode errors (packages/sdk/scripts/discover-0x76.mjs). See docs/0x76-format.md for evidence.
+ * decode errors (packages/sdk/scripts/discover-0x76.mjs). See docs/reference/0x76-format.md for evidence.
  *
  *   0x76 || rlp([
  *     chain_id, nonce_key, nonce, max_priority_fee_per_gas, max_fee_per_gas, gas_limit,

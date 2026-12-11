@@ -1,6 +1,6 @@
 # Launch plan
 
-Companion to the [implementation plan](implementation-plan.md). Engineering decides **what ships**; this plan decides **who hears about it, when, and with what**.
+Companion to the [development plan](development-plan.md). Engineering decides **what ships**; this plan decides **who hears about it, when, and with what**.
 
 Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft or build · ✅ done · 🔲 to do
 
@@ -13,7 +13,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 | Builders trying Devnet-3 | Send a batch or bundle without reading a client codebase | `npm i`, `newl1 doctor`, `client.sendBatch` working on day one |
 | Wallet and dApp teams on BSC | To know what breaks when users move to post-quantum keys | `newl1 scan` with SARIF in CI |
 | BNB Chain devrel and grants | Ecosystem tooling that fills documented gaps | "BNB docs say no SDK exists; here it is, open source" |
-| Security / PQ researchers | Honest, sourced detail | `docs/status.md`, `docs/0x76-format.md` |
+| Security / PQ researchers | Honest, sourced detail | `docs/reference/status.md`, `docs/reference/0x76-format.md` |
 
 **Success metrics (day 30):** 50+ GitHub stars · 200+ weekly npm downloads across packages · 5+ external issues or PRs · 1+ team using `newl1 scan` in CI · grant application submitted · BNB devrel aware of the project (reply, share or mention).
 
@@ -26,12 +26,12 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 2. **It tells the truth.** Three kinds of "bundle", and which are actually all-or-nothing. A public confirmed-vs-unknown table.
 3. **It prepares you for post-quantum.** Scan your contracts and wallet code today; opt-in PQ signing as soon as Devnet-3 supports it.
 
-**Proof points to show, not claim:** the Devnet-2 decoder evidence (`docs/0x76-format.md`), the scan output on `LegacyVault.sol`, a `doctor` run against Devnet-3.
+**Proof points to show, not claim:** the Devnet-2 decoder evidence (`docs/reference/0x76-format.md`), the scan output on `LegacyVault.sol`, a `doctor` run against Devnet-3.
 
 **Rules for every public word**
 - Say **"unofficial"** and **"for BNB Chain New L1"**. Never use BNB's logo or "BNB SDK" as the product name, and never imply endorsement.
 - Never call a Gateway bundle atomic. Never call our PQ format "the New L1 format" until Devnet-3 accepts it.
-- Every claim about New L1 links to a source or to `docs/status.md`.
+- Every claim about New L1 links to a source or to `docs/reference/status.md`.
 - "Devnet only, pre-1.0" is visible on the README, npm pages and landing page.
 - No token, no airdrop language, no price talk.
 
@@ -73,7 +73,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 | 02:00 | Devnet-3 starts. Collect endpoints from BNB docs | 👤 / 🤖 |
 | +0:30 | `doctor` + `codec-probe` against Devnet-3; save output | 🤖 |
 | +1:00 | Fill the profile, bridge tBNB, send the first funded 0x76 batch | 👤 funds, 🤖 code |
-| +2:00 | Publish `v0.0.2` with Devnet-3 profile; update `docs/status.md` | 👤 publish, 🤖 changes |
+| +2:00 | Publish `v0.0.2` with Devnet-3 profile; update `docs/reference/status.md` | 👤 publish, 🤖 changes |
 | +2:30 | Post the launch thread (A7) with a real Devnet-3 tx hash | 👤 |
 | +3:00 | Post on the forum (A8); share in BNB developer chats (one message each, no spam) | 👤 |
 | +4:00 → end of day | Reply to every question; fix anything broken; patch release if needed | 👤 + 🤖 |
@@ -104,7 +104,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 ## 5. Grant application outline (A10)
 
 1. **Problem:** New L1 docs state there is no supported SDK or client codec; PQ migration is announced without developer tooling.
-2. **What exists today:** links to repo, npm, Devnet-3 tx hashes, `docs/0x76-format.md`, scanner output.
+2. **What exists today:** links to repo, npm, Devnet-3 tx hashes, `docs/reference/0x76-format.md`, scanner output.
 3. **Milestones:** take Phases 3 and 4 of the implementation plan, each with a deliverable and date.
 4. **Budget:** engineering time per milestone; audit of the PQ signing path; infra (docs hosting, RPC).
 5. **Traction:** metrics from section 1.
@@ -118,7 +118,7 @@ Fill the bracketed values on launch day. Keep each post under the character limi
 2. `npm i -g @onchain-nomad/newl1-cli` then `newl1 doctor --profile newl1-devnet-3`. It checks chain ID, client, genesis and RPC methods before you sign anything. [GIF]
 3. Native 0x76 batches: up to 64 calls, one signature, all-or-nothing. `client.sendBatch([...])`. First batch on Devnet-3: [tx hash]
 4. "Bundle" means three different things on BNB. Only one is atomic. The SDK tells you which guarantee you actually got. [image of the table]
-5. There's no public 0x76 spec, so we decoded the format from the node's own error messages using an empty key. Full evidence: [link to docs/0x76-format.md]
+5. There's no public 0x76 spec, so we decoded the format from the node's own error messages using an empty key. Full evidence: [link to docs/reference/0x76-format.md]
 6. Post-quantum: `newl1 scan ./contracts` finds what breaks when users move to PQ keys: ecrecover, 65-byte signature checks, tx.origin gates, missing EIP-1271. SARIF for GitHub code scanning.
 7. Everything unconfirmed is labeled. Our confirmed-vs-unknown table: [link]. Unofficial, devnet-only, pre-1.0.
 8. Repo: [link]. Issues and PRs welcome, especially scanner rules. What should we build next?

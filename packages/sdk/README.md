@@ -24,7 +24,7 @@ const hash = await client.sendBatch(
 | Feature | Status |
 | --- | --- |
 | `probeNetwork` / `doctor` | Works |
-| 0x76 codec (`buildBatch`, `signBatchSecp256k1`, `signBatchWithAccessKey`) | Layout confirmed on Devnet-2; see [0x76-format.md](https://github.com/knoxpqc/newl1-sdk/blob/main/docs/0x76-format.md) |
+| 0x76 codec (`buildBatch`, `signBatchSecp256k1`, `signBatchWithAccessKey`) | Layout confirmed on Devnet-2; see [0x76-format.md](https://github.com/knoxpqc/newl1-sdk/blob/main/docs/reference/0x76-format.md) |
 | Gateway bundles (`sendBundle`, `trackBundle`) | Experimental (docs PR #983) |
 | ML-DSA-44 / SLH-DSA keys, BEP-736 encoding | Works |
 | PQ access key on an existing address (`pqAccount`) | Candidate, unverified on chain |

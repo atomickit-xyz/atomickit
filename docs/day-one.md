@@ -13,7 +13,7 @@ At launch (from 02:00 UTC)
 - [ ] Check whether `newl1_sendBundle`, `newl1_getKey`, `newl1_subscribe` exist; send a 2-tx bundle and record the response shape
 - [ ] Look for the 0x76 codec / test vectors in the client release; if present, start the encoder
 - [ ] Look for the PQ scheme and key registration spec
-- [ ] Update `docs/status.md`, CHANGELOG, bump to 0.0.2, publish, post the launch thread
+- [ ] Update `docs/reference/status.md`, CHANGELOG, bump to 0.0.2, publish, post the launch thread
 
 Open questions to answer (from the design doc)
 1. Devnet-3 endpoints, and is the Gateway public adapter enabled?

@@ -17,4 +17,4 @@ isUsable(devnet3); // { ok: true, missing: [] }
 
 Never hardcode chain IDs or precompile addresses in app code. Resolve a profile, then probe it with `probeNetwork` from `@onchain-nomad/newl1-sdk` before signing.
 
-Status of every value: [docs/status.md](https://github.com/knoxpqc/newl1-sdk/blob/main/docs/status.md).
+Status of every value: [docs/reference/status.md](https://github.com/knoxpqc/newl1-sdk/blob/main/docs/reference/status.md).
