@@ -15,7 +15,7 @@ import {
   pqUserOpSignatureBytes, BSC_PQ_ALGORITHM_ID, encodePrecompileInput, builtinProfiles, makeRegistry,
   signRegistry, registryHash, classifyProbe, checkBundle, gasWithMargin,
 } from "../dist/index.js";
-import { canonicalJson, registrySigningPayload, mergeRegistry } from "@onchain-nomad/newl1-profiles";
+import { canonicalJson, registrySigningPayload, mergeRegistry } from "@atomickit/newl1-profiles";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const outDir = join(root, "rust/newl1/tests/vectors");

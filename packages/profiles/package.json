@@ -1,21 +1,22 @@
 {
-  "name": "@onchain-nomad/newl1-profiles",
+  "name": "@atomickit/newl1-profiles",
   "version": "0.0.1",
   "description": "Network profiles and capability registry for BNB Chain New L1 devnets and BSC testnet (unofficial)",
   "license": "MIT",
   "keywords": [
+    "atomickit",
     "bnb-chain",
     "newl1",
     "network",
     "profiles"
   ],
-  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "homepage": "https://atomickit.xyz",
   "bugs": {
-    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+    "url": "https://github.com/atomickit/atomickit/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "url": "git+https://github.com/atomickit/atomickit.git",
     "directory": "packages/profiles"
   },
   "type": "module",

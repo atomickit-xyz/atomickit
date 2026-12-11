@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { rpcCall, getAccessKey } from "@onchain-nomad/newl1-sdk";
+import { rpcCall, getAccessKey } from "@atomickit/newl1-sdk";
 import { RULES } from "./rules.js";
 import { scanSource } from "./source.js";
 import { scanBytecode } from "./bytecode.js";

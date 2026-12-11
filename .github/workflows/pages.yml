@@ -1,6 +1,7 @@
 name: site
-# Publishes apps/web to GitHub Pages: the landing page at / and the web scanner at /scan/. Manual until the repo is public and Pages is enabled
-# (Settings > Pages > Source: GitHub Actions); then add a push trigger on main if wanted.
+# Publishes apps/web to GitHub Pages at https://atomickit.xyz: the landing page at / and the web scanner at /scan/.
+# apps/web/public/CNAME sets the domain. Manual until the repo is public and Pages is enabled (Settings > Pages >
+# Source: GitHub Actions; DNS in development plan 1.8c); then add a push trigger on main if wanted.
 on:
   workflow_dispatch:
 

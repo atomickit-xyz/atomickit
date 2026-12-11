@@ -66,7 +66,7 @@ export class KeystorePasswordError extends Error {
 
 /** Decrypt and return the 32-byte secret. Caller should .fill(0) it when done. */
 export function decryptKeystore(ks: KeystoreV1, password: string): Uint8Array {
-  if (ks.version !== 1 || ks.kind !== "newl1-keystore") throw new Error("not a newl1 keystore v1");
+  if (ks.version !== 1 || ks.kind !== "newl1-keystore") throw new Error("not an AtomicKit keystore v1");
   if (ks.kdf.name !== "scrypt" || ks.cipher.name !== "aes-256-gcm") throw new Error("unsupported keystore algorithms");
   if (ks.kdf.r !== R || ks.kdf.p !== P || ks.kdf.n < 1 << 10 || ks.kdf.n > 1 << 20) throw new Error("keystore scrypt parameters out of range");
   const key = deriveKey(password, Buffer.from(ks.kdf.salt, "hex"), ks.kdf.n);

@@ -8,7 +8,7 @@ Before (Dec 12 to 13)
 
 At launch (from 02:00 UTC)
 - [ ] Get chain ID, RPC, WS, explorer and Gateway URL from docs.bnbchain.org/newl1/get-started/network-info
-- [ ] `newl1 doctor --profile newl1-devnet-3 --rpc <url> --gateway <url>`
+- [ ] `atomickit doctor --profile newl1-devnet-3 --rpc <url> --gateway <url>`
 - [ ] Fill `newl1Devnet3` in `packages/profiles/src/index.ts`, set statuses to `confirmed`, pin `genesisHash` from doctor output
 - [ ] Check whether `newl1_sendBundle`, `newl1_getKey`, `newl1_subscribe` exist; send a 2-tx bundle and record the response shape
 - [ ] Look for the 0x76 codec / test vectors in the client release; if present, start the encoder

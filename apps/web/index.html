@@ -3,29 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>newl1-sdk: unofficial SDK and CLI for BNB Chain New L1</title>
+    <title>AtomicKit: unofficial SDK and CLI for BNB Chain New L1</title>
     <meta name="description" content="Unofficial TypeScript SDK and CLI, with a Rust port, for BNB Chain New L1: atomic 0x76 batches, Gateway bundles and post-quantum readiness. Every unconfirmed detail is labeled. Devnet only, pre-1.0." />
+    <link rel="canonical" href="https://atomickit.xyz/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atomickit.xyz/" />
+    <meta property="og:title" content="AtomicKit: build on BNB Chain New L1, and know which parts are still guesses" />
+    <meta property="og:description" content="Unofficial TypeScript SDK and CLI, with a Rust port, for New L1: atomic 0x76 batches, Gateway bundles and post-quantum readiness. Devnet only, pre-1.0." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@atomickit_xyz" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='2' height='10' fill='%231b2330'/%3E%3Crect x='5' y='3' width='10' height='10' fill='%232f4ba6'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./src/landing.css" />
   </head>
   <body>
     <header class="hero">
+      <p class="wordmark">AtomicKit</p>
       <p class="unofficial">Unofficial community project. Not affiliated with or endorsed by BNB Chain.</p>
       <h1>Build on BNB Chain New L1 now, and know which parts are still guesses.</h1>
       <p class="lede">
-        newl1-sdk is a TypeScript SDK and CLI, with a Rust port, for New L1’s atomic <code>0x76</code> batches,
+        AtomicKit is a TypeScript SDK and CLI, with a Rust port, for New L1’s atomic <code>0x76</code> batches,
         Gateway bundles and post-quantum keys. Anything we could not confirm is labeled, and the client will not
         sign until it has checked the network.
       </p>
       <p class="caution"><strong>Devnet only, pre-1.0.</strong> Do not use keys that hold real value.</p>
 
       <div class="command">
-        <code id="hero-cmd">npx @onchain-nomad/newl1-cli doctor --profile bsc-testnet</code>
+        <code id="hero-cmd">npx @atomickit/newl1-cli doctor --profile bsc-testnet</code>
         <button type="button" class="copy" data-copy="hero-cmd">Copy</button>
       </div>
       <p class="links">
-        <a href="https://github.com/knoxpqc/newl1-sdk">Source on GitHub</a>
+        <a href="https://github.com/atomickit/atomickit">Source on GitHub</a>
+        <a href="https://x.com/atomickit_xyz">Follow @atomickit_xyz on X</a>
         <a href="./scan/">Check a contract for post-quantum readiness</a>
       </p>
     </header>
@@ -69,8 +78,8 @@
           </tbody>
         </table>
         <p class="more">
-          <a href="https://github.com/knoxpqc/newl1-sdk/blob/main/docs/reference/status.md">See the full table, with a source for every row</a>,
-          or <a href="https://github.com/knoxpqc/newl1-sdk/blob/main/docs/reference/0x76-format.md">how we worked out the 0x76 format</a>.
+          <a href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">See the full table, with a source for every row</a>,
+          or <a href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">how we worked out the 0x76 format</a>.
         </p>
       </section>
 
@@ -82,7 +91,7 @@
           with the network profile. If they don’t match, it refuses to sign.
         </p>
         <pre><code>import { createNewL1Client, networks, withOverrides }
-  from "@onchain-nomad/newl1-sdk";
+  from "@atomickit/newl1-sdk";
 
 const profile = withOverrides(networks.newl1Devnet3, { chainId, rpcUrls });
 const client = await createNewL1Client({ profile, signer });
@@ -92,8 +101,8 @@ await client.sendBatch({ calls: [approve, swap], gas: 120_000n });
 // one 0x76 transaction: both calls succeed, or neither does</code></pre>
         <figure class="demo">
           <div class="scroll" tabindex="0" role="region" aria-label="Terminal output, scrolls sideways on small screens">
-          <img id="demo" width="883" height="907" loading="lazy"
-            alt="Terminal output. newl1 doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. newl1 codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes, and rejects the candidate post-quantum signature as expected. newl1 scan: two high and two medium post-quantum findings in an example contract." />
+          <img id="demo" width="883" height="958" loading="lazy"
+            alt="Terminal output. atomickit doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. atomickit codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes; it rejects inline key grants and the candidate post-quantum signature, as expected. atomickit scan: two high and two medium post-quantum findings in an example contract." />
           </div>
           <figcaption>Real output from <code>doctor</code>, <code>codec-probe</code> and <code>scan</code>, recorded on December 11.</figcaption>
         </figure>
@@ -131,12 +140,12 @@ await client.sendBatch({ calls: [approve, swap], gas: 120_000n });
           <figcaption id="sizes-caption">Signature sizes, drawn to scale, from the BEP-736 draft.</figcaption>
         </figure>
         <p>
-          <code>newl1 scan</code> finds these patterns in Solidity, off-chain code and deployed bytecode, and writes
+          <code>atomickit scan</code> finds these patterns in Solidity, off-chain code and deployed bytecode, and writes
           SARIF for code scanning in CI. You can also
           <a href="./scan/">check a deployed contract in your browser</a>. When you’re ready to sign with
           post-quantum keys, ML-DSA-44 and SLH-DSA signers plug into the same client.
         </p>
-        <pre><code>npx @onchain-nomad/newl1-cli scan ./contracts \
+        <pre><code>npx @atomickit/newl1-cli scan ./contracts \
   --format sarif --out pq.sarif --fail-on high</code></pre>
       </section>
 
@@ -144,15 +153,15 @@ await client.sendBatch({ calls: [approve, swap], gas: 120_000n });
         <h2 id="start-title">Get started</h2>
         <dl>
           <dt>TypeScript SDK</dt>
-          <dd><div class="command"><code id="cmd-sdk">npm i @onchain-nomad/newl1-sdk</code><button type="button" class="copy" data-copy="cmd-sdk">Copy</button></div></dd>
+          <dd><div class="command"><code id="cmd-sdk">npm i @atomickit/newl1-sdk</code><button type="button" class="copy" data-copy="cmd-sdk">Copy</button></div></dd>
           <dt>Command-line tool</dt>
-          <dd><div class="command"><code id="cmd-cli">npx @onchain-nomad/newl1-cli --help</code><button type="button" class="copy" data-copy="cmd-cli">Copy</button></div></dd>
+          <dd><div class="command"><code id="cmd-cli">npx @atomickit/newl1-cli --help</code><button type="button" class="copy" data-copy="cmd-cli">Copy</button></div></dd>
           <dt>Rust crate and CLI</dt>
-          <dd><div class="command"><code id="cmd-rust">cargo install --git https://github.com/knoxpqc/newl1-sdk newl1-cli</code><button type="button" class="copy" data-copy="cmd-rust">Copy</button></div></dd>
+          <dd><div class="command"><code id="cmd-rust">cargo install --git https://github.com/atomickit/atomickit newl1-cli</code><button type="button" class="copy" data-copy="cmd-rust">Copy</button></div></dd>
         </dl>
         <p>
-          The <a href="https://github.com/knoxpqc/newl1-sdk#readme">README</a> has a quickstart for each, and the
-          <a href="https://github.com/knoxpqc/newl1-sdk/blob/main/docs/development-plan.md">development plan</a>
+          The <a href="https://github.com/atomickit/atomickit#readme">README</a> has a quickstart for each, and the
+          <a href="https://github.com/atomickit/atomickit/blob/main/docs/development-plan.md">development plan</a>
           lists what is built and what waits on Devnet-3.
         </p>
       </section>
@@ -160,9 +169,10 @@ await client.sendBatch({ calls: [approve, swap], gas: 120_000n });
 
     <footer>
       <p>
-        newl1-sdk is an unofficial community project. It is not affiliated with or endorsed by BNB Chain, and New L1
+        AtomicKit is an unofficial community project. It is not affiliated with or endorsed by BNB Chain, and New L1
         is still in development: details here may change at any devnet reset. MIT licensed,
-        <a href="https://github.com/knoxpqc/newl1-sdk">source on GitHub</a>.
+        <a href="https://github.com/atomickit/atomickit">source on GitHub</a>, news from
+        <a href="https://x.com/atomickit_xyz">@atomickit_xyz</a> on X.
       </p>
     </footer>
 

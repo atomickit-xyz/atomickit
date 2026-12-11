@@ -187,13 +187,13 @@ importers:
 
   packages/cli:
     dependencies:
-      '@onchain-nomad/newl1-profiles':
+      '@atomickit/newl1-profiles':
         specifier: workspace:*
         version: link:../profiles
-      '@onchain-nomad/newl1-scanner':
+      '@atomickit/newl1-scanner':
         specifier: workspace:*
         version: link:../scanner
-      '@onchain-nomad/newl1-sdk':
+      '@atomickit/newl1-sdk':
         specifier: workspace:*
         version: link:../sdk
       viem:
@@ -204,21 +204,21 @@ importers:
 
   packages/scanner:
     dependencies:
-      '@onchain-nomad/newl1-sdk':
+      '@atomickit/newl1-sdk':
         specifier: workspace:*
         version: link:../sdk
 
   packages/sdk:
     dependencies:
+      '@atomickit/newl1-profiles':
+        specifier: workspace:*
+        version: link:../profiles
       '@noble/hashes':
         specifier: 2.5.0
         version: 2.5.0
       '@noble/post-quantum':
         specifier: 0.8.0
         version: 0.8.0
-      '@onchain-nomad/newl1-profiles':
-        specifier: workspace:*
-        version: link:../profiles
       ox:
         specifier: 0.16.4
         version: 0.16.4(typescript@5.9.3)

@@ -1,8 +1,8 @@
 {
-  "name": "@onchain-nomad/newl1-web",
+  "name": "@atomickit/newl1-web",
   "version": "0.0.1",
   "private": true,
-  "description": "Project landing page and the browser version of the newl1 post-quantum readiness scanner",
+  "description": "AtomicKit website: landing page and the browser version of the post-quantum readiness scanner",
   "type": "module",
   "scripts": {
     "dev": "vite",

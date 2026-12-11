@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { bytesToHex, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { decryptKeystore, isKeystore, pqKeygen, type KeystoreScheme, type PqScheme } from "@onchain-nomad/newl1-sdk";
+import { decryptKeystore, isKeystore, pqKeygen, type KeystoreScheme, type PqScheme } from "@atomickit/newl1-sdk";
 import { getPassword } from "./password.js";
 
 export interface LoadedKey {
@@ -22,7 +22,7 @@ export async function loadKey(path: string): Promise<LoadedKey> {
     process.stderr.write(`warning: ${path} is an UNENCRYPTED seed file\n`);
     return { scheme: legacy.scheme, secret: Uint8Array.from(Buffer.from(legacy.seed, "hex")), publicId: legacy.publicKey ?? "" };
   }
-  throw new Error(`${path} is not a newl1 keystore`);
+  throw new Error(`${path} is not an AtomicKit keystore`);
 }
 
 export function publicIdFor(scheme: KeystoreScheme, secret: Uint8Array): string {

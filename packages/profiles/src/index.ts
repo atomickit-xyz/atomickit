@@ -3,7 +3,7 @@
  *
  * Every value that BNB Chain has not published is `null` and marked `unknown`
  * in `status`. Never hardcode chain IDs in app code: resolve a profile, then
- * probe it (see `probeNetwork` in @onchain-nomad/newl1-sdk) before signing.
+ * probe it (see `probeNetwork` in @atomickit/newl1-sdk) before signing.
  */
 
 export type FieldStatus = "confirmed" | "documented" | "draft" | "conflict" | "unknown";
@@ -180,7 +180,7 @@ export function registrySigningPayload(r: RegistryFile): string {
 
 export function parseRegistry(json: unknown): RegistryFile {
   const r = json as RegistryFile;
-  if (!r || r.version !== 1 || !Array.isArray(r.profiles)) throw new Error("not a newl1 registry v1");
+  if (!r || r.version !== 1 || !Array.isArray(r.profiles)) throw new Error("not an AtomicKit registry v1");
   for (const p of r.profiles) {
     if (typeof p.id !== "string" || !p.id) throw new Error("registry profile without id");
     if (p.chainId !== null && (!Number.isInteger(p.chainId) || p.chainId <= 0)) throw new Error(`bad chainId in ${p.id}`);

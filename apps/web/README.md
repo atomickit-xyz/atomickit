@@ -1,13 +1,14 @@
-# newl1 web
+# AtomicKit website
 
-The project's static site, built with Vite:
+The project's static site at [atomickit.xyz](https://atomickit.xyz), built with Vite. `public/CNAME` tells GitHub
+Pages to serve it on that domain (DNS setup: development plan item 1.8c).
 
 - `/` (`index.html`): the landing page. Its New L1 facts mirror [status.md](../../docs/reference/status.md);
   update both together. The terminal demo is `docs/media/demo.svg`, bundled at build time, so
   `pnpm record-demo` updates the page too.
 - `/scan/` (`scan/index.html`): the post-quantum readiness scanner as a static page. Paste a contract address
   (BNB Smart Chain, BSC Testnet, New L1, or any RPC that allows browser requests) or Solidity source and get
-  the same findings as `newl1 scan`.
+  the same findings as `atomickit scan`.
 
 Scanner details:
 

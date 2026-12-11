@@ -10,9 +10,9 @@ import { parseArgs } from "node:util";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { values } = parseArgs({ options: { rpc: { type: "string", default: "https://newl1-devnet-rpc.bnbchain.org/" } } });
 const steps = [
-  ["newl1 doctor --profile bsc-testnet", ["doctor", "--profile", "bsc-testnet"]],
-  ["newl1 codec-probe --rpc " + values.rpc, ["codec-probe", "--rpc", values.rpc]],
-  ["newl1 scan examples --fail-on high", ["scan", "examples", "--fail-on", "high"]],
+  ["atomickit doctor --profile bsc-testnet", ["doctor", "--profile", "bsc-testnet"]],
+  ["atomickit codec-probe --rpc " + values.rpc, ["codec-probe", "--rpc", values.rpc]],
+  ["atomickit scan examples --fail-on high", ["scan", "examples", "--fail-on", "high"]],
 ];
 const W = 112;
 const events = [];
@@ -34,7 +34,7 @@ for (const [shown, args] of steps) {
   out("\r\n", 1.2);
   svgLines.push({ prompt: false, text: "" });
 }
-const header = { version: 2, width: W, height: 36, timestamp: Math.floor(Date.now() / 1000), title: "newl1 demo" };
+const header = { version: 2, width: W, height: 36, timestamp: Math.floor(Date.now() / 1000), title: "atomickit demo" };
 writeFileSync(join(root, "docs/media/demo.cast"), [JSON.stringify(header), ...events.map((e) => JSON.stringify(e))].join("\n") + "\n");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

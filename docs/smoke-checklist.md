@@ -22,10 +22,10 @@ Open items say why. 👤 = needs you.
 
 ## B. CLI
 
-- [x] `newl1 --version` prints the package version
-- [x] `newl1 --help` lists every command
-- [x] `newl1 profiles` lists `newl1-devnet-3`, `newl1-devnet-2` (deprecated), `bsc-testnet`
-- [x] `newl1 limits` shows 64 calls / 131072 B / 16777216 gas (0x76) and 32 txs / 5000000 gas / 260096 B (bundles)
+- [x] `atomickit --version` prints the package version
+- [x] `atomickit --help` lists every command
+- [x] `atomickit profiles` lists `newl1-devnet-3`, `newl1-devnet-2` (deprecated), `bsc-testnet`
+- [x] `atomickit limits` shows 64 calls / 131072 B / 16777216 gas (0x76) and 32 txs / 5000000 gas / 260096 B (bundles)
 - [x] `keygen --scheme ml-dsa-44` reports 1312 B public key, 2420 B signature
 - [x] `keygen --scheme slh-dsa-sha2-128s` reports 32 B public key, 7856 B signature
 - [x] `keygen --out` writes an encrypted keystore with mode 600; with no password and no terminal it refuses
@@ -49,7 +49,7 @@ Open items say why. 👤 = needs you.
 
 - [x] `pnpm -r publish --dry-run` lists exactly 4 packages
 - [x] Tarballs hold only `dist/`, README, LICENSE, `package.json`; no `workspace:` dependencies
-- [x] Tarballs install into an empty project; `npx newl1 --version` and ESM imports work on Node 20.19 and 22
+- [x] Tarballs install into an empty project; `npx atomickit --version` and ESM imports work on Node 20.19 and 22
 - [x] `pnpm kat`: ML-DSA-44 byte-identical to dilithium-py (CI `kat` job; needs `pip install dilithium-py==1.5.1` to run locally)
 - [ ] README warning shows on the npm page (not published yet; after 1.9)
 
@@ -73,7 +73,7 @@ Open items say why. 👤 = needs you.
 - [x] `cargo fmt --check` and `cargo clippy -D warnings`, with and without the `pq` feature
 - [x] `cargo test`, with and without `pq` (TypeScript vectors, mock-node network tests, CLI tests)
 - [x] `pnpm rust:vectors` regenerates the vectors and `profiles.json` unchanged
-- [x] The Rust `newl1` gives the same output and exit code as the TypeScript CLI for `--version`, `limits`, `profiles`,
+- [x] The Rust `atomickit` gives the same output and exit code as the TypeScript CLI for `--version`, `limits`, `profiles`,
   `bundle-check`, `doctor` (text and JSON) and errors; only `scan` is left out of its help, on purpose
 - [x] Keystores work both ways: each CLI signs a registry with the other's keystore, and the other verifies it
 

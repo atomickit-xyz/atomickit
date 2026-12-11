@@ -93,7 +93,7 @@ pub fn load_key(path: &str) -> Result<LoadedKey, String> {
         let secret: [u8; 32] = bytes.as_slice().try_into().map_err(|_| format!("{path}: seed must be 32 bytes"))?;
         return Ok(LoadedKey { scheme: scheme.to_string(), secret: Zeroizing::new(secret) });
     }
-    Err(format!("{path} is not a newl1 keystore"))
+    Err(format!("{path} is not an AtomicKit keystore"))
 }
 
 fn newl1_hex(s: &str) -> Option<Vec<u8>> {

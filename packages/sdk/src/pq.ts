@@ -40,7 +40,7 @@ export function deriveSchemeSeed(masterSeed: Uint8Array, scheme: PqScheme): Uint
   if (masterSeed.length !== 32) throw new Error("master seed must be 32 bytes");
   const len = impl[scheme].lengths.seed;
   if (!len) throw new Error(`no seed length for ${scheme}`);
-  return hkdf(sha256, masterSeed, undefined, utf8ToBytes(`newl1-sdk/v1/${scheme}`), len);
+  return hkdf(sha256, masterSeed, undefined, utf8ToBytes(`newl1-sdk/v1/${scheme}`) /* frozen label: keep it through renames, or every derived key changes */, len);
 }
 
 export interface PqKeyPair {

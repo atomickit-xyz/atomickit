@@ -6,7 +6,7 @@
  *   await wallet.sendBatch({ calls: [...], gas: 120_000n });
  */
 import { defineChain, type Account, type Chain, type Client, type Hex, type LocalAccount, type Transport } from "viem";
-import type { NetworkProfile } from "@onchain-nomad/newl1-profiles";
+import type { NetworkProfile } from "@atomickit/newl1-profiles";
 import { batchSignPayload, buildBatch, serializeSignedBatch, type BatchCall, type BatchTx, type KeyAuthorizationFields } from "./tx0x76.js";
 
 export function newl1Chain(p: NetworkProfile): Chain {

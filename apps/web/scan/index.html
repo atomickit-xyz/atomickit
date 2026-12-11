@@ -3,15 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PQ readiness scanner for BNB Chain contracts</title>
+    <title>PQ readiness scanner for BNB Chain contracts | AtomicKit</title>
     <meta name="description" content="Check whether a contract keeps working when accounts switch to post-quantum keys. Runs in your browser." />
+    <link rel="canonical" href="https://atomickit.xyz/scan/" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='2' height='10' fill='%231b2330'/%3E%3Crect x='5' y='3' width='10' height='10' fill='%232f4ba6'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="../src/style.css" />
   </head>
   <body>
     <header class="hero">
-      <p class="unofficial"><a href="../">newl1-sdk</a>: unofficial community tool, not affiliated with BNB Chain.</p>
+      <p class="unofficial"><a href="../">AtomicKit</a>: unofficial community tool, not affiliated with BNB Chain.</p>
       <h1>Will this contract still work when accounts move to post‑quantum keys?</h1>
       <p class="lede">
         A post-quantum signature is dozens of times longer than today's. Contracts that expect 65-byte signatures,
@@ -81,9 +82,9 @@
     <footer>
       <p>
         Heuristic and advisory: expect false positives. The same checks run in CI with the
-        <a href="https://github.com/knoxpqc/newl1-sdk/tree/main/packages/cli">newl1 CLI</a>
-        (<code>newl1 scan ./contracts --format sarif</code>). Source on
-        <a href="https://github.com/knoxpqc/newl1-sdk">GitHub</a>, MIT licensed.
+        <a href="https://github.com/atomickit/atomickit/tree/main/packages/cli">AtomicKit CLI</a>
+        (<code>atomickit scan ./contracts --format sarif</code>). Source on
+        <a href="https://github.com/atomickit/atomickit">GitHub</a>, MIT licensed.
       </p>
     </footer>
 

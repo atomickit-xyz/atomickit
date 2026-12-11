@@ -11,7 +11,7 @@
 //! - the key ID is Tempo's address derivation of the public key ([`pq_key_id`]);
 //! - the key-type code in a grant is [`PQ_KEY_TYPE`].
 //!
-//! Devnet-2 rejects SLH-DSA signatures. Test on Devnet-3 with `newl1 codec-probe`.
+//! Devnet-2 rejects SLH-DSA signatures. Test on Devnet-3 with `atomickit codec-probe`.
 
 use crate::pq::{slh_dsa_verify, PqScheme, SlhDsaKeyPair, SLH_DSA_128S_PUBLIC_KEY_LEN, SLH_DSA_128S_SIGNATURE_LEN};
 use crate::secp::Secp256k1Key;

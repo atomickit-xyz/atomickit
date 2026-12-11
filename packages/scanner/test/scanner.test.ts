@@ -73,10 +73,10 @@ describe("suppression", () => {
   it("same-line and next-line comments, all or listed rules", () => {
     const src = [
       "contract C {",
-      "  function a(bytes32 h) external { ecrecover(h, 27, 0, 0); } // newl1-scan-ignore PQ001",
-      "  // newl1-scan-ignore",
+      "  function a(bytes32 h) external { ecrecover(h, 27, 0, 0); } // atomickit-scan-ignore PQ001",
+      "  // atomickit-scan-ignore",
       "  function b() external { require(tx.origin == msg.sender); }",
-      "  function c(bytes32 h) external { ecrecover(h, 27, 0, 0); } // newl1-scan-ignore PQ006",
+      "  function c(bytes32 h) external { ecrecover(h, 27, 0, 0); } // atomickit-scan-ignore PQ006",
       "}",
     ].join("\n");
     const ids = scanSource("C.sol", src).map((f) => `${f.id}@${f.location.line}`);
@@ -85,10 +85,10 @@ describe("suppression", () => {
     expect(ids).toContain("PQ001@5"); // only PQ006 suppressed on line 5
   });
   it("file-level suppression", () => {
-    const s = parseSuppressions("// newl1-scan-ignore-file PQ006\nx");
+    const s = parseSuppressions("// atomickit-scan-ignore-file PQ006\nx");
     expect(isSuppressed(s, "PQ006", 99)).toBe(true);
     expect(isSuppressed(s, "PQ001", 99)).toBe(false);
-    expect(scanSource("D.sol", "// newl1-scan-ignore-file\nfunction f(bytes32 h){ecrecover(h,27,0,0);}")).toEqual([]);
+    expect(scanSource("D.sol", "// atomickit-scan-ignore-file\nfunction f(bytes32 h){ecrecover(h,27,0,0);}")).toEqual([]);
   });
   it("glob matching", () => {
     expect(matchesAny("a/test/X.sol", ["**/test/**"])).toBe(true);

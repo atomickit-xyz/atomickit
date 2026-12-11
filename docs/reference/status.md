@@ -13,7 +13,7 @@ Keep this page current. It is the project's main trust signal.
 | Sponsored (fee-payer) 0x76 | Confirmed on Devnet-2: account signs with slot 10 = `0x00`, sponsor signs with slot 10 = sender address | `signFeePayer` |
 | Inline key authorization | Field meanings partly confirmed (chain ID, signature kind 0–2, optional fields 5/6). **Not supported on Devnet-2**: rejected by a shape check before any signature check, so the signing hash cannot be tested there | `signKeyAuthorization`; `codec-probe` variant `inline-key-grant` |
 | Gateway bundle: 32 txs, 5M gas, 254 KiB, 60 s, per-tx outcomes | Documented, unmerged (PR #983) | `sdk/limits.ts` `GATEWAY_BUNDLE` |
-| New L1 PQ signing format | **Announced only**. Our candidate (SLH-DSA-SHAKE-128s access key, Tempo-style) is rejected by Devnet-2, as expected | `sdk/pqAccount.ts`; test with `newl1 codec-probe` on Devnet-3 |
+| New L1 PQ signing format | **Announced only**. Our candidate (SLH-DSA-SHAKE-128s access key, Tempo-style) is rejected by Devnet-2, as expected | `sdk/pqAccount.ts`; test with `atomickit codec-probe` on Devnet-3 |
 | BEP-736 sizes and gas | Draft | `sdk/pq.ts` `PQ_TABLE` |
 | BEP-736 precompile addresses | **Conflict**: 0x71/0x72 vs 0x101/0x102 | `bscTestnet.pqPrecompiles`; `doctor` probes both. Not active on BSC Testnet as of Dec 11. |
 | BEP-736 pure vs pre-hash ML-DSA, context string | Pure, empty context: **matches BNB's ERC-4337 demo** (noble 0.6.1, cross-verified Dec 11) | `sdk/pq.ts` `pqSign`, `sdk/bscPq.ts` |

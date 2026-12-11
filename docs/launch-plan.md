@@ -10,16 +10,18 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 
 | Audience | What they want | What we lead with |
 | --- | --- | --- |
-| Builders trying Devnet-3 | Send a batch or bundle without reading a client codebase | `npm i`, `newl1 doctor`, `client.sendBatch` working on day one |
-| Wallet and dApp teams on BSC | To know what breaks when users move to post-quantum keys | `newl1 scan` with SARIF in CI |
+| Builders trying Devnet-3 | Send a batch or bundle without reading a client codebase | `npm i`, `atomickit doctor`, `client.sendBatch` working on day one |
+| Wallet and dApp teams on BSC | To know what breaks when users move to post-quantum keys | `atomickit scan` with SARIF in CI |
 | BNB Chain devrel and grants | Ecosystem tooling that fills documented gaps | "BNB docs say no SDK exists; here it is, open source" |
 | Security / PQ researchers | Honest, sourced detail | `docs/reference/status.md`, `docs/reference/0x76-format.md` |
 
-**Success metrics (day 30):** 50+ GitHub stars · 200+ weekly npm downloads across packages · 5+ external issues or PRs · 1+ team using `newl1 scan` in CI · grant application submitted · BNB devrel aware of the project (reply, share or mention).
+**Success metrics (day 30):** 50+ GitHub stars · 200+ weekly npm downloads across packages · 5+ external issues or PRs · 1+ team using `atomickit scan` in CI · grant application submitted · BNB devrel aware of the project (reply, share or mention).
 
 ## 2. Positioning
 
-**One line:** The open-source TypeScript SDK and CLI for BNB Chain New L1: atomic 0x76 batches, Gateway bundles, and post-quantum readiness, with every unconfirmed detail labeled.
+**Name:** AtomicKit. **Site:** [atomickit.xyz](https://atomickit.xyz). **X:** [@atomickit_xyz](https://x.com/atomickit_xyz). **Repo:** `atomickit/atomickit`.
+
+**One line:** AtomicKit is the open-source TypeScript SDK and CLI for BNB Chain New L1: atomic 0x76 batches, Gateway bundles, and post-quantum readiness, with every unconfirmed detail labeled.
 
 **Three messages, in this order:**
 1. **It works on day one.** `doctor` verifies the network before you sign; `sendBatch` sends native atomic batches.
@@ -42,20 +44,21 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 | A1 | GitHub repo public, topics set (`bnb-chain`, `post-quantum`, `typescript`, `sdk`, `evm`), social preview image | 👤 + 🤖 image | Dec 13 | Make public only after A2 and the npm publish dry run pass |
 | A2 | README polished: 10-second pitch, install, 3 commands, status table, demo GIF | 🤖 | Dec 12 | Most visitors read only this |
 | A3 | Demo GIF / asciinema: `doctor` → `scan` → `codec-probe` (≤ 30 s) | 🤖 script, 👤 record | Dec 13 | Re-record on Dec 14 against Devnet-3 |
-| A4 | npm packages `@onchain-nomad/*` v0.0.1 | 👤 org + token, 🤖 workflow | Dec 13 | See implementation plan 1.1 to 1.9 |
-| A5 | Landing page (one page) | 🤖 | Dec 13 | Hero line, install command, GIF, 3 messages, links; GitHub Pages or Cloudflare Pages |
+| A4 | npm packages `@atomickit/*` v0.0.1 | 👤 org + token, 🤖 workflow | Dec 13 | See implementation plan 1.1 to 1.9 |
+| A5 | Landing page (one page) | 🤖 | Dec 13 | Hero line, install command, GIF, 3 messages, links; at atomickit.xyz on GitHub Pages (DNS: development plan 1.8c) |
 | A6 | Docs site (or README + `docs/` to start) | 🤖 | Week 1 | Quickstart, API, CLI reference, status, 0x76 format |
 | A7 | Launch thread (X), 6 to 8 posts | 🤖 draft, 👤 post | Dec 13 draft | Draft in section 6 |
 | A8 | Forum post (forum.bnbchain.org) | 🤖 draft, 👤 post | Dec 14 | Technical: the 0x76 findings + open questions |
 | A9 | Write-up: "How we decoded New L1's 0x76 format without a spec" | 🤖 draft, 👤 publish | Week 1 | Blog / Mirror / dev.to; strongest piece of content we have |
 | A10 | Grant application | 🤖 draft, 👤 submit | Week 2 | Check current BNB Chain builder grant programs and their form first |
-| A11 | Logo / avatar (original, not BNB's) | 🤖 SVG draft, 👤 approve | Dec 13 | Simple wordmark is fine |
-| A12 | Accounts: X, forum, BNB developer Discord/Telegram, npm org | 👤 | Dec 12 | Use one handle everywhere if available |
+| A11 | Logo / avatar (original, not BNB's) | 🤖 SVG draft, 👤 approve | Dec 13 | Simple "AtomicKit" wordmark is fine; the site uses a serif text wordmark for now |
+| A12 | Accounts: X, forum, BNB developer Discord/Telegram, npm org, GitHub org | 👤 | Dec 12 | X is `@atomickit_xyz`; use `atomickit` for npm and GitHub, and on the forum if available |
 
 ## 4. Timeline
 
 ### Dec 12 (T-2): get ready
-- [ ] 👤 Create npm org, X handle, forum account; join BNB developer chats (A12)
+- [x] 👤 X handle: `@atomickit_xyz`
+- [ ] 👤 Create npm org `atomickit`, GitHub org `atomickit`, forum account; join BNB developer chats (A12)
 - [ ] 👤 Bridge Devnet-2 tBNB back to BSC Testnet; keep some to bridge to Devnet-3
 - [ ] 🤖 Polish README (A2), logo (A11). Landing page (A5) drafted Dec 11 in `apps/web`
 - [ ] 🤖 Release workflow + publish dry run (implementation plan 1.4, 1.5)
@@ -92,8 +95,8 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 
 ### Week 2 (Dec 22 to 28)
 - [ ] Submit the grant application (A10) with real numbers: stars, downloads, users, Devnet-3 evidence
-- [ ] Reach out to 5 to 10 BSC wallet / dApp teams: offer a free `newl1 scan` report on their public contracts (send privately, never publish their findings without consent)
-- [ ] Add a GitHub Action wrapper for `newl1 scan` (makes CI adoption one line)
+- [ ] Reach out to 5 to 10 BSC wallet / dApp teams: offer a free `atomickit scan` report on their public contracts (send privately, never publish their findings without consent)
+- [ ] Add a GitHub Action wrapper for `atomickit scan` (makes CI adoption one line)
 
 ### Weeks 3 to 8 (to the BSC PQ testnet, about January 2027)
 - [ ] Post when PQ signing works on Devnet-3 (or when our candidate is confirmed/fixed)
@@ -114,14 +117,14 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 
 Fill the bracketed values on launch day. Keep each post under the character limit.
 
-1. New L1 Devnet-3 is live, and BNB's own docs say there's no SDK yet. So we built one. Open source, TypeScript: `newl1-sdk` 🧵
-2. `npm i -g @onchain-nomad/newl1-cli` then `newl1 doctor --profile newl1-devnet-3`. It checks chain ID, client, genesis and RPC methods before you sign anything. [GIF]
+1. New L1 Devnet-3 is live, and BNB's own docs say there's no SDK yet. So we built one. Open source, TypeScript: AtomicKit, atomickit.xyz 🧵
+2. `npm i -g @atomickit/newl1-cli` then `atomickit doctor --profile newl1-devnet-3`. It checks chain ID, client, genesis and RPC methods before you sign anything. [GIF]
 3. Native 0x76 batches: up to 64 calls, one signature, all-or-nothing. `client.sendBatch([...])`. First batch on Devnet-3: [tx hash]
 4. "Bundle" means three different things on BNB. Only one is atomic. The SDK tells you which guarantee you actually got. [image of the table]
 5. There's no public 0x76 spec, so we decoded the format from the node's own error messages using an empty key. Full evidence: [link to docs/reference/0x76-format.md]
-6. Post-quantum: `newl1 scan ./contracts` finds what breaks when users move to PQ keys: ecrecover, 65-byte signature checks, tx.origin gates, missing EIP-1271. SARIF for GitHub code scanning.
+6. Post-quantum: `atomickit scan ./contracts` finds what breaks when users move to PQ keys: ecrecover, 65-byte signature checks, tx.origin gates, missing EIP-1271. SARIF for GitHub code scanning.
 7. Everything unconfirmed is labeled. Our confirmed-vs-unknown table: [link]. Unofficial, devnet-only, pre-1.0.
-8. Repo: [link]. Issues and PRs welcome, especially scanner rules. What should we build next?
+8. Repo: github.com/atomickit/atomickit. Issues and PRs welcome, especially scanner rules. What should we build next?
 
 ## 7. Draft forum post outline (A8)
 

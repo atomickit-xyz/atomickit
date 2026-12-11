@@ -1,6 +1,6 @@
 # newl1 (Rust)
 
-Unofficial Rust port of the TypeScript SDK in [`packages/sdk`](../../packages/sdk). Not on crates.io yet.
+Part of [AtomicKit](https://atomickit.xyz). Unofficial Rust port of the TypeScript SDK in [`packages/sdk`](../../packages/sdk). Not on crates.io yet.
 
 ## What is ported
 

@@ -5,7 +5,7 @@ export * from "./rpc.js";
 export * from "./probe.js";
 export * from "./bundle.js";
 export * from "./client.js";
-export { networks, getProfile, withOverrides, builtinProfiles, isUsable, makeRegistry, loadRegistryFile, parseRegistry, type NetworkProfile, type RegistryFile } from "@onchain-nomad/newl1-profiles";
+export { networks, getProfile, withOverrides, builtinProfiles, isUsable, makeRegistry, loadRegistryFile, parseRegistry, type NetworkProfile, type RegistryFile } from "@atomickit/newl1-profiles";
 export * from "./tx0x76.js";
 export * from "./pqAccount.js";
 export * from "./codecProbe.js";

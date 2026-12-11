@@ -1,10 +1,10 @@
 /**
- * Inline suppression: a comment `newl1-scan-ignore` (all rules) or
- * `newl1-scan-ignore PQ001 PQ006` (listed rules) silences findings on the same
+ * Inline suppression: a comment `atomickit-scan-ignore` (all rules) or
+ * `atomickit-scan-ignore PQ001 PQ006` (listed rules) silences findings on the same
  * line, or on the next line when the comment stands alone.
- * `newl1-scan-ignore-file` anywhere in a file silences the whole file (optionally per rule).
+ * `atomickit-scan-ignore-file` anywhere in a file silences the whole file (optionally per rule).
  */
-const MARK = /newl1-scan-ignore(-file)?\b([^\n*]*)/;
+const MARK = /atomickit-scan-ignore(-file)?\b([^\n*]*)/;
 
 export interface Suppressions {
   file: Set<string> | "all" | null;

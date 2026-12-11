@@ -39,7 +39,8 @@ impl PqScheme {
 }
 
 /// Derive the per-scheme keygen seed from one 32-byte master seed:
-/// HKDF-SHA256, no salt, info `newl1-sdk/v1/<scheme>`. Changing the label changes every key.
+/// HKDF-SHA256, no salt, info `newl1-sdk/v1/<scheme>`. The label predates the AtomicKit name and is frozen:
+/// changing it changes every key.
 pub fn derive_scheme_seed(master_seed: &[u8; 32], scheme: PqScheme) -> Vec<u8> {
     let info = format!("newl1-sdk/v1/{}", scheme.name());
     let mut out = vec![0u8; scheme.seed_len()];

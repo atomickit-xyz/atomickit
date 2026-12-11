@@ -36,14 +36,14 @@ writeFileSync(join(app, "package.json"), JSON.stringify({ name: "pack-test-app",
 try {
   sh("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error", ...tarballs.map((t) => join(out, t))], app);
   ok("npm install of the 4 tarballs into an empty project");
-  const v = sh(join(app, "node_modules/.bin/newl1"), ["--version"], app).trim();
+  const v = sh(join(app, "node_modules/.bin/atomickit"), ["--version"], app).trim();
   const want = JSON.parse(readFileSync(join(root, "packages/cli/package.json"), "utf8")).version;
-  v === want ? ok(`npx newl1 --version = ${v}`) : fail("newl1 --version", `got ${v}`);
+  v === want ? ok(`npx atomickit --version = ${v}`) : fail("atomickit --version", `got ${v}`);
   writeFileSync(
     join(app, "t.mjs"),
-    `import { createNewL1Client, buildBatch, networks } from "@onchain-nomad/newl1-sdk";
-     import { scanSource } from "@onchain-nomad/newl1-scanner";
-     import { getProfile } from "@onchain-nomad/newl1-profiles";
+    `import { createNewL1Client, buildBatch, networks } from "@atomickit/newl1-sdk";
+     import { scanSource } from "@atomickit/newl1-scanner";
+     import { getProfile } from "@atomickit/newl1-profiles";
      if (typeof createNewL1Client !== "function" || typeof buildBatch !== "function") throw new Error("sdk exports");
      if (!scanSource("a.sol", "function f(bytes32 h){ecrecover(h,27,0,0);}").length) throw new Error("scanner");
      if (getProfile("bsc-testnet").chainId !== 97 || !networks.newl1Devnet3) throw new Error("profiles");

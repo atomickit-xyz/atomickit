@@ -3,7 +3,7 @@
 BNB has not published the 0x76 codec. On **Dec 11, 2026** we worked it out from New L1 **Devnet-2**'s decoder:
 send encodings from a fresh, **empty** key (nothing can execute) and read the node's error. A decode error means
 the bytes are wrong; "insufficient funds" means the node parsed the transaction, recovered a sender and checked
-its balance. Tools: `packages/sdk/scripts/discover-0x76.mjs` and `newl1 codec-probe --rpc <url>`.
+its balance. Tools: `packages/sdk/scripts/discover-0x76.mjs` and `atomickit codec-probe --rpc <url>`.
 
 ## Confirmed on Devnet-2
 
@@ -52,7 +52,7 @@ differently. The node rejects it with `unexpected list`.
 | Everything else (account, expiry, flags, tx validity window, sponsor, signer type, zero signature) | `AA shape is not executable (…)` | Rejected before signature checks: inline grants appear unsupported in Devnet-2's v1 rules |
 | `nonce_key` = 1 | `nonce_key must be zero in v1` | Only nonce_key 0 in v1 |
 
-`newl1 codec-probe` sends an `inline-key-grant` variant: `not-supported` on Devnet-2. On Devnet-3, anything else
+`atomickit codec-probe` sends an `inline-key-grant` variant: `not-supported` on Devnet-2. On Devnet-3, anything else
 (especially a funds error) means grants pass the shape check and the hash can finally be tested.
 
 ## Signing hashes (confirmed Dec 11 without funds)
@@ -67,7 +67,7 @@ wire         = 0x76 ‖ rlp(fields 0–12 with field 10 = sponsor's 65-byte sign
 Evidence: signing both hashes with the same key makes the node answer `self-sponsored fee payer`. It only says that
 when the address it recovers from the account signature equals the one from the sponsor signature, so both
 hashes are right. Every other construction we tried recovered two different addresses (`insufficient fee-payer
-balance`). `newl1 codec-probe` repeats this check as the `self-sponsored` variant (`hash-confirmed`).
+balance`). `atomickit codec-probe` repeats this check as the `self-sponsored` variant (`hash-confirmed`).
 
 ## Not confirmed yet
 
@@ -76,7 +76,7 @@ balance`). `newl1 codec-probe` repeats this check as the `self-sponsored` varian
 | Key-authorization signing hash | **Not reachable on Devnet-2.** The node rejects every inline grant with `AA shape is not executable (…)` *before* checking signatures: a zero signature gets the same answer as a real one, for root-signed, keychain-signed and sponsored transactions. So no hash can be confirmed there; the 771 earlier hash candidates were never actually tested | Needs the spec or a working example; try again on Devnet-3 |
 | Meaning of key-authorization fields 4–7 | Types known; field 7 overflows at 2^64−1, so it is smaller than u64 (likely a flag); names inferred from docs (expiry, admin, limits, scopes) | Spec or `newl1_getKey` after a successful grant |
 | `token_fee` structure | Only the empty form tested | Token-fee tx on Devnet-3 |
-| Post-quantum signature | Devnet-2: `invalid NewL1 signature kind` for SLH-DSA `0x06 ‖ pk ‖ sig` | `newl1 codec-probe` on Devnet-3 |
+| Post-quantum signature | Devnet-2: `invalid NewL1 signature kind` for SLH-DSA `0x06 ‖ pk ‖ sig` | `atomickit codec-probe` on Devnet-3 |
 
 ## Day-one check
 

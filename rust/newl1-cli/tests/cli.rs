@@ -1,4 +1,4 @@
-//! Runs the `newl1` binary against a local mock node.
+//! Runs the `atomickit` binary against a local mock node.
 
 #[path = "../../newl1/tests/common/mock.rs"]
 mod mock;
@@ -10,7 +10,7 @@ use std::process::{Command, Output};
 const GENESIS: &str = "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13";
 
 fn newl1(args: &[&str], envs: &[(&str, &str)]) -> Output {
-    let mut c = Command::new(env!("CARGO_BIN_EXE_newl1"));
+    let mut c = Command::new(env!("CARGO_BIN_EXE_atomickit"));
     c.args(args).env_remove("NEWL1_PASSWORD").env_remove("NEWL1_REGISTRY").env_remove("NEWL1_TRUSTED_SIGNERS");
     for (k, v) in envs {
         c.env(k, v);
@@ -49,7 +49,7 @@ fn tmp(name: &str) -> String {
 #[test]
 fn help_version_and_unknown() {
     assert_eq!(out(&newl1(&["--version"], &[])), "0.0.1\n");
-    assert!(out(&newl1(&[], &[])).contains("Usage: newl1 <command>"));
+    assert!(out(&newl1(&[], &[])).contains("Usage: atomickit <command>"));
     assert_eq!(newl1(&["nope"], &[]).status.code(), Some(2));
     let scan = newl1(&["scan"], &[]);
     assert_eq!(scan.status.code(), Some(2));

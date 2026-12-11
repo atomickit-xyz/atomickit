@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Deliberately PQ-unready example for `newl1 scan examples/`.
+// Deliberately PQ-unready example for `atomickit scan examples/`.
 pragma solidity ^0.8.20;
 
 contract LegacyVault {

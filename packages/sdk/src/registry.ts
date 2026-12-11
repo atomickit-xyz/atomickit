@@ -1,6 +1,6 @@
 import { hashMessage, recoverMessageAddress, isAddressEqual, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { mergeRegistry, registrySigningPayload, builtinProfiles, type NetworkProfile, type RegistryFile } from "@onchain-nomad/newl1-profiles";
+import { mergeRegistry, registrySigningPayload, builtinProfiles, type NetworkProfile, type RegistryFile } from "@atomickit/newl1-profiles";
 
 /** Sign a registry with an EIP-191 personal signature over its canonical JSON. */
 export async function signRegistry(r: RegistryFile, privateKey: Hex): Promise<RegistryFile> {

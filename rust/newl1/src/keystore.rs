@@ -101,7 +101,7 @@ pub const WRONG_PASSWORD: &str = "wrong password or corrupted keystore";
 /// Decrypt and return the 32-byte secret (zeroed on drop).
 pub fn decrypt_keystore(ks: &KeystoreV1, password: &str) -> Result<Zeroizing<[u8; 32]>, Error> {
     if ks.version != 1 || ks.kind != "newl1-keystore" {
-        return Err(Error::Keystore("not a newl1 keystore v1".into()));
+        return Err(Error::Keystore("not an AtomicKit keystore v1".into()));
     }
     if ks.kdf.name != "scrypt" || ks.cipher.name != "aes-256-gcm" {
         return Err(Error::Keystore("unsupported keystore algorithms".into()));

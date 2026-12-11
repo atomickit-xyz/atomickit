@@ -41,7 +41,7 @@ export function toSarif(r: ScanReport): object {
     version: "2.1.0",
     runs: [
       {
-        tool: { driver: { name: r.tool.name, version: r.tool.version, informationUri: "https://github.com/knoxpqc/newl1-sdk", rules } },
+        tool: { driver: { name: r.tool.name, version: r.tool.version, informationUri: "https://atomickit.xyz", rules } },
         results: r.findings.map((f) => ({
           ruleId: f.id,
           level: SARIF_LEVEL[f.severity],

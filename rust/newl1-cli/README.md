@@ -1,10 +1,12 @@
 # newl1-cli (Rust)
 
-Rust port of the TypeScript CLI in [`packages/cli`](../../packages/cli). Unofficial, devnet only, pre-1.0.
+The [AtomicKit](https://atomickit.xyz) command, `atomickit`, in Rust: a port of the TypeScript CLI in [`packages/cli`](../../packages/cli). Unofficial, devnet only, pre-1.0.
 
 ```bash
-cd rust && cargo build --release -p newl1-cli   # binary: target/release/newl1
+cd rust && cargo build --release -p newl1-cli   # binary: target/release/atomickit
 ```
+
+Or install it with `cargo install --git https://github.com/atomickit/atomickit newl1-cli`.
 
 Same commands, options, output and exit codes as the TypeScript CLI: `profiles`, `doctor`, `registry`,
 `send`, `sim`, `bundle`, `keys`, `keygen`, `codec-probe`, `limits`, `bundle-check`. `scan` stays in the

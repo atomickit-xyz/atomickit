@@ -6,7 +6,9 @@ members = ["newl1", "newl1-cli"]
 edition = "2021"
 rust-version = "1.81"
 license = "MIT"
-repository = "https://github.com/knoxpqc/newl1-sdk"
+repository = "https://github.com/atomickit/atomickit"
+homepage = "https://atomickit.xyz"
+authors = ["AtomicKit contributors"]
 
 # SLH-DSA-128s signing is slow unoptimized; optimize dependencies in dev and test builds.
 [profile.dev.package."*"]

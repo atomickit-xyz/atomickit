@@ -108,7 +108,7 @@ pub fn doctor(args: &[String]) -> Res {
 }
 
 pub fn registry(args: &[String]) -> Res {
-    let usage = "usage: newl1 registry sign|verify <file>";
+    let usage = "usage: atomickit registry sign|verify <file>";
     let (sub, rest) = args.split_first().ok_or(usage)?;
     let a = parse(rest, &[("key", Kind::Str), ("signer", Kind::Multi), ("out", Kind::Str)], true)?;
     let file = a.positionals.first().ok_or(usage)?;
@@ -407,7 +407,7 @@ pub fn bundle(args: &[String]) -> Res {
         ],
         true,
     )?;
-    let file = a.positionals.first().ok_or("usage: newl1 bundle <signed-txs.json>")?;
+    let file = a.positionals.first().ok_or("usage: atomickit bundle <signed-txs.json>")?;
     let txs = read_signed_txs(file)?;
     let profile = resolve_profile(a.get("profile"), a.get("registry"), a.get("rpc"), a.get("gateway"))?;
     let client = NewL1Client::new(profile, None);
@@ -567,7 +567,7 @@ pub fn limits() -> Res {
 }
 
 pub fn bundle_check(args: &[String]) -> Res {
-    let file = args.first().ok_or("usage: newl1 bundle-check <file.json>")?;
+    let file = args.first().ok_or("usage: atomickit bundle-check <file.json>")?;
     let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
     let txs: Value = serde_json::from_str(&text).map_err(|e| format!("{file}: {e}"))?;
     let txs: Vec<String> = txs

@@ -179,9 +179,10 @@ fn url_ok(u: &str) -> bool {
 
 /// Parse and sanity-check a registry. Does not check the signature (see `registry::verify_registry`).
 pub fn parse_registry(json: Value) -> Result<RegistryFile, Error> {
-    let r: RegistryFile = serde_json::from_value(json).map_err(|_| Error::Profile("not a newl1 registry v1".into()))?;
+    let r: RegistryFile =
+        serde_json::from_value(json).map_err(|_| Error::Profile("not an AtomicKit registry v1".into()))?;
     if r.version != 1 {
-        return Err(Error::Profile("not a newl1 registry v1".into()));
+        return Err(Error::Profile("not an AtomicKit registry v1".into()));
     }
     for p in &r.profiles {
         let id = p.get("id").and_then(Value::as_str).filter(|s| !s.is_empty());

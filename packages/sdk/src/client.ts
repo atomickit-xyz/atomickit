@@ -1,4 +1,4 @@
-import type { NetworkProfile } from "@onchain-nomad/newl1-profiles";
+import type { NetworkProfile } from "@atomickit/newl1-profiles";
 import { sendBundle, type BundleResult } from "./bundle.js";
 import { assertSafeToSign, probeNetwork, type Capabilities, type DoctorReport } from "./probe.js";
 import type { DigestSigner } from "./signer.js";

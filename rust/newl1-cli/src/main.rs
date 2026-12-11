@@ -1,4 +1,4 @@
-//! `newl1`: Rust port of the TypeScript CLI (`packages/cli`). Same commands, options, output
+//! `atomickit`: Rust port of the TypeScript CLI (`packages/cli`). Same commands, options, output
 //! and exit codes, except `scan`, which stays in the TypeScript CLI.
 
 mod args;
@@ -10,14 +10,14 @@ use std::process::ExitCode;
 pub const VERSION: &str = "0.0.1";
 
 fn banner() -> String {
-    format!("newl1 v{VERSION} (unofficial, devnet only, pre-1.0: do not use keys that hold real value)")
+    format!("atomickit v{VERSION} (unofficial, devnet only, pre-1.0: do not use keys that hold real value)")
 }
 
 fn help() -> String {
     format!(
         "{}
 
-Usage: newl1 <command> [options]
+Usage: atomickit <command> [options]
 
 Commands:
   profiles [--registry file]     List network profiles and what is confirmed
@@ -41,7 +41,7 @@ Commands:
   limits                         Print 0x76 batch, Gateway bundle and PQ size/gas limits
   bundle-check <file>            Check a JSON array of signed raw txs against Gateway bundle limits
 
-  scan is not in the Rust CLI: use the TypeScript CLI (npx @onchain-nomad/newl1-cli scan ...)
+  scan is not in the Rust CLI: use the TypeScript CLI (npx @atomickit/newl1-cli scan ...)
 
 Options:
   -h, --help     Show help
@@ -77,7 +77,7 @@ fn run(argv: &[String]) -> Result<u8, String> {
         "limits" => commands::limits(),
         "bundle-check" => commands::bundle_check(rest),
         "scan" => {
-            eprintln!("scan is not in the Rust CLI: use the TypeScript CLI (npx @onchain-nomad/newl1-cli scan ...)");
+            eprintln!("scan is not in the Rust CLI: use the TypeScript CLI (npx @atomickit/newl1-cli scan ...)");
             Ok(2)
         }
         other => {

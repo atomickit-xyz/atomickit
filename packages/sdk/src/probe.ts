@@ -1,4 +1,4 @@
-import type { NetworkProfile } from "@onchain-nomad/newl1-profiles";
+import type { NetworkProfile } from "@atomickit/newl1-profiles";
 import { rpcCall, RpcError } from "./rpc.js";
 import { encodePrecompileInput, pqKeygen, pqSign, type PqScheme } from "./pq.js";
 

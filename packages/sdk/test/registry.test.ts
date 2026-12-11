@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { privateKeyToAccount } from "viem/accounts";
-import { makeRegistry, getProfile, withOverrides, parseRegistry } from "@onchain-nomad/newl1-profiles";
+import { makeRegistry, getProfile, withOverrides, parseRegistry } from "@atomickit/newl1-profiles";
 import { signRegistry, verifyRegistry, applyRegistry } from "../src/index.js";
 
 const pk = ("0x" + "33".repeat(32)) as `0x${string}`;

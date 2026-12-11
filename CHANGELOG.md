@@ -2,22 +2,23 @@
 
 ## 0.0.1 (unreleased, pre-Devnet-3)
 
+- Project name **AtomicKit** ([atomickit.xyz](https://atomickit.xyz), [@atomickit_xyz](https://x.com/atomickit_xyz)): packages are `@atomickit/newl1-*`, the command is `atomickit`, the repo is `atomickit/atomickit`, and inline scan suppressions are `atomickit-scan-ignore`. Key derivation and keystore format identifiers are unchanged.
 - Network profiles for New L1 Devnet-3 (values pending), Devnet-2 (deprecated) and BSC Testnet.
-- `probeNetwork` / `newl1 doctor`: chain ID pinning, client version, genesis reset detection, `newl1_*` method probe, Gateway reachability, BEP-736 precompile known-answer probe.
+- `probeNetwork` / `atomickit doctor`: chain ID pinning, client version, genesis reset detection, `newl1_*` method probe, Gateway reachability, BEP-736 precompile known-answer probe.
 - ML-DSA-44 and SLH-DSA-SHA2-128s key generation, signing and BEP-736 precompile input encoding.
 - 0x76 batch and Gateway bundle limit validators; declared-gas overpay check.
 - Gateway `newl1_sendBundle` client (experimental; docs PR #983).
 - PQ readiness scanner for Solidity, off-chain code and EVM bytecode with text, JSON and SARIF output.
 - Own 0x76 codec: layout found from New L1 Devnet-2 decoder errors; root secp256k1 and keychain V2 access-key signing; inline key authorization (shape only). `client.sendBatch` now builds, signs and sends.
 - PQ access-key candidate: SLH-DSA-SHAKE-128s key registered on an existing address, Tempo-style signature. Unverified on chain.
-- `newl1 codec-probe`: checks a node against the codec using an empty key; `self-sponsored` variant confirms both signing hashes.
+- `atomickit codec-probe`: checks a node against the codec using an empty key; `self-sponsored` variant confirms both signing hashes.
 - Sponsored 0x76 transactions: `buildBatch({ sponsored: true })`, `signFeePayer`, `feePayerSignPayload` (hashes confirmed on Devnet-2).
 - viem extension: `newl1Chain(profile)`, `signBatchWithAccount(tx, localAccount)`, `walletClient.extend(newl1Actions())` with `sendBatch`, `getKey`, `sendBundle`.
 - Transaction flow: per-account `NonceManager`, `sendRawWithRetry` (retries -38004, never -38001), `waitForReceipt`, `trackBundle`, `getAccessKey`.
 - CLI: `send` (root key or access key, secp256k1 or PQ candidate; `--dry-run`, `--wait`), `sim`, `bundle --track`, `keys`, `registry sign|verify`, `doctor --write-profile`.
 - Encrypted keystore (scrypt + AES-256-GCM) is the default for `keygen --out`; `--insecure-plaintext` to opt out.
 - Signed profile registry: `--registry`, `NEWL1_REGISTRY`, `NEWL1_TRUSTED_SIGNERS`.
-- Scanner: `--ignore <glob>`, `newl1-scan-ignore` inline and file suppressions, PQ010 classical access keys via `newl1_getKey` (`--key-id`).
+- Scanner: `--ignore <glob>`, `atomickit-scan-ignore` inline and file suppressions, PQ010 classical access keys via `newl1_getKey` (`--key-id`).
 - BSC ERC-4337 PQ accounts: `bscPqOwner`, `signUserOperationPq`, `verifyPqUserOpSignature`, `verifyViaPrecompile` (compatible with bnb-chain/erc4337-pqc-wallet-demo).
 - ML-DSA-44 known-answer check against dilithium-py (`pnpm kat`, CI job `kat`); compatibility suite (`pnpm compat`); demo recording (`pnpm record-demo`).
 - Web scanner (`apps/web`, at `/scan/`): address or Solidity source → findings in the browser, JSON/SARIF download, share links; GitHub Pages workflow.

@@ -69,7 +69,7 @@ async function rpcCall<T>(url: string, method: string, params: unknown[]): Promi
     throw new RpcProblem(
       ctrl.signal.aborted
         ? `${host} did not answer within 15 seconds. Try again, or pick another RPC URL.`
-        : `The browser could not reach ${host}. The node may not accept requests from web pages (New L1 Devnet-2 does not). Use the CLI instead: newl1 scan --address <address> --rpc ${url}`,
+        : `The browser could not reach ${host}. The node may not accept requests from web pages (New L1 Devnet-2 does not). Use the CLI instead: atomickit scan --address <address> --rpc ${url}`,
     );
   } finally {
     clearTimeout(timer);

@@ -20,19 +20,21 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
 - [x] 0x76 layout found from Devnet-2 decoder errors ([evidence](reference/0x76-format.md))
 - [x] Root secp256k1 and keychain V2 access-key signing (decode on Devnet-2)
 - [x] `client.sendBatch` builds, signs and sends
-- [x] `newl1 codec-probe` (no funds needed)
+- [x] `atomickit codec-probe` (no funds needed)
 - [x] PQ access-key candidate (SLH-DSA-SHAKE-128s); confirmation is item 4.1
 
 ## Phase 1: First release (by Dec 13)
 
-- [ ] 1.1 👤 Create the free npm org `onchain-nomad`
+- [ ] 1.1 👤 Create the free npm org `atomickit` (packages are `@atomickit/newl1-*`)
 - [ ] 1.2 👤 Add `NPM_TOKEN` (granular, org write only, 30-day expiry); after v0.0.1 I switch to trusted publishing and you delete the token
 - [x] 1.3 Per-package READMEs
 - [x] 1.4 Release workflow: tag `v*` → build, test, smoke, publish with provenance
 - [x] 1.5 Pack test: install the tarballs in an empty project (Node 20.19 and 22)
 - [x] 1.6 `scan --ignore` and inline suppressions
 - [x] 1.7 Encrypted keystore by default for `keygen --out`
-- [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the site (landing page and scanner)
+- [ ] 1.8b 👤 Create the GitHub org `atomickit` and transfer this repo to it as `atomickit/atomickit` (GitHub redirects the old URL); then I point the git remote there. The push token in `.env` needs access to the new org
+- [ ] 1.8c 👤 Point `atomickit.xyz` at GitHub Pages: at your DNS host add A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153 (optionally AAAA 2606:50c0:8000::153, 8001::153, 8002::153, 8003::153) and a CNAME for `www` to `atomickit.github.io`; after the first deploy, set the custom domain in Settings > Pages and tick "Enforce HTTPS". The site ships a `CNAME` file
+- [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the site (landing page and scanner) to atomickit.xyz
 - [x] 1.10 Terminal demo (`docs/media/demo.svg`, `demo.cast`)
 - [x] Exit check: smoke A, B and C pass
 
@@ -68,7 +70,7 @@ Runbook: [day-one.md](day-one.md).
 - [ ] 4.2 BSC PQ testnet profile, `PQ_TIMESTAMP`, settle precompile addresses 0x71/0x72 vs 0x101/0x102 (waits on BEP-736 activation)
 - [x] 4.3 Bundler notes for PQ UserOperations ([bsc-pq-accounts.md](reference/bsc-pq-accounts.md))
 - [x] 4.4 Compatibility suite: `pnpm compat --rpc …` → `docs/compat/`
-- [x] 4.5 Signed profile registry: `newl1 registry sign/verify`
+- [x] 4.5 Signed profile registry: `atomickit registry sign/verify`
 - [x] 4.6 Web scanner: `apps/web`, served at `/scan/` next to the landing page
 - [x] 4.7 Rust port (Dec 11): `rust/newl1` (codec, secp256k1, PQ, PQ access keys, BSC 4337, RPC, profiles and registry, tx flow, bundles, doctor and client, codec probe, keystore, signers) and `rust/newl1-cli` (all CLI commands but `scan`), tested against TS vectors, a mock node and the TS CLI
 

@@ -11,7 +11,7 @@
  *   - the inner PQ signature is 0x06 || publicKey(32) || signature(7856);
  *   - the key ID is Tempo's address derivation of the public key;
  *   - the key-type code in a grant is PQ_KEY_TYPE below.
- * Devnet-2 rejects SLH-DSA signatures. Run `newl1 codec-probe` on Devnet-3 to test.
+ * Devnet-2 rejects SLH-DSA signatures. Run `atomickit codec-probe` on Devnet-3 to test.
  */
 import { SignatureEnvelope } from "ox/tempo";
 import { bytesToHex, concatHex, hexToBytes, type Hex } from "viem";

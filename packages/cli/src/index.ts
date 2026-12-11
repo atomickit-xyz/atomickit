@@ -2,19 +2,19 @@
 import { parseArgs } from "node:util";
 import { randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { isUsable, makeRegistry, withOverrides } from "@onchain-nomad/newl1-profiles";
-import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, CODEC_STATUS, checkBundle, probeNetwork, probeCodec, encryptKeystore, type PqScheme, type KeystoreScheme } from "@onchain-nomad/newl1-sdk";
+import { isUsable, makeRegistry, withOverrides } from "@atomickit/newl1-profiles";
+import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, CODEC_STATUS, checkBundle, probeNetwork, probeCodec, encryptKeystore, type PqScheme, type KeystoreScheme } from "@atomickit/newl1-sdk";
 import { getPassword } from "./password.js";
 import { publicIdFor } from "./keys.js";
 import { BANNER, VERSION, print, loadProfiles, resolveProfile } from "./context.js";
 import { cmdRegistry } from "./commands/registry.js";
 import { cmdSend, cmdBundle, cmdSim, cmdKeys } from "./commands/tx.js";
-import { scan, toSarif, toText } from "@onchain-nomad/newl1-scanner";
+import { scan, toSarif, toText } from "@atomickit/newl1-scanner";
 
 
 const HELP = `${BANNER}
 
-Usage: newl1 <command> [options]
+Usage: atomickit <command> [options]
 
 Commands:
   profiles [--registry file]     List network profiles and what is confirmed
@@ -32,7 +32,7 @@ Commands:
   keys    --account 0x.. --key-id 0x.. [--profile id] [--rpc url]
                                  Read an access key with newl1_getKey
   scan    <path...> [--address 0x.. --rpc url] [--bytecode file] [--key-id 0x..]... [--format text|json|sarif] [--out file] [--fail-on high|medium|low] [--ignore glob]...
-                                 Inline: // newl1-scan-ignore [PQ001 ...]  or  // newl1-scan-ignore-file
+                                 Inline: // atomickit-scan-ignore [PQ001 ...]  or  // atomickit-scan-ignore-file
                                  Post-quantum readiness scan of source, bytecode or deployed contracts
   keygen  [--scheme secp256k1|ml-dsa-44|slh-dsa-sha2-128s|slh-dsa-shake-128s] [--out file] [--insecure-plaintext]
                                  Generate a key; --out writes an encrypted keystore (password: prompt or NEWL1_PASSWORD)
@@ -240,7 +240,7 @@ function cmdLimits(): number {
 
 async function cmdBundleCheck(args: string[]): Promise<number> {
   const [file] = args;
-  if (!file) throw new Error("usage: newl1 bundle-check <file.json>");
+  if (!file) throw new Error("usage: atomickit bundle-check <file.json>");
   const txs = JSON.parse(await readFile(file, "utf8")) as unknown;
   if (!Array.isArray(txs) || !txs.every((t) => typeof t === "string")) throw new Error("file must be a JSON array of 0x-prefixed signed txs");
   const issues = checkBundle(txs);

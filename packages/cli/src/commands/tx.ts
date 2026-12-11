@@ -16,7 +16,7 @@ import {
   waitForReceipt,
   type BatchCall,
   type BatchTx,
-} from "@onchain-nomad/newl1-sdk";
+} from "@atomickit/newl1-sdk";
 import { loadKey } from "../keys.js";
 import { BANNER, print, resolveProfile } from "../context.js";
 
@@ -163,7 +163,7 @@ export async function cmdBundle(args: string[]): Promise<number> {
     options: { profile: { type: "string" }, rpc: { type: "string" }, gateway: { type: "string" }, registry: { type: "string" }, track: { type: "boolean", default: false } },
   });
   const file = positionals[0];
-  if (!file) throw new Error("usage: newl1 bundle <signed-txs.json>");
+  if (!file) throw new Error("usage: atomickit bundle <signed-txs.json>");
   const txs = JSON.parse(await readFile(file, "utf8")) as unknown;
   if (!Array.isArray(txs) || !txs.every((t) => typeof t === "string" && t.startsWith("0x"))) throw new Error("file must be a JSON array of 0x-prefixed signed txs");
   const profile = await resolveProfile(values);

@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { bytesToHex, type Hex } from "viem";
-import { parseRegistry } from "@onchain-nomad/newl1-profiles";
-import { signRegistry, verifyRegistry } from "@onchain-nomad/newl1-sdk";
+import { parseRegistry } from "@atomickit/newl1-profiles";
+import { signRegistry, verifyRegistry } from "@atomickit/newl1-sdk";
 import { loadKey } from "../keys.js";
 import { print } from "../context.js";
 
@@ -10,7 +10,7 @@ export async function cmdRegistry(args: string[]): Promise<number> {
   const [sub, ...rest] = args;
   const { values, positionals } = parseArgs({ args: rest, allowPositionals: true, options: { key: { type: "string" }, signer: { type: "string", multiple: true }, out: { type: "string" } } });
   const file = positionals[0];
-  if (!file) throw new Error("usage: newl1 registry sign|verify <file>");
+  if (!file) throw new Error("usage: atomickit registry sign|verify <file>");
   const reg = parseRegistry(JSON.parse(await readFile(file, "utf8")));
   if (sub === "sign") {
     if (!values.key) throw new Error("registry sign needs --key <secp256k1 keystore>");
@@ -28,5 +28,5 @@ export async function cmdRegistry(args: string[]): Promise<number> {
     print(t.ok ? `ok: signed by trusted ${t.signer}` : `REJECTED: ${t.reason}`);
     return t.ok ? 0 : 1;
   }
-  throw new Error("usage: newl1 registry sign|verify <file>");
+  throw new Error("usage: atomickit registry sign|verify <file>");
 }

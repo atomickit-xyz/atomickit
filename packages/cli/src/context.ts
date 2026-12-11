@@ -1,9 +1,9 @@
-import { builtinProfiles, getProfile, loadRegistryFile, withOverrides, type NetworkProfile } from "@onchain-nomad/newl1-profiles";
-import { applyRegistry } from "@onchain-nomad/newl1-sdk";
+import { builtinProfiles, getProfile, loadRegistryFile, withOverrides, type NetworkProfile } from "@atomickit/newl1-profiles";
+import { applyRegistry } from "@atomickit/newl1-sdk";
 import type { Hex } from "viem";
 
 export const VERSION = "0.0.1";
-export const BANNER = "newl1 v" + VERSION + " (unofficial, devnet only, pre-1.0: do not use keys that hold real value)";
+export const BANNER = "atomickit v" + VERSION + " (unofficial, devnet only, pre-1.0: do not use keys that hold real value)";
 
 export function print(s: string) {
   process.stdout.write(s + "\n");

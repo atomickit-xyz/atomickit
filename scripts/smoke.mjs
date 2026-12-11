@@ -196,7 +196,7 @@ else {
     assert(r.status === 0, `vectors changed:\n${r.stdout}`);
   });
   cargo("build", "-p", "newl1-cli");
-  const rustCli = join(root, "rust/target/debug/newl1");
+  const rustCli = join(root, "rust/target/debug/atomickit");
   const rs = (env, ...a) => {
     const r = spawnSync(rustCli, a, { cwd: root, encoding: "utf8", timeout: 90_000, env: { ...process.env, ...env } });
     return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
@@ -214,7 +214,7 @@ else {
         t.out = noScan(t.out);
         r.out = noScan(r.out);
       }
-      assert(t.code === r.code && t.out === r.out, `newl1 ${c.join(" ")}: exit ${t.code} vs ${r.code}${t.out === r.out ? "" : ", output differs"}`);
+      assert(t.code === r.code && t.out === r.out, `atomickit ${c.join(" ")}: exit ${t.code} vs ${r.code}${t.out === r.out ? "" : ", output differs"}`);
     }
   });
   check("keystores work across the TypeScript and Rust CLIs", () => {

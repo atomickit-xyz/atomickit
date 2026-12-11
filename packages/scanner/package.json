@@ -1,9 +1,10 @@
 {
-  "name": "@onchain-nomad/newl1-scanner",
+  "name": "@atomickit/newl1-scanner",
   "version": "0.0.1",
   "description": "Post-quantum readiness scanner for Solidity source and EVM bytecode",
   "license": "MIT",
   "keywords": [
+    "atomickit",
     "post-quantum",
     "security",
     "solidity",
@@ -11,13 +12,13 @@
     "sarif",
     "bnb-chain"
   ],
-  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "homepage": "https://atomickit.xyz",
   "bugs": {
-    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+    "url": "https://github.com/atomickit/atomickit/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "url": "git+https://github.com/atomickit/atomickit.git",
     "directory": "packages/scanner"
   },
   "type": "module",
@@ -39,7 +40,7 @@
   ],
   "sideEffects": false,
   "dependencies": {
-    "@onchain-nomad/newl1-sdk": "workspace:*"
+    "@atomickit/newl1-sdk": "workspace:*"
   },
   "publishConfig": {
     "access": "public"

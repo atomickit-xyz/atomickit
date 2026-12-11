@@ -1,5 +1,5 @@
 {
-  "name": "newl1-sdk-monorepo",
+  "name": "atomickit-monorepo",
   "private": true,
   "type": "module",
   "description": "Unofficial TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain New L1",
@@ -19,8 +19,8 @@
     "kat": "node packages/sdk/scripts/export-vectors.mjs > .kat-vectors.json && python3 -I scripts/kat/ml_dsa_check.py .kat-vectors.json && node scripts/kat/verify-foreign.mjs .kat-vectors.json.foreign.json",
     "compat": "node scripts/compat.mjs",
     "record-demo": "node scripts/record-demo.mjs",
-    "web": "pnpm --filter @onchain-nomad/newl1-web dev",
-    "web:build": "pnpm --filter @onchain-nomad/newl1-web build",
+    "web": "pnpm --filter @atomickit/newl1-web dev",
+    "web:build": "pnpm --filter @atomickit/newl1-web build",
     "rust:vectors": "node packages/sdk/scripts/rust-vectors.mjs",
     "rust:test": "cd rust && cargo test"
   },

@@ -8,7 +8,7 @@
  */
 import { concatHex, keccak256, hexToBytes, bytesToHex, type Hex } from "viem";
 import { getUserOperationHash, type UserOperation } from "viem/account-abstraction";
-import type { NetworkProfile } from "@onchain-nomad/newl1-profiles";
+import type { NetworkProfile } from "@atomickit/newl1-profiles";
 import { PQ_TABLE, encodePrecompileInput, pqKeygen, pqSign, pqVerify } from "./pq.js";
 import { rpcCall } from "./rpc.js";
 
