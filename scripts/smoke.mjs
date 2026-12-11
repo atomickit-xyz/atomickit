@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Automated part of docs/smoke-checklist.md.
-// Usage: pnpm smoke [--network] [--skip-build] [--full]
+// Usage: pnpm smoke [--network] [--skip-build] [--skip-rust] [--full]
 //   --network        live BSC Testnet checks, E's dependency audit, and D if NEWL1_RPC is set
+//   --skip-rust      skip F (the Rust port; also skipped when cargo is not installed)
 //   --full           also C (pnpm pack-test) and the ML-DSA known-answer check (pnpm kat, needs dilithium-py)
 //   NEWL1_RPC        New L1 RPC URL for section D; NEWL1_GATEWAY optional Gateway URL
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, statSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -153,7 +154,16 @@ check("send / sim / keys / bundle validate their arguments", () => {
   assert(cli("keys").code === 1, "keys without args");
   assert(cli("bundle").code === 1, "bundle without file");
 });
-check("web scanner type-checks and builds", () => run("pnpm", ["web:build"]));
+check("website (landing page and scanner) type-checks and builds", () => {
+  run("pnpm", ["web:build"]);
+  const dist = join(root, "apps/web/dist");
+  for (const f of ["index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
+  const html = readFileSync(join(dist, "index.html"), "utf8");
+  for (const s of ["Unofficial community project", "Devnet only, pre-1.0", 'href="./scan/"']) assert(html.includes(s), `landing page lost "${s}"`);
+  assert(!/Gateway bundle[^<]{0,40}atomic/i.test(html.replace("never calls a bundle atomic", "")), "landing page calls a Gateway bundle atomic");
+  const assets = run("ls", [join(dist, "assets")]);
+  assert(/demo-[\w-]+\.svg/.test(assets), "demo recording not bundled");
+});
 check("codec-probe without --rpc fails", () => {
   const r = cli("codec-probe");
   assert(r.code === 1 && r.out.includes("--rpc"), r.out);
@@ -161,6 +171,71 @@ check("codec-probe without --rpc fails", () => {
 check("unknown command exits 2", () => {
   assert(cli("nope").code === 2, "expected exit 2");
 });
+
+// ---------- F. Rust port ----------
+const cargoBin = join(process.env.HOME ?? "", ".cargo/bin");
+const rustEnv = { PATH: `${cargoBin}:${process.env.PATH}` };
+const hasCargo = spawnSync("cargo", ["--version"], { env: { ...process.env, ...rustEnv } }).status === 0;
+if (args.has("--skip-rust")) console.log("F. Rust port: skipped (--skip-rust)");
+else if (!hasCargo) console.log("F. Rust port: skipped (cargo not installed)");
+else {
+  console.log("F. Rust port");
+  const cargo = (...a) => execFileSync("cargo", a, { cwd: join(root, "rust"), stdio: "pipe", encoding: "utf8", env: { ...process.env, ...rustEnv } });
+  check("cargo fmt and clippy, with and without pq", () => {
+    cargo("fmt", "--check");
+    cargo("clippy", "--all-targets", "--", "-D", "warnings");
+    cargo("clippy", "--all-targets", "--no-default-features", "--", "-D", "warnings");
+  });
+  check("cargo test, with and without pq", () => {
+    cargo("test");
+    cargo("test", "--no-default-features");
+  });
+  check("Rust test vectors regenerate unchanged from the TypeScript SDK", () => {
+    run("pnpm", ["rust:vectors"]);
+    const r = spawnSync("git", ["diff", "--stat", "--exit-code", "rust/newl1/tests/vectors", "rust/newl1/src/profiles.json"], { cwd: root, encoding: "utf8" });
+    assert(r.status === 0, `vectors changed:\n${r.stdout}`);
+  });
+  cargo("build", "-p", "newl1-cli");
+  const rustCli = join(root, "rust/target/debug/newl1");
+  const rs = (env, ...a) => {
+    const r = spawnSync(rustCli, a, { cwd: root, encoding: "utf8", timeout: 90_000, env: { ...process.env, ...env } });
+    return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
+  };
+  check("Rust CLI gives the same output and exit code as the TypeScript CLI", () => {
+    const ok = join(tmp, "ok.json");
+    const bad = join(tmp, "bad.json");
+    const cases = [["--version"], ["limits"], ["profiles"], ["bundle-check", ok], ["bundle-check", bad], ["doctor"], ["doctor", "--json"], ["doctor", "--profile", "nope"], ["nope"]];
+    // Help text differs on purpose in one way: `scan` stays in the TypeScript CLI, and the Rust help says so.
+    const noScan = (out) => out.split("\n").filter((l) => l.trim() !== "" && !/scan/.test(l)).join("\n");
+    for (const c of cases) {
+      const t = cli(...c);
+      const r = rs({}, ...c);
+      if (c[0] === "nope") {
+        t.out = noScan(t.out);
+        r.out = noScan(r.out);
+      }
+      assert(t.code === r.code && t.out === r.out, `newl1 ${c.join(" ")}: exit ${t.code} vs ${r.code}${t.out === r.out ? "" : ", output differs"}`);
+    }
+  });
+  check("keystores work across the TypeScript and Rust CLIs", () => {
+    const rk = join(tmp, "rust.json");
+    assert(rs(PW, "keygen", "--scheme", "secp256k1", "--out", rk).code === 0, "Rust keygen failed");
+    assert((statSync(rk).mode & 0o777) === 0o600, "Rust keystore mode not 600");
+    const reg = (name) => {
+      const f = join(tmp, name);
+      writeFileSync(f, JSON.stringify({ version: 1, updatedAt: "2026-12-14T00:00:00Z", profiles: [{ id: "x", chainId: 5 }] }));
+      return f;
+    };
+    const a = reg("reg-a.json");
+    assert(cliEnv(PW, "registry", "sign", a, "--key", rk).code === 0, "TS CLI could not use the Rust keystore");
+    const signerA = JSON.parse(readFileSync(a, "utf8")).signature.signer;
+    assert(rs({}, "registry", "verify", a, "--signer", signerA).code === 0, "Rust CLI rejected the TS signature");
+    const b = reg("reg-b.json");
+    assert(rs(PW, "registry", "sign", b, "--key", join(tmp, "enc.json")).code === 0, "Rust CLI could not use the TS keystore");
+    const signerB = JSON.parse(readFileSync(b, "utf8")).signature.signer;
+    assert(cli("registry", "verify", b, "--signer", signerB).code === 0, "TS CLI rejected the Rust signature");
+  });
+}
 
 if (args.has("--full")) {
   console.log("C. Packaging and known-answer tests");

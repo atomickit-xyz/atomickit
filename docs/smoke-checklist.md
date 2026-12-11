@@ -3,20 +3,22 @@
 Run before every release and after every devnet reset; untick everything first.
 
 ```bash
-pnpm smoke                                    # A, B (offline), E
+pnpm smoke                                    # A, B (offline), F, E (F needs cargo; --skip-rust to skip)
 pnpm smoke --network --full                   # also live B, C, dependency audit
 NEWL1_RPC=<url> pnpm smoke --network --full   # also D against that node
 ```
 
-Last run: **Dec 11, 2026, 38/38 automated checks passed.** D ran against Devnet-2 (Devnet-3 starts Dec 14), so redo D on
-Devnet-3. Open items say why. 👤 = needs you.
+Last run: **Dec 11, 2026 (evening), 42 of 43 automated checks passed**, with `--network --full` and D against Devnet-2
+(Devnet-3 starts Dec 14), so redo D on Devnet-3. The one failure: `pnpm kat` could not run on the dev machine because
+dilithium-py is not installed there; CI's `kat` job runs the same check and passed on every commit that day.
+Open items say why. 👤 = needs you.
 
 ## A. Build and unit tests
 
 - [x] `pnpm install --frozen-lockfile` on Node 22
 - [x] `pnpm build` has no TypeScript errors
 - [x] `pnpm test`: all 74 tests pass
-- [x] CI green on `main` (`test` and `kat` jobs)
+- [x] CI green on `main` (`test`, `rust` and `kat` jobs)
 
 ## B. CLI
 
@@ -36,7 +38,10 @@ Devnet-3. Open items say why. 👤 = needs you.
 - [x] `bundle-check` passes 2 txs and fails 33
 - [x] `send`, `sim`, `keys`, `bundle` reject bad arguments
 - [x] `doctor` on Devnet-3 with no RPC exits 1; `codec-probe` without `--rpc` exits 1; an unknown command exits 2
-- [x] Web scanner builds (`pnpm web:build`); in a browser, an address and the example source both give findings
+- [x] Website builds (`pnpm web:build`): landing page and scanner (`/scan/`), demo recording bundled; the landing page
+  keeps "Unofficial" and "Devnet only, pre-1.0" and never calls a Gateway bundle atomic
+- [x] In a browser, the scanner gives findings for an address and for the example source (Dec 11, before the move to
+  `/scan/`), and the landing page loads from the built files (Dec 11, over a temporary public preview)
 - [x] Live: `doctor --profile bsc-testnet` passes with chain 97 and the pinned genesis
 - [x] Live: `scan --address` on a BSC Testnet contract runs without error
 
@@ -45,7 +50,7 @@ Devnet-3. Open items say why. 👤 = needs you.
 - [x] `pnpm -r publish --dry-run` lists exactly 4 packages
 - [x] Tarballs hold only `dist/`, README, LICENSE, `package.json`; no `workspace:` dependencies
 - [x] Tarballs install into an empty project; `npx newl1 --version` and ESM imports work on Node 20.19 and 22
-- [x] `pnpm kat`: ML-DSA-44 byte-identical to dilithium-py
+- [x] `pnpm kat`: ML-DSA-44 byte-identical to dilithium-py (CI `kat` job; needs `pip install dilithium-py==1.5.1` to run locally)
 - [ ] README warning shows on the npm page (not published yet; after 1.9)
 
 ## D. Live New L1 (redo on Devnet-3)
@@ -62,6 +67,15 @@ Devnet-3. Open items say why. 👤 = needs you.
 - [ ] Wrong chain ID in the profile: `sendBundle` refuses to submit, live (unit-tested already)
 - [ ] BNB's official 0x76 codec or test vectors: found or not (none as of Dec 11)
 - [ ] BNB's PQ signing spec: found or not (none as of Dec 11)
+
+## F. Rust port
+
+- [x] `cargo fmt --check` and `cargo clippy -D warnings`, with and without the `pq` feature
+- [x] `cargo test`, with and without `pq` (TypeScript vectors, mock-node network tests, CLI tests)
+- [x] `pnpm rust:vectors` regenerates the vectors and `profiles.json` unchanged
+- [x] The Rust `newl1` gives the same output and exit code as the TypeScript CLI for `--version`, `limits`, `profiles`,
+  `bundle-check`, `doctor` (text and JSON) and errors; only `scan` is left out of its help, on purpose
+- [x] Keystores work both ways: each CLI signs a registry with the other's keystore, and the other verifies it
 
 ## E. Security
 
