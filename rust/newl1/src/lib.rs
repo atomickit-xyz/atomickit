@@ -4,6 +4,8 @@
 //! - [`secp`]: 65-byte secp256k1 signatures that match viem byte for byte.
 //! - [`pq`]: post-quantum seed derivation, ML-DSA-44 and SLH-DSA-128s (feature `pq`).
 //! - `pq_account`: candidate PQ access keys for an existing address (feature `pq`; format unverified).
+//! - [`erc4337`]: EntryPoint v0.8 UserOperation hash.
+//! - `bsc_pq`: BSC ERC-4337 PQ account owner, compatible with BNB's demo (feature `pq`).
 //! - [`rlp`], [`limits`]: the pieces underneath.
 //!
 //! Tests check every output against vectors exported from the TypeScript SDK
@@ -16,6 +18,9 @@
 #[cfg(doctest)]
 pub struct ReadmeDoctests;
 
+#[cfg(feature = "pq")]
+pub mod bsc_pq;
+pub mod erc4337;
 pub mod limits;
 pub mod pq;
 #[cfg(feature = "pq")]

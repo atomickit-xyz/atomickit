@@ -70,7 +70,7 @@ Runbook: [day-one.md](day-one.md).
 - [x] 4.4 Compatibility suite: `pnpm compat --rpc …` → `docs/compat/`
 - [x] 4.5 Signed profile registry: `newl1 registry sign/verify`
 - [x] 4.6 Web scanner: `apps/web-scanner`
-- [ ] 4.7 Rust port: started Dec 11 in `rust/newl1` (codec, secp256k1, PQ seeds, ML-DSA-44, SLH-DSA-128s, PQ access keys, tested against TS vectors); next BSC 4337 helpers, RPC
+- [ ] 4.7 Rust port: started Dec 11 in `rust/newl1` (codec, secp256k1, PQ seeds, ML-DSA-44, SLH-DSA-128s, PQ access keys, BSC 4337 helpers, tested against TS vectors); next RPC, keystore, bundles, CLI
 
 ## Not doing (decided Dec 11)
 

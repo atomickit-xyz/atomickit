@@ -317,3 +317,99 @@ fn pq_access_key_matches_typescript() {
 
     assert!(pq_key_id(&[0u8; 31]).is_err());
 }
+
+const BSC_PQ: &str = include_str!("vectors/bsc-pq.json");
+
+fn user_operation(o: &Value) -> newl1::erc4337::UserOperation {
+    let b = |k: &str| s(o, k).map_or_else(Bytes::new, |x| Bytes::from(bytes(x)));
+    let u256 = |k: &str| s(o, k).map_or(U256::ZERO, |x| U256::from_str_radix(x, 10).unwrap());
+    newl1::erc4337::UserOperation {
+        sender: addr(s(o, "sender").unwrap()),
+        nonce: u256("nonce"),
+        factory: s(o, "factory").map(addr),
+        factory_data: b("factoryData"),
+        call_data: b("callData"),
+        call_gas_limit: num(o, "callGasLimit"),
+        verification_gas_limit: num(o, "verificationGasLimit"),
+        pre_verification_gas: u256("preVerificationGas"),
+        max_fee_per_gas: num(o, "maxFeePerGas"),
+        max_priority_fee_per_gas: num(o, "maxPriorityFeePerGas"),
+        paymaster: s(o, "paymaster").map(addr),
+        paymaster_verification_gas_limit: num(o, "paymasterVerificationGasLimit"),
+        paymaster_post_op_gas_limit: num(o, "paymasterPostOpGasLimit"),
+        paymaster_data: b("paymasterData"),
+        signature: b("signature"),
+    }
+}
+
+#[test]
+fn user_op_hash_v08_matches_viem() {
+    use newl1::erc4337::{user_op_hash_v08, ENTRY_POINT_V08};
+    let v: Value = serde_json::from_str(BSC_PQ).unwrap();
+    assert_eq!(addr(s(&v, "entryPoint").unwrap()), ENTRY_POINT_V08);
+    let ops = v["userOps"].as_array().unwrap();
+    assert_eq!(ops.len(), 6);
+    for c in ops {
+        let name = s(c, "name").unwrap();
+        let op = user_operation(&c["userOperation"]);
+        let chain_id = c["chainId"].as_u64().unwrap();
+        assert_eq!(hx(user_op_hash_v08(&op, ENTRY_POINT_V08, chain_id)), s(c, "userOpHash").unwrap(), "{name}");
+        // The signature is not part of the hash.
+        let signed = newl1::erc4337::UserOperation { signature: Bytes::from(vec![1u8; 65]), ..op.clone() };
+        assert_eq!(
+            user_op_hash_v08(&signed, ENTRY_POINT_V08, chain_id),
+            user_op_hash_v08(&op, ENTRY_POINT_V08, chain_id)
+        );
+    }
+}
+
+#[cfg(feature = "pq")]
+#[test]
+fn bsc_pq_owner_matches_typescript() {
+    use newl1::bsc_pq::*;
+    use newl1::erc4337::{user_op_hash_v08, ENTRY_POINT_V08};
+    use newl1::B256;
+    let v: Value = serde_json::from_str(BSC_PQ).unwrap();
+    let op = user_operation(&v["userOps"][0]["userOperation"]);
+    let owners = v["owners"].as_array().unwrap();
+    assert_eq!(owners.len(), 2);
+    for c in owners {
+        let scheme = match s(c, "scheme").unwrap() {
+            "ml-dsa-44" => BscPqScheme::MlDsa44,
+            "slh-dsa-sha2-128s" => BscPqScheme::SlhDsaSha2_128s,
+            other => panic!("unknown scheme {other}"),
+        };
+        assert_eq!(u64::from(scheme.algorithm_id()), c["algorithmId"].as_u64().unwrap());
+        assert_eq!(scheme.user_op_signature_len() as u64, c["signatureBytes"].as_u64().unwrap());
+        let master: [u8; 32] = bytes(s(c, "masterSeed").unwrap()).try_into().unwrap();
+        let owner = BscPqOwner::from_master_seed(scheme, &master).unwrap().deterministic();
+        assert_eq!(hx(owner.public_key()), s(c, "publicKey").unwrap(), "{scheme:?}: public key");
+        let owner_hash = owner.owner_key_hash();
+        assert_eq!(hx(owner_hash), s(c, "ownerKeyHash").unwrap(), "{scheme:?}: owner hash");
+
+        let (hash, signed) = sign_user_operation_pq(&op, &owner, ENTRY_POINT_V08, 97).unwrap();
+        assert_eq!(hx(hash), s(c, "userOpHash").unwrap());
+        assert_eq!(hx(&signed.signature), s(c, "deterministicSignature").unwrap(), "{scheme:?}: signature");
+        assert_eq!(hx(precompile_input(scheme, &signed.signature, &hash).unwrap()), s(c, "precompileInput").unwrap());
+        assert!(verify_pq_user_op_signature(scheme, &signed.signature, &hash, &owner_hash));
+
+        // Same failures as PQAccount._verify: wrong owner, wrong hash, wrong length.
+        assert!(!verify_pq_user_op_signature(scheme, &signed.signature, &hash, &B256::repeat_byte(1)));
+        let other = user_op_hash_v08(
+            &newl1::erc4337::UserOperation { nonce: U256::from(1), ..op.clone() },
+            ENTRY_POINT_V08,
+            97,
+        );
+        assert!(!verify_pq_user_op_signature(scheme, &signed.signature, &other, &owner_hash));
+        let mut long = signed.signature.to_vec();
+        long.push(0);
+        assert!(!verify_pq_user_op_signature(scheme, &long, &hash, &owner_hash));
+        assert!(precompile_input(scheme, &long, &hash).is_err());
+
+        // Hedged signing (the default) verifies too.
+        let hedged = BscPqOwner::from_master_seed(scheme, &master).unwrap();
+        let (_, hedged_op) = sign_user_operation_pq(&op, &hedged, ENTRY_POINT_V08, 97).unwrap();
+        assert_ne!(hedged_op.signature, signed.signature);
+        assert!(verify_pq_user_op_signature(scheme, &hedged_op.signature, &hash, &owner_hash));
+    }
+}

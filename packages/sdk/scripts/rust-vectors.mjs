@@ -11,7 +11,8 @@ import {
   buildBatch, batchSignPayload, batchAccessKeySignPayload, feePayerSignPayload, keyAuthorizationHash,
   signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization, deriveSchemeSeed, pqKeygen,
   pqAccessKey, buildPqKeyAuthorization, signBatchWithPqAccessKey, keychainSignature, serializeSignedBatch,
-  PQ_SIGNATURE_PREFIX, PQ_KEY_TYPE,
+  PQ_SIGNATURE_PREFIX, PQ_KEY_TYPE, bscPqOwner, bscUserOpHash, signUserOperationPq, verifyPqUserOpSignature,
+  pqUserOpSignatureBytes, BSC_PQ_ALGORITHM_ID, encodePrecompileInput,
 } from "../dist/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -129,10 +130,51 @@ const sigHexLen = 2 * 7856;
 if (hedged.length !== pqAccount.deterministicSigned.length || hedged.slice(0, -sigHexLen) !== pqAccount.deterministicSigned.slice(0, -sigHexLen))
   throw new Error("deterministic PQ batch does not match signBatchWithPqAccessKey's layout");
 
+// BSC ERC-4337 PQ accounts (bscPq.ts). EntryPoint v0.8 userOpHash cases, then per-scheme owners
+// with deterministic signatures (TS signs hedged; layout checked against signUserOperationPq).
+const entryPoint = "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108";
+const op = {
+  sender: "0x1111111111111111111111111111111111111111", nonce: 0n, callData: "0x",
+  callGasLimit: 100_000n, verificationGasLimit: 490_000n, preVerificationGas: 500_000n,
+  maxFeePerGas: 1_000_000_000n, maxPriorityFeePerGas: 1_000_000_000n, signature: "0x",
+};
+const opCases = [
+  ["minimal", op, 97],
+  ["mainnet-chain", op, 56],
+  ["call-data-and-nonce", { ...op, nonce: (5n << 64n) | 3n, callData: "0xb61d27f6" + "ab".repeat(96) }, 97],
+  ["factory", { ...op, factory: B, factoryData: "0x5fbfb9cf" + "00".repeat(64) }, 97],
+  ["paymaster", { ...op, paymaster: A, paymasterVerificationGasLimit: 60_000n, paymasterPostOpGasLimit: 20_000n, paymasterData: "0x1234" }, 97],
+  ["large-values", { ...op, nonce: 2n ** 255n, preVerificationGas: 2n ** 200n, maxFeePerGas: 2n ** 127n, callGasLimit: 2n ** 128n - 1n }, 56],
+];
+const bscOps = opCases.map(([name, o, chainId]) => ({
+  name, chainId, userOperation: JSON.parse(JSON.stringify(o, (_, x) => str(x))), userOpHash: bscUserOpHash(o, entryPoint, chainId),
+}));
+const bscSeed = new Uint8Array(32).fill(9);
+const bscImpl = { "ml-dsa-44": ml_dsa44, "slh-dsa-sha2-128s": slh_dsa_sha2_128s };
+const bscOwners = [];
+for (const [scheme, impl] of Object.entries(bscImpl)) {
+  const owner = bscPqOwner(scheme, bscSeed);
+  const hash = bscOps[0].userOpHash;
+  const sk = pqKeygen(scheme, bscSeed).secretKey;
+  const signature = concatHex([owner.publicKey, hex(impl.sign(Buffer.from(hash.slice(2), "hex"), sk, { extraEntropy: false }))]);
+  const hedged = (await signUserOperationPq(op, { owner, entryPointAddress: entryPoint, chainId: 97 })).userOperation.signature;
+  if (hedged.length !== signature.length || !hedged.startsWith(owner.publicKey) || !verifyPqUserOpSignature(scheme, signature, hash, owner.ownerKeyHash))
+    throw new Error(`${scheme}: deterministic user-op signature does not match signUserOperationPq's layout`);
+  const pkLen = (owner.publicKey.length - 2) / 2;
+  const sigBytes = Buffer.from(signature.slice(2), "hex");
+  bscOwners.push({
+    scheme, algorithmId: BSC_PQ_ALGORITHM_ID[scheme], masterSeed: hex(bscSeed), publicKey: owner.publicKey,
+    ownerKeyHash: owner.ownerKeyHash, signatureBytes: pqUserOpSignatureBytes(scheme), userOpHash: hash,
+    deterministicSignature: signature,
+    precompileInput: hex(encodePrecompileInput(sigBytes.subarray(0, pkLen), Buffer.from(hash.slice(2), "hex"), sigBytes.subarray(pkLen))),
+  });
+}
+
 mkdirSync(outDir, { recursive: true });
 const keys = { rootKey, accessKey, sponsorKey, account };
 writeFileSync(join(outDir, "codec.json"), JSON.stringify({ keys, cases: codec }, null, 2) + "\n");
 writeFileSync(join(outDir, "pq.json"), JSON.stringify(mlDsa, null, 2) + "\n");
 writeFileSync(join(outDir, "pq-account.json"), JSON.stringify(pqAccount, null, 2) + "\n");
+writeFileSync(join(outDir, "bsc-pq.json"), JSON.stringify({ entryPoint, userOps: bscOps, owners: bscOwners }, null, 2) + "\n");
 writeFileSync(join(outDir, "slh-dsa.json"), JSON.stringify(slhDsa, null, 2) + "\n");
-console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases, ${slhDsa.length} SLH-DSA cases and 1 PQ access-key case to ${outDir}`);
+console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases, ${slhDsa.length} SLH-DSA cases, 1 PQ access-key case and ${bscOps.length} + ${bscOwners.length} BSC ERC-4337 cases to ${outDir}`);
