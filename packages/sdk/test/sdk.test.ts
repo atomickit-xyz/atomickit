@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   PQ_TABLE, pqKeygen, pqSign, pqVerify, deriveSchemeSeed, encodePrecompileInput,
   checkBatch, checkBundle, checkDeclaredGas, gasWithMargin, mldsa44Signer, secp256k1Signer,
-  newl1PqSigner, UnsupportedSchemeError, assertSafeToSign, probeNetwork, networks, createNewL1Client, NotYetSupportedError,
+  newl1PqSigner, UnsupportedSchemeError, assertSafeToSign, probeNetwork, networks, createNewL1Client,
 } from "../src/index.js";
 
 const seed = new Uint8Array(32).fill(1);
@@ -78,9 +78,8 @@ describe("probe and client", () => {
     expect(r.ok).toBe(false);
     expect(() => assertSafeToSign(r, networks.newl1Devnet3)).toThrow();
   });
-  it("sendBatch validates then reports the missing codec", async () => {
+  it("sendBatch refuses to sign when the network is not verified", async () => {
     const c = await createNewL1Client({ profile: networks.newl1Devnet3 });
-    await expect(c.sendBatch([{ to: "0x1" }])).rejects.toBeInstanceOf(NotYetSupportedError);
-    await expect(c.sendBatch([])).rejects.toThrow(/at least 1/);
+    await expect(c.sendBatch([{ to: "0x0000000000000000000000000000000000000001" }], { from: "0x0000000000000000000000000000000000000002", gas: 1n, sign: () => "0x" })).rejects.toThrow(/refusing to sign/);
   });
 });

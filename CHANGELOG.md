@@ -8,4 +8,6 @@
 - 0x76 batch and Gateway bundle limit validators; declared-gas overpay check.
 - Gateway `newl1_sendBundle` client (experimental; docs PR #983).
 - PQ readiness scanner for Solidity, off-chain code and EVM bytecode with text, JSON and SARIF output.
-- `sendBatch` validates input but does not encode 0x76 yet (codec not public).
+- Own 0x76 codec: layout found from New L1 Devnet-2 decoder errors; root secp256k1 and keychain V2 access-key signing; inline key authorization (shape only). `client.sendBatch` now builds, signs and sends.
+- PQ access-key candidate: SLH-DSA-SHAKE-128s key registered on an existing address, Tempo-style signature. Unverified on chain.
+- `newl1 codec-probe`: checks a node against the codec using an empty key.

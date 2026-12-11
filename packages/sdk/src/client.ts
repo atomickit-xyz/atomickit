@@ -2,8 +2,9 @@ import type { NetworkProfile } from "@onchain-nomad/newl1-profiles";
 import { sendBundle, type BundleResult } from "./bundle.js";
 import { assertSafeToSign, probeNetwork, type Capabilities, type DoctorReport } from "./probe.js";
 import type { DigestSigner } from "./signer.js";
-import { checkBatch, type BatchCallLike } from "./limits.js";
 import { rpcCall } from "./rpc.js";
+import { buildBatch, type BatchCall, type BatchTx } from "./tx0x76.js";
+import type { Hex } from "viem";
 
 export interface NewL1ClientOptions {
   profile: NetworkProfile;
@@ -12,11 +13,24 @@ export interface NewL1ClientOptions {
   rpcUrl?: string;
 }
 
+/** Kept for API stability; thrown by features still waiting on unpublished specs. */
 export class NotYetSupportedError extends Error {
   constructor(feature: string, reason: string) {
     super(`${feature} is not supported yet: ${reason}`);
     this.name = "NotYetSupportedError";
   }
+}
+
+export interface SendBatchOptions {
+  from: Hex;
+  sign: (tx: BatchTx) => Hex | Promise<Hex>;
+  /** Required: New L1 charges the declared limit, so set it from a measured estimate (see gasWithMargin). */
+  gas: bigint;
+  maxFeePerGas?: bigint;
+  maxPriorityFeePerGas?: bigint;
+  validAfter?: number;
+  validBefore?: number;
+  keyAuthorization?: Parameters<typeof buildBatch>[0]["keyAuthorization"];
 }
 
 export interface NewL1Client {
@@ -26,7 +40,12 @@ export interface NewL1Client {
   capabilities(): Promise<Capabilities>;
   sendRawTransaction(signedTx: string): Promise<string>;
   sendBundle(signedTxs: string[], opts?: { declaredGas?: bigint[] }): Promise<BundleResult>;
-  sendBatch(calls: BatchCallLike[], opts?: { gas?: bigint; validAfter?: number; validBefore?: number }): Promise<never>;
+  /**
+   * Build, sign and send a 0x76 batch (candidate codec). `sign` turns the unsigned
+   * envelope into raw bytes, e.g. (tx) => signBatchSecp256k1(tx, key), signBatchWithAccessKey(tx, account, key) or
+   * (tx) => signBatchWithPqAccessKey(tx, account, pqKey).
+   */
+  sendBatch(calls: BatchCall[], opts: SendBatchOptions): Promise<Hex>;
 }
 
 /**
@@ -61,13 +80,23 @@ export async function createNewL1Client(opts: NewL1ClientOptions): Promise<NewL1
       const endpoint = profile.gatewayUrl ? { url: profile.gatewayUrl, path: "gateway" as const } : { url: requireUrl(), path: "node-rpc" as const };
       return sendBundle(endpoint, signedTxs, o);
     },
-    async sendBatch(calls, o = {}) {
-      const errors = checkBatch(calls, o.gas !== undefined ? { gas: o.gas } : {}).filter((i) => i.severity === "error");
-      if (errors.length) throw new Error(errors.map((e) => e.message).join("; "));
-      throw new NotYetSupportedError(
-        "0x76 batch encoding",
-        "the New L1 client codec and test vectors are not public yet. Encode with the official client and use sendRawTransaction.",
-      );
+    async sendBatch(calls, o) {
+      await ensureSafe();
+      const url = requireUrl();
+      const nonce = BigInt(await rpcCall<string>(url, "eth_getTransactionCount", [o.from, "latest"]));
+      const gasPrice = BigInt(await rpcCall<string>(url, "eth_gasPrice"));
+      const tx = buildBatch({
+        chainId: profile.chainId!,
+        nonce,
+        calls,
+        gas: o.gas,
+        maxPriorityFeePerGas: o.maxPriorityFeePerGas ?? gasPrice,
+        maxFeePerGas: o.maxFeePerGas ?? gasPrice * 2n,
+        ...(o.validAfter !== undefined ? { validAfter: o.validAfter } : {}),
+        ...(o.validBefore !== undefined ? { validBefore: o.validBefore } : {}),
+        ...(o.keyAuthorization ? { keyAuthorization: o.keyAuthorization } : {}),
+      });
+      return rpcCall<Hex>(url, "eth_sendRawTransaction", [await o.sign(tx)]);
     },
   };
 }

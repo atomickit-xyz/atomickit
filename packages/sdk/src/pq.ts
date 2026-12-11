@@ -1,15 +1,21 @@
 import { ml_dsa44 } from "@noble/post-quantum/ml-dsa.js";
-import { slh_dsa_sha2_128s } from "@noble/post-quantum/slh-dsa.js";
+import { slh_dsa_sha2_128s, slh_dsa_shake_128s } from "@noble/post-quantum/slh-dsa.js";
 import { hkdf } from "@noble/hashes/hkdf.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { utf8ToBytes } from "@noble/hashes/utils.js";
 
-export type PqScheme = "ml-dsa-44" | "slh-dsa-sha2-128s";
+/**
+ * ml-dsa-44 and slh-dsa-sha2-128s: BSC BEP-736 precompiles.
+ * slh-dsa-shake-128s: Tempo signature type 0x06 (TIP-1190), our New L1 candidate.
+ */
+export type PqScheme = "ml-dsa-44" | "slh-dsa-sha2-128s" | "slh-dsa-shake-128s";
 
 /** Sizes and verify gas from BEP-736 (draft). ECDSA row for comparison. */
 export const PQ_TABLE = {
   "ml-dsa-44": { standard: "FIPS 204", publicKey: 1312, secretKey: 2560, signature: 2420, verifyGas: 10_000 },
   "slh-dsa-sha2-128s": { standard: "FIPS 205", publicKey: 32, secretKey: 64, signature: 7856, verifyGas: 60_000 },
+  /** verifyGas unknown on New L1; 0 means "not published". */
+  "slh-dsa-shake-128s": { standard: "FIPS 205", publicKey: 32, secretKey: 64, signature: 7856, verifyGas: 0 },
   secp256k1: { standard: "SEC 2", publicKey: 33, secretKey: 32, signature: 65, verifyGas: 3_000 },
 } as const;
 
@@ -23,7 +29,7 @@ export function encodePrecompileInput(publicKey: Uint8Array, digest: Uint8Array,
   return out;
 }
 
-const impl = { "ml-dsa-44": ml_dsa44, "slh-dsa-sha2-128s": slh_dsa_sha2_128s } as const;
+const impl = { "ml-dsa-44": ml_dsa44, "slh-dsa-sha2-128s": slh_dsa_sha2_128s, "slh-dsa-shake-128s": slh_dsa_shake_128s } as const;
 
 /**
  * Derive the per-scheme keygen seed from one 32-byte master seed with HKDF-SHA256.

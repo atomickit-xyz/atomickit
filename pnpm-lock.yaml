@@ -210,6 +210,9 @@ importers:
       '@onchain-nomad/newl1-profiles':
         specifier: workspace:*
         version: link:../profiles
+      ox:
+        specifier: 0.16.4
+        version: 0.16.4(typescript@5.9.3)
       viem:
         specifier: ^2.58.13
         version: 2.58.13(typescript@5.9.3)

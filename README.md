@@ -26,6 +26,9 @@ pnpm install && pnpm build
 # What do we know about each network?
 node packages/cli/dist/index.js profiles
 
+# Check that a node accepts our 0x76 encoding (no funds needed)
+node packages/cli/dist/index.js codec-probe --rpc <rpc url>
+
 # Probe a network before you sign anything
 node packages/cli/dist/index.js doctor --profile bsc-testnet
 node packages/cli/dist/index.js doctor --profile newl1-devnet-3 --rpc <devnet-3 rpc url>
@@ -67,11 +70,17 @@ The SDK never reports a Gateway bundle as atomic.
 | PQ readiness scanner | Works (heuristic, advisory) |
 | ML-DSA-44 / SLH-DSA keys and signatures | Works (BEP-736 sizes) |
 | Gateway `newl1_sendBundle` | Experimental (docs PR #983, unmerged) |
-| `0x76` encoder | **Not yet**: client codec / test vectors not public |
-| New L1 native PQ signing | **Not yet**: format unpublished |
+| `0x76` encoder | **Decodes on Devnet-2** (our own codec, found by probing the node; see docs/0x76-format.md). Funded-tx confirmation pending |
+| New L1 native PQ signing | **Candidate** (SLH-DSA access key on your existing address); test with `newl1 codec-probe` on Devnet-3 |
 | BSC ERC-4337 PQ account helper | Planned (week 1 to 2) |
 
-See [docs/status.md](docs/status.md) for what is confirmed vs unknown, and [docs/day-one.md](docs/day-one.md) for the Devnet-3 launch checklist.
+Docs:
+
+- [docs/implementation-plan.md](docs/implementation-plan.md): phases, tasks, gates and exit criteria
+- [docs/smoke-checklist.md](docs/smoke-checklist.md): release checklist (`pnpm smoke`, `pnpm smoke --network`)
+- [docs/status.md](docs/status.md): what is confirmed vs unknown
+- [docs/0x76-format.md](docs/0x76-format.md): the 0x76 wire format we found, with evidence
+- [docs/day-one.md](docs/day-one.md): Devnet-3 launch runbook
 
 ## License
 

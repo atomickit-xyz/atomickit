@@ -3,7 +3,7 @@ import { parseArgs } from "node:util";
 import { randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { builtinProfiles, getProfile, withOverrides, isUsable } from "@onchain-nomad/newl1-profiles";
-import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, checkBundle, pqKeygen, probeNetwork, type PqScheme } from "@onchain-nomad/newl1-sdk";
+import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, CODEC_STATUS, checkBundle, pqKeygen, probeNetwork, probeCodec, type PqScheme } from "@onchain-nomad/newl1-sdk";
 import { scan, toSarif, toText } from "@onchain-nomad/newl1-scanner";
 
 const VERSION = "0.0.1";
@@ -21,6 +21,8 @@ Commands:
                                  Post-quantum readiness scan of source, bytecode or deployed contracts
   keygen  [--scheme ml-dsa-44|slh-dsa-sha2-128s] [--out file]
                                  Generate a PQ key from a new 32-byte seed; prints public key and sizes
+  codec-probe --rpc url [--json] Check whether a node accepts our candidate 0x76 and PQ access-key encoding.
+                                 Uses a fresh empty key: nothing can execute and no funds are needed
   limits                         Print 0x76 batch, Gateway bundle and PQ size/gas limits
   bundle-check <file>            Check a JSON array of signed raw txs against Gateway bundle limits
 
@@ -45,6 +47,8 @@ async function main(argv: string[]): Promise<number> {
       return cmdKeygen(rest);
     case "limits":
       return cmdLimits();
+    case "codec-probe":
+      return cmdCodecProbe(rest);
     case "bundle-check":
       return cmdBundleCheck(rest);
     default:
@@ -146,6 +150,23 @@ async function cmdKeygen(args: string[]): Promise<number> {
     print("seed not saved (pass --out <file> to keep it).");
   }
   return 0;
+}
+
+async function cmdCodecProbe(args: string[]): Promise<number> {
+  const { values } = parseArgs({ args, options: { rpc: { type: "string" }, json: { type: "boolean", default: false } } });
+  if (!values.rpc) throw new Error("codec-probe needs --rpc <url>");
+  const results = await probeCodec(values.rpc);
+  if (values.json) print(JSON.stringify(results, null, 2));
+  else {
+    print(BANNER);
+    print(`codec: ${CODEC_STATUS}   rpc: ${values.rpc}\n`);
+    for (const r of results) {
+      print(`[${r.verdict}] ${r.variant}`);
+      print(`  ${r.explanation}`);
+      print(`  node said: ${r.nodeMessage}`);
+    }
+  }
+  return results.some((r) => r.verdict === "format-rejected") ? 1 : 0;
 }
 
 function cmdLimits(): number {
