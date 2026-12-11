@@ -1,0 +1,4 @@
+packages:
+  - "packages/*"
+minimumReleaseAgeExclude:
+  - viem@2.58.13

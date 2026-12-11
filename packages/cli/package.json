@@ -1,0 +1,15 @@
+{
+  "name": "@onchain-nomad/newl1-cli",
+  "version": "0.0.1",
+  "description": "newl1 command-line tool: doctor, scan, keygen, limits",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "bin": { "newl1": "./dist/index.js" },
+  "dependencies": { "@onchain-nomad/newl1-profiles": "workspace:*", "@onchain-nomad/newl1-sdk": "workspace:*", "@onchain-nomad/newl1-scanner": "workspace:*" },
+  "publishConfig": { "access": "public" }
+}

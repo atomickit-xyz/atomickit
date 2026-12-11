@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
+  "references": [{ "path": "../profiles" }, { "path": "../sdk" }, { "path": "../scanner" }],
+  "include": ["src/**/*.ts", "src/**/*.json"]
+}

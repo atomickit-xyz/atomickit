@@ -1,0 +1,30 @@
+{
+  "name": "newl1-sdk-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain New L1",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "build": "tsc -b packages/profiles packages/sdk packages/scanner packages/cli",
+    "clean": "tsc -b --clean packages/profiles packages/sdk packages/scanner packages/cli",
+    "typecheck": "pnpm run build",
+    "test": "vitest run",
+    "cli": "node packages/cli/dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^22.12.0",
+      "onFail": "download"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@onchain-nomad/newl1-sdk",
+  "version": "0.0.1",
+  "description": "Unofficial TypeScript SDK for BNB Chain New L1: network probing, 0x76 batch and Gateway bundle limits, opt-in post-quantum signers",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  
+  "dependencies": { "@onchain-nomad/newl1-profiles": "workspace:*", "@noble/post-quantum": "0.8.0", "@noble/hashes": "2.5.0", "viem": "^2.58.13" },
+  "publishConfig": { "access": "public" }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@onchain-nomad/newl1-profiles",
+  "version": "0.0.1",
+  "description": "Network profiles and capability registry for BNB Chain New L1 devnets and BSC testnet (unofficial)",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.19.0" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  
+  "dependencies": {},
+  "publishConfig": { "access": "public" }
+}
