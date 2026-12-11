@@ -51,10 +51,10 @@ export const newl1Devnet2: NetworkProfile = {
   wsUrls: ["wss://newl1-devnet-rpc.bnbchain.org/ws"],
   explorerUrl: null,
   gatewayUrl: null,
-  genesisHash: null,
+  genesisHash: "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
   nativeCurrency: TBNB,
   pqPrecompiles: null,
-  status: { chainId: "confirmed", rpcUrls: "confirmed", explorerUrl: "unknown", gatewayUrl: "unknown", genesisHash: "unknown" },
+  status: { chainId: "confirmed", rpcUrls: "confirmed", explorerUrl: "unknown", gatewayUrl: "unknown", genesisHash: "confirmed" },
   notes: [
     "Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over.",
     "Bridge tBNB back to BSC Testnet before the cutover.",
@@ -150,4 +150,52 @@ export function mergeRegistry(remote: readonly NetworkProfile[], base: readonly 
   const byId = new Map(base.map((p) => [p.id, p] as const));
   for (const p of remote) byId.set(p.id, { ...byId.get(p.id), ...p });
   return [...byId.values()];
+}
+
+/** Registry file format: profiles plus an optional detached signature (see verifyRegistry in the SDK). */
+export interface RegistryFile {
+  version: 1;
+  /** ISO timestamp of when the values were collected. */
+  updatedAt: string;
+  profiles: NetworkProfile[];
+  signature?: { signer: string; sig: string };
+}
+
+/** Deterministic JSON (sorted keys) used for hashing and signing registries. */
+export function canonicalJson(x: unknown): string {
+  if (Array.isArray(x)) return `[${x.map(canonicalJson).join(",")}]`;
+  if (x && typeof x === "object")
+    return `{${Object.keys(x as object)
+      .filter((k) => (x as Record<string, unknown>)[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonicalJson((x as Record<string, unknown>)[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(x);
+}
+
+/** The bytes a registry signature covers: everything except the signature itself. */
+export function registrySigningPayload(r: RegistryFile): string {
+  return canonicalJson({ version: r.version, updatedAt: r.updatedAt, profiles: r.profiles });
+}
+
+export function parseRegistry(json: unknown): RegistryFile {
+  const r = json as RegistryFile;
+  if (!r || r.version !== 1 || !Array.isArray(r.profiles)) throw new Error("not a newl1 registry v1");
+  for (const p of r.profiles) {
+    if (typeof p.id !== "string" || !p.id) throw new Error("registry profile without id");
+    if (p.chainId !== null && (!Number.isInteger(p.chainId) || p.chainId <= 0)) throw new Error(`bad chainId in ${p.id}`);
+    for (const u of [...(p.rpcUrls ?? []), ...(p.wsUrls ?? [])])
+      if (!/^(https?|wss?):\/\//.test(u)) throw new Error(`bad URL in ${p.id}: ${u}`);
+  }
+  return r;
+}
+
+/** Read a registry JSON file (Node.js). Does not check the signature: use verifyRegistry from the SDK. */
+export async function loadRegistryFile(path: string): Promise<RegistryFile> {
+  const { readFile } = await import("node:fs/promises");
+  return parseRegistry(JSON.parse(await readFile(path, "utf8")));
+}
+
+export function makeRegistry(profiles: NetworkProfile[], updatedAt = new Date().toISOString()): RegistryFile {
+  return { version: 1, updatedAt, profiles };
 }

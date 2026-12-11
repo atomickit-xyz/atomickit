@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "checkedAt": "2026-12-11T17:46:50.207Z",
+    "profile": "newl1-devnet-2",
+    "rpc": "https://newl1-devnet-rpc.bnbchain.org/",
+    "chainId": 1105,
+    "genesisHash": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
+    "clientVersion": "newl1/v0.1.2",
+    "newl1Methods": {
+      "newl1_sendBundle": false,
+      "newl1_getKey": true,
+      "newl1_subscribe": false
+    },
+    "gatewayReachable": null,
+    "codec": {
+      "root-secp256k1": "decoded",
+      "access-key-secp256k1": "decoded",
+      "self-sponsored": "hash-confirmed",
+      "pq-access-key": "signature-rejected"
+    },
+    "getKeyWorks": true,
+    "simWorks": true,
+    "compatible": true
+  },
+  "doctor": {
+    "profile": "newl1-devnet-2",
+    "rpcUrl": "https://newl1-devnet-rpc.bnbchain.org/",
+    "checks": [
+      {
+        "name": "profile",
+        "status": "warn",
+        "detail": "New L1 Devnet-2 is deprecated. Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over."
+      },
+      {
+        "name": "chainId",
+        "status": "pass",
+        "detail": "1105"
+      },
+      {
+        "name": "clientVersion",
+        "status": "pass",
+        "detail": "newl1/v0.1.2"
+      },
+      {
+        "name": "genesis",
+        "status": "warn",
+        "detail": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13"
+      },
+      {
+        "name": "newl1 methods",
+        "status": "pass",
+        "detail": "newl1_getKey"
+      },
+      {
+        "name": "gateway",
+        "status": "skip",
+        "detail": "no Gateway URL in profile"
+      },
+      {
+        "name": "pq signing",
+        "status": "warn",
+        "detail": "New L1 PQ format unpublished; native PQ signing disabled."
+      }
+    ],
+    "capabilities": {
+      "chainId": 1105,
+      "clientVersion": "newl1/v0.1.2",
+      "genesisHash": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
+      "newl1Methods": {
+        "newl1_sendBundle": false,
+        "newl1_getKey": true,
+        "newl1_subscribe": false
+      },
+      "gatewayReachable": null,
+      "pqSigning": "unknown",
+      "pqPrecompiles": {}
+    },
+    "ok": true
+  },
+  "codecProbe": [
+    {
+      "variant": "root-secp256k1",
+      "verdict": "decoded",
+      "sender": "0x854F13dd876e795Dc4D511d41Ec8cd63B8b0ce1e",
+      "nodeMessage": "-32000: insufficient funds for gas * price + value: insufficient effective balance: available 0 < needed 200000000000",
+      "explanation": "Node decoded the tx and checked the sender's balance."
+    },
+    {
+      "variant": "access-key-secp256k1",
+      "verdict": "decoded",
+      "sender": "0x854F13dd876e795Dc4D511d41Ec8cd63B8b0ce1e",
+      "nodeMessage": "-32000: keychain key rejected: aa: signing key is not active",
+      "explanation": "Node decoded the keychain signature and looked up the access key (expected: the key is not registered)."
+    },
+    {
+      "variant": "self-sponsored",
+      "verdict": "hash-confirmed",
+      "sender": "0x854F13dd876e795Dc4D511d41Ec8cd63B8b0ce1e",
+      "nodeMessage": "-32000: self-sponsored fee payer",
+      "explanation": "Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct."
+    },
+    {
+      "variant": "pq-access-key",
+      "verdict": "signature-rejected",
+      "sender": "0x854F13dd876e795Dc4D511d41Ec8cd63B8b0ce1e",
+      "nodeMessage": "-32602: invalid params: decode_2718 failed: invalid NewL1 signature kind",
+      "explanation": "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2)."
+    }
+  ]
+}

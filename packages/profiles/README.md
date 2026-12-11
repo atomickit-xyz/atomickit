@@ -1,0 +1,20 @@
+# @onchain-nomad/newl1-profiles
+
+Network profiles for BNB Chain **New L1** devnets and **BSC Testnet**, with per-field provenance (`confirmed`, `documented`, `draft`, `conflict`, `unknown`).
+
+> **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
+
+```bash
+npm i @onchain-nomad/newl1-profiles
+```
+
+```ts
+import { getProfile, withOverrides, isUsable, loadRegistryFile } from "@onchain-nomad/newl1-profiles";
+
+const devnet3 = withOverrides(getProfile("newl1-devnet-3"), { chainId: 1234, rpcUrls: ["https://…"] });
+isUsable(devnet3); // { ok: true, missing: [] }
+```
+
+Never hardcode chain IDs or precompile addresses in app code. Resolve a profile, then probe it with `probeNetwork` from `@onchain-nomad/newl1-sdk` before signing.
+
+Status of every value: [docs/status.md](https://github.com/knoxpqc/newl1-sdk/blob/main/docs/status.md).

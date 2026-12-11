@@ -3,6 +3,7 @@ import { sendBundle, type BundleResult } from "./bundle.js";
 import { assertSafeToSign, probeNetwork, type Capabilities, type DoctorReport } from "./probe.js";
 import type { DigestSigner } from "./signer.js";
 import { rpcCall } from "./rpc.js";
+import { NonceManager, sendRawWithRetry } from "./txflow.js";
 import { buildBatch, type BatchCall, type BatchTx } from "./tx0x76.js";
 import type { Hex } from "viem";
 
@@ -56,6 +57,7 @@ export async function createNewL1Client(opts: NewL1ClientOptions): Promise<NewL1
   const { profile } = opts;
   const rpcUrl = opts.rpcUrl ?? profile.rpcUrls[0] ?? null;
   let last: DoctorReport | null = null;
+  const nonces = rpcUrl ? new NonceManager(rpcUrl) : null;
 
   const doctor = async () => (last = await probeNetwork(profile, rpcUrl ? { rpcUrl } : {}));
   const ensureSafe = async () => assertSafeToSign(last ?? (await doctor()), profile);
@@ -83,20 +85,21 @@ export async function createNewL1Client(opts: NewL1ClientOptions): Promise<NewL1
     async sendBatch(calls, o) {
       await ensureSafe();
       const url = requireUrl();
-      const nonce = BigInt(await rpcCall<string>(url, "eth_getTransactionCount", [o.from, "latest"]));
       const gasPrice = BigInt(await rpcCall<string>(url, "eth_gasPrice"));
-      const tx = buildBatch({
-        chainId: profile.chainId!,
-        nonce,
-        calls,
-        gas: o.gas,
-        maxPriorityFeePerGas: o.maxPriorityFeePerGas ?? gasPrice,
-        maxFeePerGas: o.maxFeePerGas ?? gasPrice * 2n,
-        ...(o.validAfter !== undefined ? { validAfter: o.validAfter } : {}),
-        ...(o.validBefore !== undefined ? { validBefore: o.validBefore } : {}),
-        ...(o.keyAuthorization ? { keyAuthorization: o.keyAuthorization } : {}),
+      return nonces!.run(o.from, async (nonce) => {
+        const tx = buildBatch({
+          chainId: profile.chainId!,
+          nonce,
+          calls,
+          gas: o.gas,
+          maxPriorityFeePerGas: o.maxPriorityFeePerGas ?? gasPrice,
+          maxFeePerGas: o.maxFeePerGas ?? gasPrice * 2n,
+          ...(o.validAfter !== undefined ? { validAfter: o.validAfter } : {}),
+          ...(o.validBefore !== undefined ? { validBefore: o.validBefore } : {}),
+          ...(o.keyAuthorization ? { keyAuthorization: o.keyAuthorization } : {}),
+        });
+        return sendRawWithRetry(url, await o.sign(tx));
       });
-      return rpcCall<Hex>(url, "eth_sendRawTransaction", [await o.sign(tx)]);
     },
   };
 }

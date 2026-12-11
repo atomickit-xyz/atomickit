@@ -3,6 +3,25 @@
   "version": "0.0.1",
   "description": "Unofficial TypeScript SDK for BNB Chain New L1: network probing, 0x76 batch and Gateway bundle limits, opt-in post-quantum signers",
   "license": "MIT",
+  "keywords": [
+    "bnb-chain",
+    "newl1",
+    "sdk",
+    "post-quantum",
+    "ml-dsa",
+    "slh-dsa",
+    "account-abstraction",
+    "0x76"
+  ],
+  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "directory": "packages/sdk"
+  },
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
@@ -17,8 +36,10 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "sideEffects": false,
   "dependencies": {
     "@onchain-nomad/newl1-profiles": "workspace:*",
     "@noble/post-quantum": "0.8.0",

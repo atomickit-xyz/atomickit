@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="883.1999999999999" height="907" viewBox="0 0 883.1999999999999 907" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
+  <rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+  <circle cx="18" cy="16" r="5" fill="#ff5f56"/><circle cx="34" cy="16" r="5" fill="#ffbd2e"/><circle cx="50" cy="16" r="5" fill="#27c93f"/>
+  <text x="16" y="44" fill="#7ee787">$ newl1 doctor --profile bsc-testnet</text>
+  <text x="16" y="61" fill="#c9d1d9">newl1 v0.0.1 (unofficial, devnet only, pre-1.0: do not use keys that hold real value)</text>
+  <text x="16" y="78" fill="#c9d1d9">profile: bsc-testnet   rpc: https://data-seed-prebsc-1-s1.bnbchain.org:8545</text>
+  <text x="16" y="95" fill="#c9d1d9"></text>
+  <text x="16" y="112" fill="#7ee787">[ok  ] chainId                      97</text>
+  <text x="16" y="129" fill="#7ee787">[ok  ] clientVersion                Geth/v1.8.1-56d84e62-20261019/linux-amd64/go1.26.9</text>
+  <text x="16" y="146" fill="#7ee787">[ok  ] genesis                      0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34</text>
+  <text x="16" y="163" fill="#e3b341">[warn] precompile ml-dsa-44         not active at 0x0000000000000000000000000000000000000071 or 0x0000000000000…</text>
+  <text x="16" y="180" fill="#e3b341">[warn] precompile slh-dsa-sha2-128s not active at 0x0000000000000000000000000000000000000072 or 0x0000000000000…</text>
+  <text x="16" y="197" fill="#c9d1d9"></text>
+  <text x="16" y="214" fill="#c9d1d9">Ready (review warnings above).</text>
+  <text x="16" y="231" fill="#c9d1d9"></text>
+  <text x="16" y="248" fill="#7ee787">$ newl1 codec-probe --rpc https://newl1-devnet-rpc.bnbchain.org/</text>
+  <text x="16" y="265" fill="#c9d1d9">newl1 v0.0.1 (unofficial, devnet only, pre-1.0: do not use keys that hold real value)</text>
+  <text x="16" y="282" fill="#c9d1d9">codec: confirmed-devnet-2   rpc: https://newl1-devnet-rpc.bnbchain.org/</text>
+  <text x="16" y="299" fill="#c9d1d9"></text>
+  <text x="16" y="316" fill="#7ee787">[decoded] root-secp256k1</text>
+  <text x="16" y="333" fill="#c9d1d9">  Node decoded the tx and checked the sender's balance.</text>
+  <text x="16" y="350" fill="#c9d1d9">  node said: -32000: insufficient funds for gas * price + value: insufficient effective balance: available 0 &lt; …</text>
+  <text x="16" y="367" fill="#7ee787">[decoded] access-key-secp256k1</text>
+  <text x="16" y="384" fill="#c9d1d9">  Node decoded the keychain signature and looked up the access key (expected: the key is not registered).</text>
+  <text x="16" y="401" fill="#c9d1d9">  node said: -32000: keychain key rejected: aa: signing key is not active</text>
+  <text x="16" y="418" fill="#7ee787">[hash-confirmed] self-sponsored</text>
+  <text x="16" y="435" fill="#c9d1d9">  Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct.</text>
+  <text x="16" y="452" fill="#c9d1d9">  node said: -32000: self-sponsored fee payer</text>
+  <text x="16" y="469" fill="#e3b341">[signature-rejected] pq-access-key</text>
+  <text x="16" y="486" fill="#c9d1d9">  Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).</text>
+  <text x="16" y="503" fill="#c9d1d9">  node said: -32602: invalid params: decode_2718 failed: invalid NewL1 signature kind</text>
+  <text x="16" y="520" fill="#c9d1d9"></text>
+  <text x="16" y="537" fill="#7ee787">$ newl1 scan examples --fail-on high</text>
+  <text x="16" y="554" fill="#c9d1d9">PQ readiness: 2 high, 2 medium, 0 low, 0 info</text>
+  <text x="16" y="571" fill="#c9d1d9"></text>
+  <text x="16" y="588" fill="#ff7b72">[HIGH] PQ002 Fixed 64/65-byte signature assumption</text>
+  <text x="16" y="605" fill="#c9d1d9">  examples/contracts/LegacyVault.sol:9</text>
+  <text x="16" y="622" fill="#c9d1d9">  require(signature.length == 65, "sig length");</text>
+  <text x="16" y="639" fill="#c9d1d9">  why: ML-DSA-44 signatures are 2,420 B and SLH-DSA-SHA2-128s 7,856 B.</text>
+  <text x="16" y="656" fill="#ff7b72">[HIGH] PQ001 ecrecover / ECDSA.recover</text>
+  <text x="16" y="673" fill="#c9d1d9">  examples/contracts/LegacyVault.sol:13</text>
+  <text x="16" y="690" fill="#c9d1d9">  require(ecrecover(h, v, r, s) == msg.sender, "bad sig");</text>
+  <text x="16" y="707" fill="#c9d1d9">  why: A PQ signature cannot be recovered to an address. Verify against a registered key or EIP-1271 instead.</text>
+  <text x="16" y="724" fill="#e3b341">[MEDIUM] PQ005 Signature checks without EIP-1271 support</text>
+  <text x="16" y="741" fill="#c9d1d9">  examples/contracts/LegacyVault.sol:1</text>
+  <text x="16" y="758" fill="#c9d1d9">  ecrecover used, no isValidSignature / SignatureChecker found</text>
+  <text x="16" y="775" fill="#c9d1d9">  why: PQ smart accounts on BSC verify through isValidSignature (0x1626ba7e). Without it they are locked out.</text>
+  <text x="16" y="792" fill="#e3b341">[MEDIUM] PQ006 tx.origin / EOA-only gate</text>
+  <text x="16" y="809" fill="#c9d1d9">  examples/contracts/LegacyVault.sol:10</text>
+  <text x="16" y="826" fill="#c9d1d9">  require(tx.origin == msg.sender, "EOA only");</text>
+  <text x="16" y="843" fill="#c9d1d9">  why: Delegated or PQ-keyed accounts may fail EOA-only checks (tx.origin == msg.sender, extcodesize == 0).</text>
+  <text x="16" y="860" fill="#c9d1d9"></text>
+  <text x="16" y="877" fill="#c9d1d9">Advisory only. Checks rely on facts that hold regardless of the unpublished New L1 PQ format (BEP-736 sizes, EV…</text>
+  <text x="16" y="894" fill="#c9d1d9"></text>
+</svg>

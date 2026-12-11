@@ -23,3 +23,23 @@ jobs:
       # Dogfood: the example contract must keep producing findings.
       - run: node packages/cli/dist/index.js scan examples --format sarif --out scan.sarif
       - run: pnpm smoke --skip-build
+
+  kat:
+    # Known-answer cross-check of ML-DSA-44 against an independent implementation.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pip install dilithium-py==1.5.1
+      - run: node packages/sdk/scripts/export-vectors.mjs > vectors.json
+      - run: python -I scripts/kat/ml_dsa_check.py vectors.json
+      - run: node scripts/kat/verify-foreign.mjs vectors.json.foreign.json

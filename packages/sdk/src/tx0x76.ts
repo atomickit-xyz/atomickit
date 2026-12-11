@@ -17,14 +17,16 @@
  *   ])
  *
  * Confirmed: layout decodes, 65-byte secp256k1 and keychain V2 signatures decode.
- * NOT yet confirmed: that the signing hash below recovers the intended sender.
- * That needs one funded transaction (Devnet-3 day one).
+ * Signing hashes confirmed by the node's self-sponsorship check (two different hashes
+ * recovered the same address): account = keccak256(0x76 || rlp(fields 0-12)) with
+ * fee_payer_signature = 0x00 when sponsored ("" when not); sponsor = the same with
+ * fee_payer_signature = sender address.
  */
 import { concatHex, fromRlp, keccak256, numberToHex, toHex, toRlp, hexToBigInt, hexToNumber, type Hex } from "viem";
 import { sign as signHash } from "viem/accounts";
 import { BATCH_0X76, checkBatch, hexByteLength, type LimitIssue } from "./limits.js";
 
-export const CODEC_STATUS = "layout-confirmed-devnet-2" as const;
+export const CODEC_STATUS = "confirmed-devnet-2" as const;
 export const TX_TYPE_0X76 = "0x76" as const;
 export const KEYCHAIN_V2_PREFIX = "0x04" as const;
 
@@ -42,12 +44,12 @@ export interface KeyAuthorizationFields {
   keyId: Hex;
   /** Account the grant is bound to (field 3 accepts a 20-byte address). */
   account?: Hex;
-  /** Integer field 4 (likely expiry or admin flag). */
+  /** Field 4: 64-bit integer (likely expiry, unix seconds; 0 = never). */
   f4?: bigint;
   /** List fields 5 and 6 (likely spend limits and scopes). Empty = unrestricted. */
   f5?: unknown[];
   f6?: unknown[];
-  /** Integer field 7. */
+  /** Field 7: small integer (likely the admin flag, 0 or 1). */
   f7?: bigint;
   /** 65-byte signature by the root key over keyAuthorizationHash(). */
   signature?: Hex;
@@ -66,6 +68,8 @@ export interface BatchTx {
   validBefore?: number;
   feePayerSignature?: Hex;
   keyAuthorization?: KeyAuthorizationFields;
+  /** True when a sponsor pays gas. The account signs before the sponsor. */
+  sponsored?: boolean;
   /** Raw signature bytes once signed. */
   signature?: Hex;
 }
@@ -80,6 +84,8 @@ export interface BatchTxFields {
   validAfter?: number;
   validBefore?: number;
   keyAuthorization?: KeyAuthorizationFields;
+  /** A sponsor will pay gas (see signFeePayer). */
+  sponsored?: boolean;
 }
 
 export class BatchValidationError extends Error {
@@ -109,6 +115,7 @@ export function buildBatch(f: BatchTxFields): BatchTx {
     ...(f.validAfter !== undefined ? { validAfter: f.validAfter } : {}),
     ...(f.validBefore !== undefined ? { validBefore: f.validBefore } : {}),
     ...(f.keyAuthorization ? { keyAuthorization: f.keyAuthorization } : {}),
+    ...(f.sponsored ? { sponsored: true } : {}),
   };
 }
 
@@ -121,7 +128,15 @@ export function keyAuthorizationHash(k: KeyAuthorizationFields): Hex {
   return keccak256(toRlp(keyAuthInner(k) as never));
 }
 
-function bodyFields(tx: BatchTx): unknown[] {
+type FeePayerSlot = { kind: "wire" } | { kind: "account" } | { kind: "sponsor"; sender: Hex };
+
+function feePayerField(tx: BatchTx, slot: FeePayerSlot): Hex {
+  if (slot.kind === "sponsor") return slot.sender;
+  if (slot.kind === "account") return tx.sponsored || tx.feePayerSignature ? "0x00" : "0x";
+  return tx.feePayerSignature ?? (tx.sponsored ? "0x00" : "0x");
+}
+
+function bodyFields(tx: BatchTx, slot: FeePayerSlot = { kind: "wire" }): unknown[] {
   return [
     q(tx.chainId),
     q(tx.nonceKey),
@@ -133,7 +148,7 @@ function bodyFields(tx: BatchTx): unknown[] {
     tx.accessList,
     q(tx.validAfter),
     q(tx.validBefore),
-    tx.feePayerSignature ?? "0x",
+    feePayerField(tx, slot),
     tx.keyAuthorization ? [keyAuthInner(tx.keyAuthorization), tx.keyAuthorization.signature ?? "0x"] : "0x",
     "0x", // token_fee
   ];
@@ -141,7 +156,18 @@ function bodyFields(tx: BatchTx): unknown[] {
 
 /** Hash the root account signs: keccak256(0x76 || rlp(body)). Decodes on Devnet-2; sender recovery unconfirmed. */
 export function batchSignPayload(tx: BatchTx): Hex {
-  return keccak256(concatHex([TX_TYPE_0X76, toRlp(bodyFields(tx) as never)]));
+  return keccak256(concatHex([TX_TYPE_0X76, toRlp(bodyFields(tx, { kind: "account" }) as never)]));
+}
+
+/** Hash the sponsor signs: binds the body to this sender, so it cannot be moved to another sender. */
+export function feePayerSignPayload(tx: BatchTx, sender: Hex): Hex {
+  return keccak256(concatHex([TX_TYPE_0X76, toRlp(bodyFields(tx, { kind: "sponsor", sender }) as never)]));
+}
+
+/** Add the sponsor's signature. The sponsor must not be the sender (self-sponsorship is rejected). */
+export async function signFeePayer(tx: BatchTx, sender: Hex, sponsorPrivateKey: Hex): Promise<BatchTx> {
+  if (!tx.sponsored) throw new Error("build the batch with sponsored: true before the sponsor signs");
+  return { ...tx, feePayerSignature: await secp256k1Sign65(feePayerSignPayload(tx, sender), sponsorPrivateKey) };
 }
 
 /** Hash an access key signs for `account` (New L1 docs): keccak256(0x04 || signing_hash || account). */
@@ -219,7 +245,7 @@ export function parseBatch(raw: Hex): BatchTx {
     accessList: f[7] as unknown[],
     ...(va !== "0x" ? { validAfter: hexToNumber(va) } : {}),
     ...(vb !== "0x" ? { validBefore: hexToNumber(vb) } : {}),
-    ...(f[10] !== "0x" ? { feePayerSignature: f[10] as Hex } : {}),
+    ...(f[10] !== "0x" ? { sponsored: true, ...(f[10] !== "0x00" ? { feePayerSignature: f[10] as Hex } : {}) } : {}),
     ...(keyAuthorization ? { keyAuthorization } : {}),
     signature: f[13] as Hex,
   };

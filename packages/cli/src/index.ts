@@ -2,25 +2,40 @@
 import { parseArgs } from "node:util";
 import { randomBytes } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { builtinProfiles, getProfile, withOverrides, isUsable } from "@onchain-nomad/newl1-profiles";
-import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, CODEC_STATUS, checkBundle, pqKeygen, probeNetwork, probeCodec, type PqScheme } from "@onchain-nomad/newl1-sdk";
+import { isUsable, makeRegistry, withOverrides } from "@onchain-nomad/newl1-profiles";
+import { BATCH_0X76, GATEWAY_BUNDLE, PQ_TABLE, CODEC_STATUS, checkBundle, probeNetwork, probeCodec, encryptKeystore, type PqScheme, type KeystoreScheme } from "@onchain-nomad/newl1-sdk";
+import { getPassword } from "./password.js";
+import { publicIdFor } from "./keys.js";
+import { BANNER, VERSION, print, loadProfiles, resolveProfile } from "./context.js";
+import { cmdRegistry } from "./commands/registry.js";
+import { cmdSend, cmdBundle, cmdSim, cmdKeys } from "./commands/tx.js";
 import { scan, toSarif, toText } from "@onchain-nomad/newl1-scanner";
 
-const VERSION = "0.0.1";
-const BANNER = "newl1 v" + VERSION + " (unofficial, devnet only, pre-1.0: do not use keys that hold real value)";
 
 const HELP = `${BANNER}
 
 Usage: newl1 <command> [options]
 
 Commands:
-  profiles                       List built-in network profiles and what is confirmed
-  doctor  [--profile id] [--rpc url] [--gateway url] [--json]
-                                 Probe a network: chain ID, client, genesis, newl1_* methods, Gateway, PQ precompiles
-  scan    <path...> [--address 0x.. --rpc url] [--bytecode file] [--format text|json|sarif] [--out file] [--fail-on high|medium|low]
+  profiles [--registry file]     List network profiles and what is confirmed
+  doctor  [--profile id] [--rpc url] [--gateway url] [--registry file] [--json] [--write-profile file]
+                                 Probe a network: chain ID, client, genesis, newl1_* methods, Gateway, PQ precompiles.
+                                 --write-profile saves the probed values as a registry file
+  registry sign <file> --key keystore | registry verify <file> --signer 0x..
+                                 Sign or verify a profile registry (NEWL1_TRUSTED_SIGNERS enforces it on load)
+  send    --key keystore --call to[:value[:data]]... [--gas n] [--profile id] [--rpc url] [--dry-run]
+                                 Build, sign and send a 0x76 batch (all calls succeed or none do)
+  sim     --from 0x.. --call to[:value[:data]]... [--profile id] [--rpc url]
+                                 Simulate each call with eth_call and estimate gas
+  bundle  <file> [--profile id] [--rpc url] [--gateway url] [--track]
+                                 Submit a JSON array of signed raw txs with newl1_sendBundle
+  keys    --account 0x.. --key-id 0x.. [--profile id] [--rpc url]
+                                 Read an access key with newl1_getKey
+  scan    <path...> [--address 0x.. --rpc url] [--bytecode file] [--key-id 0x..]... [--format text|json|sarif] [--out file] [--fail-on high|medium|low] [--ignore glob]...
+                                 Inline: // newl1-scan-ignore [PQ001 ...]  or  // newl1-scan-ignore-file
                                  Post-quantum readiness scan of source, bytecode or deployed contracts
-  keygen  [--scheme ml-dsa-44|slh-dsa-sha2-128s] [--out file]
-                                 Generate a PQ key from a new 32-byte seed; prints public key and sizes
+  keygen  [--scheme secp256k1|ml-dsa-44|slh-dsa-sha2-128s|slh-dsa-shake-128s] [--out file] [--insecure-plaintext]
+                                 Generate a key; --out writes an encrypted keystore (password: prompt or NEWL1_PASSWORD)
   codec-probe --rpc url [--json] Check whether a node accepts our candidate 0x76 and PQ access-key encoding.
                                  Uses a fresh empty key: nothing can execute and no funds are needed
   limits                         Print 0x76 batch, Gateway bundle and PQ size/gas limits
@@ -38,7 +53,7 @@ async function main(argv: string[]): Promise<number> {
 
   switch (cmd) {
     case "profiles":
-      return cmdProfiles();
+      return cmdProfiles(rest);
     case "doctor":
       return cmdDoctor(rest);
     case "scan":
@@ -51,18 +66,26 @@ async function main(argv: string[]): Promise<number> {
       return cmdCodecProbe(rest);
     case "bundle-check":
       return cmdBundleCheck(rest);
+    case "registry":
+      return cmdRegistry(rest);
+    case "send":
+      return cmdSend(rest);
+    case "sim":
+      return cmdSim(rest);
+    case "bundle":
+      return cmdBundle(rest);
+    case "keys":
+      return cmdKeys(rest);
     default:
       process.stderr.write(`Unknown command "${cmd}".\n\n${HELP}`);
       return 2;
   }
 }
 
-function print(s: string) {
-  process.stdout.write(s + "\n");
-}
 
-function cmdProfiles(): number {
-  for (const p of builtinProfiles) {
+async function cmdProfiles(args: string[]): Promise<number> {
+  const { values } = parseArgs({ args, options: { registry: { type: "string" } } });
+  for (const p of await loadProfiles(values.registry)) {
     const u = isUsable(p);
     print(`${p.id}${p.deprecated ? " (deprecated)" : ""}`);
     print(`  chainId:  ${p.chainId ?? "unknown"} [${p.status.chainId ?? "?"}]`);
@@ -79,12 +102,30 @@ function cmdProfiles(): number {
 async function cmdDoctor(args: string[]): Promise<number> {
   const { values } = parseArgs({
     args,
-    options: { profile: { type: "string", default: "newl1-devnet-3" }, rpc: { type: "string" }, gateway: { type: "string" }, json: { type: "boolean", default: false } },
+    options: {
+      profile: { type: "string", default: "newl1-devnet-3" },
+      rpc: { type: "string" },
+      gateway: { type: "string" },
+      registry: { type: "string" },
+      json: { type: "boolean", default: false },
+      "write-profile": { type: "string" },
+    },
   });
-  let profile = getProfile(values.profile!);
-  if (values.rpc) profile = withOverrides(profile, { rpcUrls: [values.rpc] });
-  if (values.gateway) profile = withOverrides(profile, { gatewayUrl: values.gateway });
+  const profile = await resolveProfile(values);
   const report = await probeNetwork(profile);
+  if (values["write-profile"]) {
+    const c = report.capabilities;
+    if (c.chainId === null) throw new Error("cannot write a profile: the node did not answer eth_chainId");
+    const probed = withOverrides(profile, {
+      chainId: c.chainId,
+      genesisHash: c.genesisHash,
+      ...(report.rpcUrl ? { rpcUrls: [report.rpcUrl] } : {}),
+    });
+    probed.status = { ...probed.status, chainId: "confirmed", rpcUrls: "confirmed", genesisHash: c.genesisHash ? "confirmed" : "unknown" };
+    probed.notes = [...probed.notes, `Probed ${new Date().toISOString()} (${c.clientVersion ?? "unknown client"}).`];
+    await writeFile(values["write-profile"], JSON.stringify(makeRegistry([probed]), null, 2) + "\n");
+    process.stderr.write(`profile written to ${values["write-profile"]}\n`);
+  }
   if (values.json) {
     print(JSON.stringify(report, null, 2));
   } else {
@@ -108,6 +149,8 @@ async function cmdScan(args: string[]): Promise<number> {
       format: { type: "string", default: "text" },
       out: { type: "string" },
       "fail-on": { type: "string" },
+      ignore: { type: "string", multiple: true },
+      "key-id": { type: "string", multiple: true },
     },
   });
   const bytecode = await Promise.all((values.bytecode ?? []).map(async (f) => ({ label: f, hex: (await readFile(f, "utf8")).trim() })));
@@ -115,7 +158,7 @@ async function cmdScan(args: string[]): Promise<number> {
     process.stderr.write("scan: give a path, --bytecode file or --address 0x.. --rpc url\n");
     return 2;
   }
-  const report = await scan({ paths: positionals, bytecode, addresses: values.address ?? [], ...(values.rpc ? { rpcUrl: values.rpc } : {}) });
+  const report = await scan({ paths: positionals, bytecode, addresses: values.address ?? [], ...(values.rpc ? { rpcUrl: values.rpc } : {}), ...(values.ignore ? { ignore: values.ignore } : {}), ...(values["key-id"] ? { keyIds: values["key-id"] } : {}) });
   const fmt = values.format;
   const body = fmt === "json" ? JSON.stringify(report, null, 2) : fmt === "sarif" ? JSON.stringify(toSarif(report), null, 2) : toText(report);
   if (values.out) await writeFile(values.out, body + "\n");
@@ -132,23 +175,38 @@ async function cmdScan(args: string[]): Promise<number> {
 }
 
 async function cmdKeygen(args: string[]): Promise<number> {
-  const { values } = parseArgs({ args, options: { scheme: { type: "string", default: "ml-dsa-44" }, out: { type: "string" } } });
-  const scheme = values.scheme as PqScheme;
-  if (!(scheme in PQ_TABLE) || scheme === ("secp256k1" as string)) throw new Error("--scheme must be ml-dsa-44 or slh-dsa-sha2-128s");
+  const { values } = parseArgs({
+    args,
+    options: { scheme: { type: "string", default: "ml-dsa-44" }, out: { type: "string" }, "insecure-plaintext": { type: "boolean", default: false } },
+  });
+  const scheme = values.scheme as KeystoreScheme;
+  const SCHEMES: KeystoreScheme[] = ["secp256k1", "ml-dsa-44", "slh-dsa-sha2-128s", "slh-dsa-shake-128s"];
+  if (!SCHEMES.includes(scheme)) throw new Error(`--scheme must be one of ${SCHEMES.join(", ")}`);
   const seed = randomBytes(32);
-  const kp = pqKeygen(scheme, seed);
-  const pub = "0x" + Buffer.from(kp.publicKey).toString("hex");
+  const publicId = publicIdFor(scheme, seed);
   print(BANNER);
   print(`scheme:      ${scheme}`);
-  print(`public key:  ${kp.publicKey.length} B  ${pub.slice(0, 34)}...`);
-  print(`signature:   ${PQ_TABLE[scheme].signature} B, verify gas ${PQ_TABLE[scheme].verifyGas} (BEP-736 draft)`);
-  if (values.out) {
-    // Plain seed file for devnet use only. Encrypted keystore is on the roadmap.
-    await writeFile(values.out, JSON.stringify({ version: 1, scheme, seed: seed.toString("hex"), publicKey: pub, warning: "UNENCRYPTED devnet seed" }, null, 2) + "\n", { mode: 0o600 });
-    print(`seed written to ${values.out} (unencrypted, mode 600). Do not commit it.`);
-  } else {
-    print("seed not saved (pass --out <file> to keep it).");
+  if (scheme === "secp256k1") print(`address:     ${publicId}`);
+  else {
+    const t = PQ_TABLE[scheme as PqScheme];
+    print(`public key:  ${(publicId.length - 2) / 2} B  ${publicId.slice(0, 34)}...`);
+    print(`signature:   ${t.signature} B${t.verifyGas ? `, verify gas ${t.verifyGas} (BEP-736 draft)` : ""}`);
   }
+  if (!values.out) {
+    print("key not saved (pass --out <file> to keep it).");
+    seed.fill(0);
+    return 0;
+  }
+  if (values["insecure-plaintext"]) {
+    await writeFile(values.out, JSON.stringify({ version: 1, scheme, seed: seed.toString("hex"), publicKey: publicId, warning: "UNENCRYPTED devnet seed" }, null, 2) + "\n", { mode: 0o600 });
+    print(`UNENCRYPTED seed written to ${values.out} (mode 600). Do not commit it.`);
+  } else {
+    const password = await getPassword("New keystore password: ", true);
+    const ks = encryptKeystore(seed, password, scheme, publicId);
+    await writeFile(values.out, JSON.stringify(ks, null, 2) + "\n", { mode: 0o600 });
+    print(`encrypted keystore written to ${values.out} (scrypt + AES-256-GCM, mode 600).`);
+  }
+  seed.fill(0);
   return 0;
 }
 
@@ -166,7 +224,7 @@ async function cmdCodecProbe(args: string[]): Promise<number> {
       print(`  node said: ${r.nodeMessage}`);
     }
   }
-  return results.some((r) => r.verdict === "format-rejected") ? 1 : 0;
+  return results.some((r) => r.verdict === "format-rejected" || (r.variant === "self-sponsored" && r.verdict !== "hash-confirmed")) ? 1 : 0;
 }
 
 function cmdLimits(): number {

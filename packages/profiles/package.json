@@ -3,13 +3,41 @@
   "version": "0.0.1",
   "description": "Network profiles and capability registry for BNB Chain New L1 devnets and BSC testnet (unofficial)",
   "license": "MIT",
+  "keywords": [
+    "bnb-chain",
+    "newl1",
+    "network",
+    "profiles"
+  ],
+  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "directory": "packages/profiles"
+  },
   "type": "module",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist", "README.md"],
-  
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "dependencies": {},
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }

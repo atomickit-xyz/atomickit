@@ -64,6 +64,12 @@ export const RULES = {
     severity: "low",
     why: "Signer interfaces must carry the scheme and key length.",
   },
+  CLASSICAL_KEY: {
+    id: "PQ010",
+    title: "Classical access key on the account",
+    severity: "medium",
+    why: "An account stays post-quantum safe only if every key that can sign for it is PQ. A secp256k1, P256 or WebAuthn access key (or admin key) is a classical path in.",
+  },
 } as const satisfies Record<string, Rule>;
 
 export type RuleKey = keyof typeof RULES;

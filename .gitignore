@@ -4,3 +4,4 @@ dist/
 coverage/
 .env
 *.keystore.json
+.kat-vectors.json*

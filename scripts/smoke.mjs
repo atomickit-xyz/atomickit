@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Automated part of docs/smoke-checklist.md (sections A, B and D).
-// Usage: pnpm smoke [--network] [--skip-build]
-//   --network        also run live BSC Testnet checks, and Devnet-3 checks if NEWL1_RPC is set
-//   NEWL1_RPC        Devnet-3 RPC URL; NEWL1_GATEWAY optional Gateway URL
+// Automated part of docs/smoke-checklist.md.
+// Usage: pnpm smoke [--network] [--skip-build] [--full]
+//   --network        live BSC Testnet checks, E's dependency audit, and D if NEWL1_RPC is set
+//   --full           also C (pnpm pack-test) and the ML-DSA known-answer check (pnpm kat, needs dilithium-py)
+//   NEWL1_RPC        New L1 RPC URL for section D; NEWL1_GATEWAY optional Gateway URL
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, statSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -39,8 +40,13 @@ function cli(...a) {
   return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
 }
 
-function run(cmd, a) {
-  execFileSync(cmd, a, { cwd: root, stdio: "pipe", encoding: "utf8" });
+function run(cmd, a, env = {}) {
+  return execFileSync(cmd, a, { cwd: root, stdio: "pipe", encoding: "utf8", env: { ...process.env, ...env } });
+}
+
+function cliEnv(env, ...a) {
+  const r = spawnSync(process.execPath, [cliPath, ...a], { cwd: root, encoding: "utf8", timeout: 90_000, env: { ...process.env, ...env } });
+  return { code: r.status, out: (r.stdout ?? "") + (r.stderr ?? "") };
 }
 
 console.log("A. Build and unit tests");
@@ -57,7 +63,7 @@ check("--version prints package version", () => {
 });
 check("--help lists every command", () => {
   const r = cli("--help");
-  for (const c of ["profiles", "doctor", "scan", "keygen", "limits", "bundle-check"]) assert(r.out.includes(c), `missing ${c}`);
+  for (const c of ["profiles", "doctor", "scan", "keygen", "limits", "bundle-check", "codec-probe", "registry", "send", "sim", "bundle", "keys"]) assert(r.out.includes(c), `missing ${c}`);
 });
 check("profiles lists all networks", () => {
   const r = cli("profiles");
@@ -75,11 +81,10 @@ check("keygen slh-dsa-sha2-128s sizes", () => {
   const r = cli("keygen", "--scheme", "slh-dsa-sha2-128s");
   assert(r.code === 0 && r.out.includes("32 B") && r.out.includes("7856 B"), r.out);
 });
-check("keygen --out writes a mode-600 file", () => {
-  const f = join(tmp, "k.json");
-  const r = cli("keygen", "--out", f);
-  assert(r.code === 0, r.out);
-  assert((statSync(f).mode & 0o777) === 0o600, `mode ${(statSync(f).mode & 0o777).toString(8)}`);
+check("keygen without a password and no TTY fails instead of writing plaintext", () => {
+  const f = join(tmp, "nopw.json");
+  const r = cliEnv({ NEWL1_PASSWORD: "" }, "keygen", "--out", f);
+  assert(r.code !== 0, "wrote a key without a password");
 });
 check("scan examples finds PQ001 PQ002 PQ005 PQ006", () => {
   const r = cli("scan", "examples");
@@ -112,6 +117,42 @@ check("doctor on Devnet-3 without RPC exits 1", () => {
   const r = cli("doctor");
   assert(r.code === 1 && r.out.includes("No RPC URL"), r.out);
 });
+const PW = { NEWL1_PASSWORD: "smoke-test-password" };
+check("keygen --out writes an encrypted keystore (no plaintext secret)", () => {
+  const f = join(tmp, "enc.json");
+  const r = cliEnv(PW, "keygen", "--scheme", "secp256k1", "--out", f);
+  assert(r.code === 0, r.out);
+  const ks = JSON.parse(readFileSync(f, "utf8"));
+  assert(ks.kind === "newl1-keystore" && ks.kdf.name === "scrypt" && ks.cipher.name === "aes-256-gcm", "bad keystore");
+  assert(!("seed" in ks), "plaintext seed present");
+  assert((statSync(f).mode & 0o777) === 0o600, "mode not 600");
+});
+check("keygen --insecure-plaintext is opt-in", () => {
+  const f = join(tmp, "plain.json");
+  assert(cli("keygen", "--out", f, "--insecure-plaintext").out.includes("UNENCRYPTED"), "no warning");
+});
+check("registry sign / verify; untrusted signer rejected on load", () => {
+  const key = join(tmp, "enc.json");
+  const reg = join(tmp, "reg.json");
+  writeFileSync(reg, JSON.stringify({ version: 1, updatedAt: "2026-12-14T00:00:00Z", profiles: [{ id: "newl1-devnet-3", name: "New L1 Devnet-3", kind: "newl1", deprecated: false, chainId: 4242, rpcUrls: ["https://rpc.example"], wsUrls: [], explorerUrl: null, gatewayUrl: null, genesisHash: null, nativeCurrency: { name: "BNB", symbol: "tBNB", decimals: 18 }, pqPrecompiles: null, status: {}, notes: [], sources: [] }] }));
+  assert(cliEnv(PW, "registry", "sign", reg, "--key", key).code === 0, "sign failed");
+  const signer = JSON.parse(readFileSync(reg, "utf8")).signature.signer;
+  assert(cli("registry", "verify", reg, "--signer", signer).code === 0, "verify failed");
+  assert(cli("registry", "verify", reg, "--signer", "0x0000000000000000000000000000000000000001").code === 1, "untrusted accepted");
+  assert(cliEnv({ NEWL1_TRUSTED_SIGNERS: signer }, "profiles", "--registry", reg).out.includes("4242"), "registry not applied");
+  assert(cliEnv({ NEWL1_TRUSTED_SIGNERS: "0x0000000000000000000000000000000000000001" }, "profiles", "--registry", reg).code !== 0, "untrusted registry loaded");
+});
+check("scan --ignore and inline suppression", () => {
+  const all = JSON.parse(cli("scan", "examples", "--format", "json").out).findings.length;
+  const none = JSON.parse(cli("scan", "examples", "--format", "json", "--ignore", "**/LegacyVault.sol").out).findings.length;
+  assert(all > 0 && none === 0, `all=${all} ignored=${none}`);
+});
+check("send / sim / keys / bundle validate their arguments", () => {
+  assert(cli("send", "--call", "nope").code === 1, "send accepted a bad call");
+  assert(cli("sim", "--from", "0x1").code === 1, "sim accepted a bad address");
+  assert(cli("keys").code === 1, "keys without args");
+  assert(cli("bundle").code === 1, "bundle without file");
+});
 check("codec-probe without --rpc fails", () => {
   const r = cli("codec-probe");
   assert(r.code === 1 && r.out.includes("--rpc"), r.out);
@@ -119,6 +160,38 @@ check("codec-probe without --rpc fails", () => {
 check("unknown command exits 2", () => {
   assert(cli("nope").code === 2, "expected exit 2");
 });
+
+if (args.has("--full")) {
+  console.log("C. Packaging and known-answer tests");
+  check("pnpm pack-test (pack, inspect, install, run)", () => run("pnpm", ["pack-test"]));
+  check("pnpm kat (ML-DSA-44 vs dilithium-py)", () => run("pnpm", ["kat"]));
+} else console.log("C. skipped (pass --full)");
+
+console.log("E. Security spot-check");
+check("no env, keystore or seed files tracked by git", () => {
+  const tracked = run("git", ["ls-files"]).split("\n").filter((f) => /(^|\/)\.env$|\.keystore\.json$|seed[^/]*\.json$|\.pem$/i.test(f));
+  assert(tracked.length === 0, tracked.join(", "));
+});
+check("no private keys or tokens in tracked text files", () => {
+  const hits = spawnSync("git", ["grep", "-nIE", "ghp_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{30,}|BEGIN (EC |RSA )?PRIVATE KEY"], { cwd: root, encoding: "utf8" }).stdout.trim();
+  assert(hits === "", hits.slice(0, 300));
+});
+check("@noble/post-quantum and ox pinned to exact versions", () => {
+  const deps = JSON.parse(readFileSync(join(root, "packages/sdk/package.json"), "utf8")).dependencies;
+  for (const d of ["@noble/post-quantum", "@noble/hashes", "ox"]) assert(/^\d+\.\d+\.\d+$/.test(deps[d] ?? ""), `${d} = ${deps[d]}`);
+});
+if (network)
+  check("pnpm audit --prod: no high or critical", () => {
+    const r = spawnSync("pnpm", ["audit", "--prod", "--audit-level", "high", "--json"], { cwd: root, encoding: "utf8" });
+    let j;
+    try {
+      j = JSON.parse(r.stdout);
+    } catch {
+      throw new Error(`audit output not JSON: ${(r.stdout + r.stderr).slice(0, 200)}`);
+    }
+    const m = j.metadata?.vulnerabilities ?? {};
+    assert(!(m.high > 0 || m.critical > 0), JSON.stringify(m));
+  });
 
 if (network) {
   console.log("B. CLI (live BSC Testnet)");
@@ -158,6 +231,25 @@ if (network) {
       }
       const pq = res.find((y) => y.variant === "pq-access-key");
       console.log(`        pq-access-key: ${pq?.verdict} (${pq?.nodeMessage})`);
+      const sp = res.find((y) => y.variant === "self-sponsored");
+      assert(sp?.verdict === "hash-confirmed", `self-sponsored: ${sp?.verdict} (${sp?.nodeMessage})`);
+    });
+    const rpcArgs = ["--profile", process.env.NEWL1_PROFILE ?? "newl1-devnet-3", "--rpc", process.env.NEWL1_RPC];
+    check("keys: newl1_getKey answers (unregistered key)", () => {
+      const r = cli("keys", ...rpcArgs, "--account", "0x000000000000000000000000000000000000dEaD", "--key-id", "0x0000000000000000000000000000000000000001");
+      assert(r.code === 0 && r.out.includes("not registered"), r.out.slice(0, 200));
+    });
+    check("sim: eth_call + estimate for two calls", () => {
+      const r = cli("sim", ...rpcArgs, "--from", "0x000000000000000000000000000000000000dEaD", "--call", "0x000000000000000000000000000000000000dEaD", "--call", "0x000000000000000000000000000000000000dEaD:0:0x1234");
+      assert(r.code === 0 && r.out.includes("suggested 0x76 gas limit"), r.out.slice(0, 200));
+    });
+    check("send --dry-run builds and signs a 0x76 tx from an encrypted keystore", () => {
+      const r = cliEnv(PW, "send", ...rpcArgs, "--key", join(tmp, "enc.json"), "--call", "0x000000000000000000000000000000000000dEaD", "--gas", "60000", "--dry-run");
+      assert(r.code === 0 && /\n0x76[0-9a-f]+\n/.test(r.out), r.out.slice(0, 300));
+    });
+    check("send (unfunded) goes through doctor, nonce and signing and is refused only for funds", () => {
+      const r = cliEnv(PW, "send", ...rpcArgs, "--key", join(tmp, "enc.json"), "--call", "0x000000000000000000000000000000000000dEaD", "--gas", "60000");
+      assert(/insufficient funds/i.test(r.out), r.out.slice(0, 300));
     });
   } else console.log("D. Devnet-3 live: skipped (set NEWL1_RPC)");
 } else console.log("Live checks skipped (pass --network)");

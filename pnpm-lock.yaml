@@ -190,6 +190,9 @@ importers:
       '@onchain-nomad/newl1-sdk':
         specifier: workspace:*
         version: link:../sdk
+      viem:
+        specifier: ^2.58.13
+        version: 2.58.13(typescript@5.9.3)
 
   packages/profiles: {}
 

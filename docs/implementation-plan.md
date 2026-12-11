@@ -3,7 +3,7 @@
 Source: the design doc (Dec 11, 2026). Dates assume Devnet-3 starts **Dec 14, 2026 02:00 UTC**.
 Each phase ends with a release and a pass of the [smoke checklist](smoke-checklist.md). Launch and outreach work is in the [launch plan](launch-plan.md).
 
-Legend: ✅ done · 🔲 to do · ⛔ blocked on information BNB hasn't published · 👤 needs you (accounts, funds, decisions)
+Status as of Dec 11, 2026 (after the build round). Legend: ✅ done · 🔲 to do · ⛔ blocked on information BNB hasn't published · 👤 needs you (accounts, funds, decisions)
 
 ## Phase 0: Scaffold (Dec 11) ✅
 
@@ -40,14 +40,14 @@ Goal: `npm i -g @onchain-nomad/newl1-cli` works and `newl1 scan` is useful on da
 | --- | --- | --- | --- |
 | 1.1 | Claim npm org `onchain-nomad` (or rename scope) | 👤 | `npm org ls onchain-nomad` shows you |
 | 1.2 | Add an `NPM_TOKEN` secret to the GitHub repo | 👤 | Secret listed in repo settings |
-| 1.3 | Per-package README (install, 10-line example, status table) | 🔲 | Each `packages/*/README.md` exists and is in `files` |
-| 1.4 | Release workflow: on tag `v*`, build, test, `pnpm -r publish --provenance` | 🔲 | Dry run (`pnpm -r publish --dry-run`) lists 4 packages with `dist/` only |
-| 1.5 | Pack test: install the packed tarballs in an empty folder, run `newl1 --version` | 🔲 | Smoke section C passes |
-| 1.6 | `scan`: add `--ignore <glob>` and a `// newl1-scan-ignore PQ00x` inline suppression | 🔲 | Unit tests for both |
-| 1.7 | Encrypted keystore for `keygen --out` (scrypt + AES-GCM, seed only) | 🔲 | Round-trip test; plain-seed output needs `--insecure-plaintext` |
+| 1.3 | Per-package README (install, 10-line example, status table) | ✅ | Each `packages/*/README.md` exists and is in `files` |
+| 1.4 | Release workflow: on tag `v*`, build, test, `pnpm -r publish --provenance` | ✅ | Dry run (`pnpm -r publish --dry-run`) lists 4 packages with `dist/` only |
+| 1.5 | Pack test: install the packed tarballs in an empty folder, run `newl1 --version` | ✅ | Smoke section C passes |
+| 1.6 | `scan`: add `--ignore <glob>` and a `// newl1-scan-ignore PQ00x` inline suppression | ✅ | Unit tests for both |
+| 1.7 | Encrypted keystore for `keygen --out` (scrypt + AES-GCM, seed only) | ✅ | Round-trip test; plain-seed output needs `--insecure-plaintext` |
 | 1.8 | Bridge Devnet-2 tBNB back to BSC Testnet; keep tBNB ready to bridge | 👤 | Balance visible on testnet.bscscan.com |
 | 1.9 | Make repo public, tag `v0.0.1`, publish | 👤 + 🔲 | Smoke sections A to C pass on the published packages |
-| 1.10 | Terminal demo (asciinema or GIF) of `doctor` + `scan` | 🔲 | Linked from README |
+| 1.10 | Terminal demo (asciinema or GIF) of `doctor` + `scan` | ✅ | Linked from README |
 
 **Exit criteria:** smoke A, B and C pass; published packages install cleanly on Node 20.19+ and 22.
 
@@ -74,15 +74,15 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 
 | # | Task | Gate | Done when |
 | --- | --- | --- | --- |
-| 3.1 | 0x76 codec hardening: atomic-revert test, fee-payer signing hash, `token_fee`, key-authorization signing hash | Our layout (Phase 0.5); a funded Devnet-3 account | A 2-call batch reverts atomically when call 2 reverts; a sponsored tx lands; an inline grant lands |
+| 3.1 | 0x76 codec hardening: atomic-revert test, ✅ fee-payer signing hash (confirmed Dec 11 via the node's self-sponsorship check), `token_fee`, ⛔ key-authorization signing hash (771 candidate hashes rejected) | Our layout (Phase 0.5); a funded Devnet-3 account | A 2-call batch reverts atomically when call 2 reverts; a sponsored tx lands; an inline grant lands |
 | 3.2 | Switch to the official codec/vectors if BNB publishes them; keep ours as a cross-check | BNB release | Byte-exact agreement |
-| 3.3 | viem extension: chain factory + serializer + `walletClient.extend(newl1Actions)` | 3.1 | `viem` users can call `sendBatch` from a wallet client |
-| 3.4 | Nonce handling: serialize per account, wait for ordering, retry -38004, stop on -38001 | — | Unit tests with a mock RPC |
+| 3.3 | ✅ `newl1Chain`, `signBatchWithAccount`, `newl1Actions` (`packages/sdk/src/viem.ts`). viem extension: chain factory + serializer + `walletClient.extend(newl1Actions)` | 3.1 | `viem` users can call `sendBatch` from a wallet client |
+| 3.4 | ✅ `NonceManager`, `sendRawWithRetry` (`txflow.ts`). Nonce handling: serialize per account, wait for ordering, retry -38004, stop on -38001 | — | Unit tests with a mock RPC |
 | 3.5 | Bundle tracking: `newl1_subscribe` to SubBlocks, reconcile with receipts, report per-tx outcomes | 2.6 | Test shows mixed success/revert inside one bundle reported correctly |
-| 3.6 | Onchain scanner checks: `newl1_getKey(account, keyId)` | method exists on Devnet-3 | `scan --address` reports key type |
-| 3.7 | BSC ERC-4337 PQ account helper, ported from `bnb-chain/erc4337-pqc-wallet-demo`, config-driven precompile addresses | precompiles active on BSC Testnet for live test; unit tests can start now | UserOp signed with ML-DSA-44 verifies via the precompile (or the ZKNox verifier as fallback) |
-| 3.8 | Known-answer cross-check: noble vs `circl` (Go) in CI for ML-DSA-44 and SLH-DSA | — | CI job compares signatures/verification on fixed vectors |
-| 3.9 | Confirm pure vs pre-hash ML-DSA and context string against BNB demo (noble 0.6.1) | — | Test vector from the demo verifies with `pqVerify` |
+| 3.6 | ✅ PQ010 via `scan --address … --key-id …`; live on Devnet-2. Onchain scanner checks: `newl1_getKey(account, keyId)` | method exists on Devnet-3 | `scan --address` reports key type |
+| 3.7 | ✅ offline (`bscPq.ts`, demo-compatible); live precompile test waits for BEP-736 activation. BSC ERC-4337 PQ account helper, ported from `bnb-chain/erc4337-pqc-wallet-demo`, config-driven precompile addresses | precompiles active on BSC Testnet for live test; unit tests can start now | UserOp signed with ML-DSA-44 verifies via the precompile (or the ZKNox verifier as fallback) |
+| 3.8 | ✅ ML-DSA-44 vs dilithium-py (Python; Go not available), byte-identical; CI job `kat`. SLH-DSA: noble 0.6.1 only. Known-answer cross-check: noble vs `circl` (Go) in CI for ML-DSA-44 and SLH-DSA | — | CI job compares signatures/verification on fixed vectors |
+| 3.9 | ✅ pure, empty context, over the 32-byte userOpHash; cross-verified with noble 0.6.1. Confirm pure vs pre-hash ML-DSA and context string against BNB demo (noble 0.6.1) | — | Test vector from the demo verifies with `pqVerify` |
 | 3.10 | Grant application (BNB Chain builder grants) | 👤 | Submitted |
 
 ## Phase 4: Weeks 3 to 8 (to BSC PQ testnet, about January 2027)
@@ -91,9 +91,9 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 | --- | --- | --- |
 | 4.1 | New L1 native PQ signing: confirm or fix our SLH-DSA access-key candidate with `codec-probe` on Devnet-3, then a funded grant + PQ-signed batch | Devnet-3 PQ support (no longer waiting on a spec) |
 | 4.2 | BSC PQ testnet profile; `PQ_TIMESTAMP`; resolve 0x71/0x72 vs 0x101/0x102 | BEP-736 activation |
-| 4.3 | Bundler compatibility notes (SLH-DSA needs larger UserOp limits) | 3.7 |
-| 4.4 | Compatibility suite that runs against each devnet reset | — |
-| 4.5 | Signed remote profile registry (verify signature in `mergeRegistry`) | — |
+| 4.3 | ✅ [bsc-pq-accounts.md](bsc-pq-accounts.md). Bundler compatibility notes (SLH-DSA needs larger UserOp limits) | 3.7 |
+| 4.4 | ✅ `pnpm compat --rpc …` → `docs/compat/`. Compatibility suite that runs against each devnet reset | — |
+| 4.5 | ✅ `newl1 registry sign/verify`; `NEWL1_TRUSTED_SIGNERS`. Signed remote profile registry (verify signature in `mergeRegistry`) | — |
 | 4.6 | Web version of the scanner (paste address → report) | optional |
 | 4.7 | Decide Go or Rust port based on users | API stable |
 

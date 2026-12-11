@@ -1,5 +1,6 @@
 import { RULES, type RuleKey } from "./rules.js";
 import type { Finding } from "./report.js";
+import { isSuppressed, parseSuppressions } from "./suppress.js";
 
 interface Pattern {
   rule: RuleKey;
@@ -63,7 +64,8 @@ export function scanSource(path: string, text: string): Finding[] {
   if (ext === ".sol" && findings.some((f) => f.id === RULES.ECRECOVER.id) && !EIP1271_RE.test(text)) {
     findings.push({ ...RULES.NO_EIP1271, location: { path, line: 1 }, evidence: "ecrecover used, no isValidSignature / SignatureChecker found" });
   }
-  return dedupe(findings);
+  const sup = parseSuppressions(text);
+  return dedupe(findings).filter((f) => !isSuppressed(sup, f.id, f.location.line));
 }
 
 function dedupe(f: Finding[]): Finding[] {

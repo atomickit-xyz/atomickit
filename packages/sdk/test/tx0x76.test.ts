@@ -4,7 +4,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import { SlhDsaShake128s } from "ox";
 import {
   buildBatch, signBatchSecp256k1, signBatchWithAccessKey, parseBatch, batchSignPayload, batchAccessKeySignPayload,
-  BatchValidationError, CODEC_STATUS, signKeyAuthorization, keyAuthorizationHash,
+  BatchValidationError, CODEC_STATUS, signKeyAuthorization, keyAuthorizationHash, signFeePayer, feePayerSignPayload,
   pqAccessKey, buildPqKeyAuthorization, signBatchWithPqAccessKey, verifyPqBatchSignature,
 } from "../src/index.js";
 
@@ -17,7 +17,7 @@ const B = ("0x" + "bb".repeat(20)) as Hex;
 const base = { chainId: 1105, nonce: 0n, gas: 100_000n, maxFeePerGas: 2_000_000_000n, maxPriorityFeePerGas: 1_000_000_000n };
 
 describe("0x76 codec (layout confirmed on Devnet-2)", () => {
-  it("is labelled with its evidence level", () => expect(CODEC_STATUS).toBe("layout-confirmed-devnet-2"));
+  it("is labelled with its evidence level", () => expect(CODEC_STATUS).toBe("confirmed-devnet-2"));
 
   it("encodes 0x76 || rlp of 14 fields in the discovered order", async () => {
     const raw = await signBatchSecp256k1(buildBatch({ ...base, calls: [{ to: A, data: "0x1234" }] }), pk);
@@ -74,6 +74,22 @@ describe("0x76 codec (layout confirmed on Devnet-2)", () => {
     expect(String(inner[2]).toLowerCase()).toBe(akAddr.toLowerCase());
     expect((sig.length - 2) / 2).toBe(65);
     expect(parseBatch(raw).keyAuthorization?.keyId.toLowerCase()).toBe(akAddr.toLowerCase());
+  });
+
+  it("sponsored: account hash ignores the sponsor signature; sponsor hash binds the sender", async () => {
+    const sponsorPk = ("0x" + "44".repeat(32)) as Hex;
+    const sponsor = privateKeyToAccount(sponsorPk).address;
+    const unsigned = buildBatch({ ...base, calls: [{ to: A }], sponsored: true });
+    const signed = await signFeePayer(unsigned, account, sponsorPk);
+    expect(batchSignPayload(signed)).toBe(batchSignPayload(unsigned)); // order-independent
+    expect(batchSignPayload(unsigned)).not.toBe(batchSignPayload(buildBatch({ ...base, calls: [{ to: A }] })));
+    expect(await recoverAddress({ hash: feePayerSignPayload(unsigned, account), signature: signed.feePayerSignature! })).toBe(sponsor);
+    expect(feePayerSignPayload(unsigned, account)).not.toBe(feePayerSignPayload(unsigned, B));
+    const raw = await signBatchSecp256k1(signed, pk);
+    const back = parseBatch(raw);
+    expect(back.sponsored).toBe(true);
+    expect(back.feePayerSignature).toBe(signed.feePayerSignature);
+    await expect(signFeePayer(buildBatch({ ...base, calls: [{ to: A }] }), account, sponsorPk)).rejects.toThrow(/sponsored/);
   });
 
   it("enforces New L1 limits", () => {

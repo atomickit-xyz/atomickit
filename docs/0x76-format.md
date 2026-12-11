@@ -40,14 +40,27 @@ its balance. Tools: `packages/sdk/scripts/discover-0x76.mjs` and `newl1 codec-pr
 Tempo's 0x76 (in `ox`) is **not** the same layout: it puts the fee fields before `nonce_key` and orders the tail
 differently. The node rejects it with `unexpected list`.
 
+## Signing hashes (confirmed Dec 11 without funds)
+
+```
+account hash = keccak256(0x76 ‖ rlp(fields 0–12))   with field 10 = ""   (no sponsor)
+                                                   or field 10 = 0x00 (sponsored)
+sponsor hash = keccak256(0x76 ‖ rlp(fields 0–12))   with field 10 = sender address
+wire         = 0x76 ‖ rlp(fields 0–12 with field 10 = sponsor's 65-byte signature, signature)
+```
+
+Evidence: signing both hashes with the same key makes the node answer `self-sponsored fee payer`. It only says that
+when the address it recovers from the account signature equals the one from the sponsor signature, so both
+hashes are right. Every other construction we tried recovered two different addresses (`insufficient fee-payer
+balance`). `newl1 codec-probe` repeats this check as the `self-sponsored` variant (`hash-confirmed`).
+
 ## Not confirmed yet
 
 | Item | Status | How to confirm |
 | --- | --- | --- |
-| Signing hash `keccak256(0x76 ‖ rlp(fields 0–12))` recovers the intended sender | Decodes, but an empty account looks the same whichever address is recovered | One funded tx on Devnet-3: it lands only if the hash is right |
-| Key-authorization signing hash | Every tried hash gives `AA shape is not executable (… invalid inline authorization binding …)` | Needs the spec or a working example; try again on Devnet-3 |
-| Meaning of key-authorization fields 4–7 | Types known; names inferred from docs (expiry, admin, limits, scopes) | Spec or `newl1_getKey` after a successful grant |
-| `token_fee` structure | Only the empty form tested | Sponsored tx on Devnet-3 |
+| Key-authorization signing hash | 771 candidates rejected (no prefix and every one-byte prefix, over 3 inner shapes): all give `AA shape is not executable (… invalid inline authorization binding …)` | Needs the spec or a working example; try again on Devnet-3 |
+| Meaning of key-authorization fields 4–7 | Types known; field 7 overflows at 2^64−1, so it is smaller than u64 (likely a flag); names inferred from docs (expiry, admin, limits, scopes) | Spec or `newl1_getKey` after a successful grant |
+| `token_fee` structure | Only the empty form tested | Token-fee tx on Devnet-3 |
 | Post-quantum signature | Devnet-2: `invalid NewL1 signature kind` for SLH-DSA `0x06 ‖ pk ‖ sig` | `newl1 codec-probe` on Devnet-3 |
 
 ## Day-one check
@@ -58,4 +71,6 @@ pnpm exec node packages/cli/dist/index.js codec-probe --rpc <devnet-3 rpc>
 
 - `root-secp256k1` and `access-key-secp256k1` should say **decoded**. If either says **format-rejected**, the layout
   changed in Devnet-3: re-run the discovery script.
+- `self-sponsored` should say **hash-confirmed**. Anything else means the signing hash changed.
 - `pq-access-key` tells us whether Devnet-3 accepts our post-quantum candidate.
+- Or run the whole suite: `pnpm compat --rpc <devnet-3 rpc>` (writes `docs/compat/<profile>-<date>.json`).

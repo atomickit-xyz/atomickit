@@ -3,13 +3,45 @@
   "version": "0.0.1",
   "description": "Post-quantum readiness scanner for Solidity source and EVM bytecode",
   "license": "MIT",
+  "keywords": [
+    "post-quantum",
+    "security",
+    "solidity",
+    "scanner",
+    "sarif",
+    "bnb-chain"
+  ],
+  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "directory": "packages/scanner"
+  },
   "type": "module",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist", "README.md"],
-  
-  "dependencies": { "@onchain-nomad/newl1-sdk": "workspace:*" },
-  "publishConfig": { "access": "public" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "@onchain-nomad/newl1-sdk": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -63,3 +63,75 @@ describe("reports", () => {
     expect(toText(r)).toContain("PQ readiness:");
   });
 });
+
+import { parseSuppressions, isSuppressed, matchesAny, scanPath } from "../src/index.js";
+import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+describe("suppression", () => {
+  it("same-line and next-line comments, all or listed rules", () => {
+    const src = [
+      "contract C {",
+      "  function a(bytes32 h) external { ecrecover(h, 27, 0, 0); } // newl1-scan-ignore PQ001",
+      "  // newl1-scan-ignore",
+      "  function b() external { require(tx.origin == msg.sender); }",
+      "  function c(bytes32 h) external { ecrecover(h, 27, 0, 0); } // newl1-scan-ignore PQ006",
+      "}",
+    ].join("\n");
+    const ids = scanSource("C.sol", src).map((f) => `${f.id}@${f.location.line}`);
+    expect(ids).not.toContain("PQ001@2");
+    expect(ids).not.toContain("PQ006@4");
+    expect(ids).toContain("PQ001@5"); // only PQ006 suppressed on line 5
+  });
+  it("file-level suppression", () => {
+    const s = parseSuppressions("// newl1-scan-ignore-file PQ006\nx");
+    expect(isSuppressed(s, "PQ006", 99)).toBe(true);
+    expect(isSuppressed(s, "PQ001", 99)).toBe(false);
+    expect(scanSource("D.sol", "// newl1-scan-ignore-file\nfunction f(bytes32 h){ecrecover(h,27,0,0);}")).toEqual([]);
+  });
+  it("glob matching", () => {
+    expect(matchesAny("a/test/X.sol", ["**/test/**"])).toBe(true);
+    expect(matchesAny("a/src/X.sol", ["**/test/**"])).toBe(false);
+    expect(matchesAny("src/Mock.sol", ["*Mock*.sol"])).toBe(true);
+    expect(matchesAny("src/Vault.sol", ["src/?ault.sol"])).toBe(true);
+  });
+  it("--ignore skips matching files", async () => {
+    const d = mkdtempSync(join(tmpdir(), "scan-"));
+    mkdirSync(join(d, "mocks"));
+    writeFileSync(join(d, "mocks", "M.sol"), "function f(bytes32 h){ecrecover(h,27,0,0);}");
+    writeFileSync(join(d, "V.sol"), "function f(bytes32 h){ecrecover(h,27,0,0);}");
+    const all = await scanPath(d);
+    const some = await scanPath(d, { ignore: ["**/mocks/**"] });
+    expect(all.length).toBeGreaterThan(some.length);
+    expect(some.every((f) => !f.location.path.includes("mocks"))).toBe(true);
+  });
+});
+
+import { scanAccountKeys } from "../src/index.js";
+import { createServer } from "node:http";
+
+describe("onchain key check (PQ010)", () => {
+  it("flags classical keys, admin as high, ignores unregistered and revoked", async () => {
+    const zero = { sigType: "0x0", expiry: "0x0", isRevoked: false, isAdmin: false, scoped: false, spendLimit: "0x0", spendPeriod: "0x0", spent: "0x0" };
+    const keys: Record<string, object> = {
+      "0x00000000000000000000000000000000000000a1": { ...zero, sigType: "0x1", expiry: "0xffffffffffffffff", scoped: true },
+      "0x00000000000000000000000000000000000000a2": { ...zero, isAdmin: true },
+      "0x00000000000000000000000000000000000000a3": { ...zero, sigType: "0x2", isRevoked: true },
+    };
+    const server = createServer((req, res) => {
+      let b = "";
+      req.on("data", (c) => (b += c));
+      req.on("end", () => {
+        const { id, params } = JSON.parse(b);
+        res.end(JSON.stringify({ jsonrpc: "2.0", id, result: keys[params[1]] ?? zero }));
+      });
+    });
+    await new Promise<void>((ok) => server.listen(0, "127.0.0.1", () => ok()));
+    const url = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+    const f = await scanAccountKeys(url, "0x00000000000000000000000000000000000000ff", [...Object.keys(keys), "0x00000000000000000000000000000000000000a4"]);
+    server.close();
+    expect(f.map((x) => [x.id, x.severity])).toEqual([["PQ010", "medium"], ["PQ010", "high"]]);
+    expect(f[0]!.evidence).toContain("p256");
+  });
+});

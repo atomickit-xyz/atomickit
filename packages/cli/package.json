@@ -3,13 +3,49 @@
   "version": "0.0.1",
   "description": "newl1 command-line tool: doctor, scan, keygen, limits",
   "license": "MIT",
+  "keywords": [
+    "bnb-chain",
+    "newl1",
+    "cli",
+    "post-quantum"
+  ],
+  "homepage": "https://github.com/knoxpqc/newl1-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/knoxpqc/newl1-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knoxpqc/newl1-sdk.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist", "README.md"],
-  "bin": { "newl1": "./dist/index.js" },
-  "dependencies": { "@onchain-nomad/newl1-profiles": "workspace:*", "@onchain-nomad/newl1-sdk": "workspace:*", "@onchain-nomad/newl1-scanner": "workspace:*" },
-  "publishConfig": { "access": "public" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "newl1": "./dist/index.js"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@onchain-nomad/newl1-profiles": "workspace:*",
+    "@onchain-nomad/newl1-sdk": "workspace:*",
+    "@onchain-nomad/newl1-scanner": "workspace:*",
+    "viem": "^2.58.13"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

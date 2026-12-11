@@ -8,12 +8,15 @@ Keep this page current. It is the project's main trust signal.
 | Devnet-3 chain ID, RPC, explorer, Gateway | **Unknown** | `newl1Devnet3` fields are `null` |
 | Faucet | None: bridge tBNB from BSC Testnet | `profiles` notes |
 | 0x76 batch: 1-64 calls, 128 KiB, gas cap 16,777,216, nonce_key 0 | Confirmed (New L1 docs) | `sdk/limits.ts` `BATCH_0X76` |
-| 0x76 wire encoding | **Layout confirmed on Devnet-2** (decoder probing, Dec 11); signing hash not yet confirmed with a funded tx | `sdk/tx0x76.ts`, evidence in [0x76-format.md](0x76-format.md) |
+| 0x76 wire encoding | **Layout and signing hashes confirmed on Devnet-2** (Dec 11). The node answered `self-sponsored fee payer` when one key signed both the account and sponsor hashes, so both hashes recover correctly. Execution not yet seen (needs funds) | `sdk/tx0x76.ts`, evidence in [0x76-format.md](0x76-format.md) |
 | Keychain (access key) signature `0x04 ‖ account ‖ sig` | Confirmed on Devnet-2 | `keychainSignature` |
-| Inline key authorization | Shape confirmed (8 fields); signing hash unknown | `signKeyAuthorization` |
+| Sponsored (fee-payer) 0x76 | Confirmed on Devnet-2: account signs with slot 10 = `0x00`, sponsor signs with slot 10 = sender address | `signFeePayer` |
+| Inline key authorization | Shape confirmed (8 fields; field 7 < 2^64); signing hash **unknown** after 771 candidates | `signKeyAuthorization` |
 | Gateway bundle: 32 txs, 5M gas, 254 KiB, 60 s, per-tx outcomes | Documented, unmerged (PR #983) | `sdk/limits.ts` `GATEWAY_BUNDLE` |
 | New L1 PQ signing format | **Announced only**. Our candidate (SLH-DSA-SHAKE-128s access key, Tempo-style) is rejected by Devnet-2, as expected | `sdk/pqAccount.ts`; test with `newl1 codec-probe` on Devnet-3 |
 | BEP-736 sizes and gas | Draft | `sdk/pq.ts` `PQ_TABLE` |
 | BEP-736 precompile addresses | **Conflict**: 0x71/0x72 vs 0x101/0x102 | `bscTestnet.pqPrecompiles`; `doctor` probes both. Not active on BSC Testnet as of Dec 11. |
-| BEP-736 pure vs pre-hash ML-DSA, context string | **Assumed** pure, empty context | `sdk/pq.ts` `pqSign` |
+| BEP-736 pure vs pre-hash ML-DSA, context string | Pure, empty context: **matches BNB's ERC-4337 demo** (noble 0.6.1, cross-verified Dec 11) | `sdk/pq.ts` `pqSign`, `sdk/bscPq.ts` |
+| ML-DSA-44 correctness | Byte-identical to dilithium-py (independent implementation) | `pnpm kat` |
+| Devnet-2 genesis hash | Observed Dec 11, pinned | `newl1Devnet2.genesisHash` |
 | BSC Testnet genesis hash | Observed live Dec 11 | `bscTestnet.genesisHash` |
