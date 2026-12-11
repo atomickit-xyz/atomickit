@@ -32,7 +32,7 @@ Built instead of waiting for BNB. Evidence and open items: [0x76-format.md](0x76
 | PQ access key (SLH-DSA-SHAKE-128s, Tempo-style) | 🟡 candidate; Devnet-2 has no PQ | `packages/sdk/src/pqAccount.ts` |
 | `newl1 codec-probe` (no funds needed) | ✅ | CLI |
 
-## Phase 1: First release, before the chain is live (Dec 12 to 13)
+## Phase 1: First release, before the chain is live (Dec 12 to 13): build done, release needs you
 
 Goal: `npm i -g @onchain-nomad/newl1-cli` works and `newl1 scan` is useful on day zero.
 
@@ -49,9 +49,9 @@ Goal: `npm i -g @onchain-nomad/newl1-cli` works and `newl1 scan` is useful on da
 | 1.9 | Make repo public, tag `v0.0.1`, publish | 👤 + 🔲 | Smoke sections A to C pass on the published packages |
 | 1.10 | Terminal demo (asciinema or GIF) of `doctor` + `scan` | ✅ | Linked from README |
 
-**Exit criteria:** smoke A, B and C pass; published packages install cleanly on Node 20.19+ and 22.
+**Exit criteria:** smoke A, B and C pass (✅ Dec 11, see [smoke-results.md](smoke-results.md)); published packages install cleanly on Node 20.19+ and 22.
 
-## Phase 2: Devnet-3 day one (Dec 14 to 15)
+## Phase 2: Devnet-3 day one (Dec 14 to 15): tools ready, waiting for Devnet-3
 
 Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-one.md).
 
@@ -70,7 +70,7 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 
 **Exit criteria:** smoke D passes against Devnet-3.
 
-## Phase 3: Weeks 1 to 2 (to about Dec 28)
+## Phase 3: Weeks 1 to 2 (to about Dec 28): 6 of 10 done
 
 | # | Task | Gate | Done when |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 | 3.9 | ✅ pure, empty context, over the 32-byte userOpHash; cross-verified with noble 0.6.1. Confirm pure vs pre-hash ML-DSA and context string against BNB demo (noble 0.6.1) | — | Test vector from the demo verifies with `pqVerify` |
 | 3.10 | Grant application (BNB Chain builder grants) | 👤 | Submitted |
 
-## Phase 4: Weeks 3 to 8 (to BSC PQ testnet, about January 2027)
+## Phase 4: Weeks 3 to 8 (to BSC PQ testnet, about January 2027): 3 of 7 done
 
 | # | Task | Gate |
 | --- | --- | --- |

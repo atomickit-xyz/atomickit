@@ -102,6 +102,7 @@ Docs:
 - [docs/implementation-plan.md](docs/implementation-plan.md): phases, tasks, gates and exit criteria
 - [docs/launch-plan.md](docs/launch-plan.md): audience, messaging, assets and launch timeline
 - [docs/smoke-checklist.md](docs/smoke-checklist.md): release checklist (`pnpm smoke`, `--network`, `--full`)
+- [docs/smoke-results.md](docs/smoke-results.md): results of each smoke run
 - [docs/status.md](docs/status.md): what is confirmed vs unknown
 - [docs/0x76-format.md](docs/0x76-format.md): the 0x76 wire format we found, with evidence
 - [docs/day-one.md](docs/day-one.md): Devnet-3 launch runbook

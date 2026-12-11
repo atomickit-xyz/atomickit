@@ -9,7 +9,9 @@ pnpm smoke --full      # also C (pack test) and the ML-DSA known-answer check
 NEWL1_RPC=<url> NEWL1_GATEWAY=<url> pnpm smoke --network   # also runs D against Devnet-3
 ```
 
-Tick the manual items by hand. Record the date, commit and result in the release notes.
+Tick the manual items by hand. Record each run (date, commit, result per item) in [smoke-results.md](smoke-results.md).
+
+Latest run: **Dec 11, 2026, `ca98e1a`: 37/37 automated checks passed**; Devnet-3, funded and publishing items pending.
 
 ## A. Build and unit tests (automated)
 
