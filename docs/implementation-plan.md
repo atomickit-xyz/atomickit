@@ -12,7 +12,7 @@ Status as of Dec 11, 2026 (after the build round). Legend: ✅ done · 🔲 to d
 | 1.1 npm scope | Keep `@onchain-nomad`; you create the free npm org |
 | 1.2 Publishing | Granular npm token (org write only, 30-day expiry) as `NPM_TOKEN` for v0.0.1, then switch the release workflow to npm trusted publishing (OIDC) and delete the token |
 | 1.9 Go public | Dec 13, before Devnet-3, after a final review |
-| 1.8 / 2.4 Test funds | **No funded tests.** Items that need tBNB (2.5, 2.6, 2.8b, 3.1 atomic revert and `token_fee`, smoke D funded items) are dropped; we rely on unfunded node checks |
+| 1.8 / 2.4 Test funds | **No funded tests.** Items that need tBNB (1.8, 2.4, 2.5, 2.8b, 3.1 atomic revert and `token_fee`, smoke D funded items) are dropped; 2.6 stays with unfunded transactions; we rely on unfunded node checks |
 | 2.9 Launch posts | You write and post; I supply the facts |
 | 3.10 Grant | Not applying; dropped |
 | 4.6 Web scanner | Built Dec 11 |
@@ -88,7 +88,7 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 
 | # | Task | Gate | Done when |
 | --- | --- | --- | --- |
-| 3.1 | 0x76 codec hardening: atomic-revert test, ✅ fee-payer signing hash (confirmed Dec 11 via the node's self-sponsorship check), `token_fee`, ⛔ key-authorization signing hash: not testable on Devnet-2 (inline grants rejected before signature checks; see 0x76-format.md); `codec-probe` checks Devnet-3 | Our layout (Phase 0.5); a funded Devnet-3 account | A 2-call batch reverts atomically when call 2 reverts; a sponsored tx lands; an inline grant lands |
+| 3.1 | 0x76 codec hardening: ✅ fee-payer signing hash (confirmed Dec 11 via the node's self-sponsorship check); ~~atomic-revert test, `token_fee`~~ dropped (need funds); ⛔ key-authorization signing hash: not testable on Devnet-2 (inline grants rejected before signature checks; see 0x76-format.md) | Our layout (Phase 0.5); a network that accepts inline grants | `codec-probe` `inline-key-grant` no longer says `not-supported`, and an unfunded grant reaches the funds check (meaning the signature was accepted) |
 | 3.2 | Switch to the official codec/vectors if BNB publishes them; keep ours as a cross-check | BNB release | Byte-exact agreement |
 | 3.3 | ✅ `newl1Chain`, `signBatchWithAccount`, `newl1Actions` (`packages/sdk/src/viem.ts`). viem extension: chain factory + serializer + `walletClient.extend(newl1Actions)` | 3.1 | `viem` users can call `sendBatch` from a wallet client |
 | 3.4 | ✅ `NonceManager`, `sendRawWithRetry` (`txflow.ts`). Nonce handling: serialize per account, wait for ordering, retry -38004, stop on -38001 | — | Unit tests with a mock RPC |
@@ -103,7 +103,7 @@ Goal: the SDK talks to Devnet-3 within hours of launch. Follow [day-one.md](day-
 
 | # | Task | Gate |
 | --- | --- | --- |
-| 4.1 | New L1 native PQ signing: confirm or fix our SLH-DSA access-key candidate with `codec-probe` on Devnet-3, then a funded grant + PQ-signed batch | Devnet-3 PQ support (no longer waiting on a spec) |
+| 4.1 | New L1 native PQ signing: confirm or fix our SLH-DSA access-key candidate with `codec-probe` on Devnet-3 (unfunded: done when the PQ variant reaches the funds or key-lookup check instead of `signature-rejected`) | Devnet-3 PQ support (no longer waiting on a spec) |
 | 4.2 | BSC PQ testnet profile; `PQ_TIMESTAMP`; resolve 0x71/0x72 vs 0x101/0x102 | BEP-736 activation |
 | 4.3 | ✅ [bsc-pq-accounts.md](bsc-pq-accounts.md). Bundler compatibility notes (SLH-DSA needs larger UserOp limits) | 3.7 |
 | 4.4 | ✅ `pnpm compat --rpc …` → `docs/compat/`. Compatibility suite that runs against each devnet reset | — |
