@@ -25,8 +25,8 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
 
 ## Phase 1: First release (by Dec 13)
 
-- [ ] 1.1 👤 Create the free npm org `atomickit` (packages are `@atomickit/newl1-*`)
-- [ ] 1.2 👤 Add `NPM_TOKEN` (granular, org write only, 30-day expiry); after v0.0.1 I switch to trusted publishing and you delete the token
+- [x] 1.1 npm account (Dec 11): user `atomickit` owns the `@atomickit` scope, so no separate org is needed (users and orgs share names); email verified. Two-factor skipped for now: security-key registration failed in Chrome on Windows 10, though npm still reports two-factor mode `auth-and-writes` (see 1.2). The website sign-in once failed with "invalid OTP"; `npm login --auth-type=legacy` in a terminal worked
+- [ ] 1.2 👤 On npmjs.com, create a granular access token (Access Tokens > Generate New Token > Granular: read and write for packages and scopes, scope `@atomickit`, 30-day expiry) and add it as the repo secret `NPM_TOKEN`; after v0.0.1 I switch to trusted publishing and you delete the token. If creating the token asks for a two-factor code you can't give, that leftover two-factor setting has to be turned off first
 - [x] 1.3 Per-package READMEs
 - [x] 1.4 Release workflow: tag `v*` → build, test, smoke, publish with provenance
 - [x] 1.5 Pack test: install the tarballs in an empty project (Node 20.19 and 22)
