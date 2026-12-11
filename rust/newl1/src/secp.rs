@@ -25,8 +25,36 @@ impl Secp256k1Key {
         SigningKey::from_slice(bytes).map(Self).map_err(|e| Error::Signing(e.to_string()))
     }
 
+    /// Uncompressed SEC1 public key: `0x04 || x || y`.
+    pub fn uncompressed_public_key(&self) -> [u8; 65] {
+        let point = self.0.verifying_key().to_encoded_point(false);
+        point.as_bytes().try_into().expect("65-byte uncompressed point")
+    }
+
     pub fn address(&self) -> Address {
         address_of(self.0.verifying_key())
+    }
+
+    /// A fresh random key.
+    pub fn random() -> Result<Self, Error> {
+        loop {
+            let bytes = zeroize::Zeroizing::new(crate::random_32()?);
+            if let Ok(k) = Self::from_slice(bytes.as_slice()) {
+                return Ok(k);
+            }
+        }
+    }
+
+    /// The 32-byte private key. Handle with care.
+    pub fn to_bytes(&self) -> zeroize::Zeroizing<[u8; 32]> {
+        zeroize::Zeroizing::new(self.0.to_bytes().into())
+    }
+
+    /// EIP-191 personal signature (`v` = 27/28), as viem's `signMessage`.
+    pub fn sign_message(&self, message: &[u8]) -> Result<[u8; 65], Error> {
+        let mut sig = self.sign_hash(&hash_message(message))?;
+        sig[64] += 27;
+        Ok(sig)
     }
 
     /// Sign a 32-byte hash: `r || s || yParity`.
@@ -38,6 +66,26 @@ impl Secp256k1Key {
         out[64] = recid.to_byte();
         Ok(out)
     }
+}
+
+/// EIP-191 hash: `keccak256("\x19Ethereum Signed Message:\n" || len || message)`.
+pub fn hash_message(message: &[u8]) -> B256 {
+    let mut buf = format!("\x19Ethereum Signed Message:\n{}", message.len()).into_bytes();
+    buf.extend_from_slice(message);
+    keccak256(buf)
+}
+
+/// Recover the signer of an EIP-191 personal signature (`v` may be 0/1 or 27/28).
+pub fn recover_message_address(message: &[u8], sig: &[u8]) -> Result<Address, Error> {
+    if sig.len() != 65 {
+        return Err(Error::Signing(format!("signature must be 65 bytes, got {}", sig.len())));
+    }
+    let mut s = [0u8; 65];
+    s.copy_from_slice(sig);
+    if s[64] >= 27 {
+        s[64] -= 27;
+    }
+    recover_address(&hash_message(message), &s)
 }
 
 /// Recover the signer's address from a 65-byte `r || s || yParity` signature.

@@ -164,3 +164,42 @@ pub fn precompile_input(scheme: BscPqScheme, signature: &[u8], user_op_hash: &B2
     let (pk, sig) = signature.split_at(scheme.public_key_len());
     Ok(encode_precompile_input(pk, &user_op_hash.0, sig))
 }
+
+/// Ask the chain's BEP-736 precompile to verify (`eth_call`). Candidate addresses come from the
+/// profile (or `address`), never hardcoded; the first that answers a 32-byte 1 wins.
+pub fn verify_via_precompile(
+    profile: &crate::profiles::NetworkProfile,
+    scheme: BscPqScheme,
+    signature: &[u8],
+    user_op_hash: &B256,
+    rpc_url: Option<&str>,
+    address: Option<Address>,
+) -> Result<bool, Error> {
+    use crate::rpc::{rpc_call, to_hex};
+    let url = rpc_url
+        .or(profile.rpc_urls.first().map(String::as_str))
+        .ok_or_else(|| Error::Profile(format!("no RPC for {}", profile.id)))?;
+    let candidates: Vec<String> = match address {
+        Some(a) => vec![a.to_string()],
+        None => profile
+            .pq_precompiles
+            .as_ref()
+            .map(|p| match scheme {
+                BscPqScheme::MlDsa44 => p.mldsa44.clone(),
+                BscPqScheme::SlhDsaSha2_128s => p.slhdsa_sha2_128s.clone(),
+            })
+            .unwrap_or_default(),
+    };
+    if candidates.is_empty() {
+        return Err(Error::Profile(format!(
+            "{} has no {} precompile configured",
+            profile.id,
+            scheme.pq_scheme().name()
+        )));
+    }
+    let input = to_hex(precompile_input(scheme, signature, user_op_hash)?);
+    Ok(candidates.iter().any(|to| {
+        rpc_call::<String>(url, "eth_call", serde_json::json!([{ "to": to, "data": input }, "latest"]))
+            .is_ok_and(|out| crate::probe::precompile_true(&out))
+    }))
+}

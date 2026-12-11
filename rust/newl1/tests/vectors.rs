@@ -413,3 +413,61 @@ fn bsc_pq_owner_matches_typescript() {
         assert!(verify_pq_user_op_signature(scheme, &hedged_op.signature, &hash, &owner_hash));
     }
 }
+
+#[test]
+fn profiles_and_registry_match_typescript() {
+    use newl1::profiles::*;
+    use newl1::registry::*;
+    let v: Value = serde_json::from_str(include_str!("vectors/registry.json")).unwrap();
+    let builtins = builtin_profiles();
+    assert_eq!(
+        builtins.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(),
+        ["newl1-devnet-3", "newl1-devnet-2", "bsc-testnet"]
+    );
+    assert_eq!(get_profile("newl1-devnet-2", builtins).unwrap().chain_id, Some(1105));
+    assert!(get_profile("nope", builtins).is_err());
+    let (ok, missing) = get_profile("newl1-devnet-3", builtins).unwrap().is_usable();
+    assert!(!ok);
+    assert_eq!(missing, ["chainId", "rpcUrls"]);
+
+    let reg = parse_registry(v["registry"].clone()).unwrap();
+    assert_eq!(registry_signing_payload(&reg), s(&v, "signingPayload").unwrap(), "canonical JSON of the registry");
+    assert_eq!(canonical_json(&reg.profiles[1]), s(&v, "canonicalOdd").unwrap(), "canonical JSON escaping");
+    assert_eq!(hx(registry_hash(&reg)), s(&v, "hash").unwrap());
+
+    // Rust signs the same bytes as TypeScript and accepts TypeScript's signature.
+    let root = Secp256k1Key::from_slice(&[0x11; 32]).unwrap();
+    let unsigned = RegistryFile { signature: None, ..reg.clone() };
+    assert_eq!(sign_registry(&unsigned, &root).unwrap(), reg);
+    assert_eq!(verify_registry(&reg, &[root.address()]), RegistryTrust::Ok { signer: root.address() });
+    assert!(
+        matches!(verify_registry(&reg, &[Address::ZERO]), RegistryTrust::Rejected { reason } if reason.contains("not trusted"))
+    );
+    assert!(
+        matches!(verify_registry(&unsigned, &[root.address()]), RegistryTrust::Rejected { reason } if reason == "registry is not signed")
+    );
+    let mut tampered = reg.clone();
+    tampered.updated_at.push('Z');
+    assert!(
+        matches!(verify_registry(&tampered, &[root.address()]), RegistryTrust::Rejected { reason } if reason.contains("declared signer"))
+    );
+    assert!(apply_registry(&tampered, Some(&[root.address()])).is_err());
+    let applied = apply_registry(&reg, Some(&[root.address()])).unwrap();
+    assert_eq!(applied.len(), 4);
+    assert_eq!(applied[3].chain_id, Some(424242));
+
+    // Shallow merge, same as mergeRegistry.
+    let remote =
+        vec![serde_json::json!({ "id": "newl1-devnet-3", "chainId": 777, "rpcUrls": ["https://example.invalid/rpc"] })];
+    let merged = merge_registry(&remote, builtins).unwrap();
+    let expected: Vec<NetworkProfile> = serde_json::from_value(v["merged"].clone()).unwrap();
+    assert_eq!(merged, expected);
+
+    // parse_registry rejects what the TypeScript one rejects.
+    assert!(parse_registry(serde_json::json!({ "version": 2, "updatedAt": "", "profiles": [] })).is_err());
+    let bad_url =
+        serde_json::json!({ "version": 1, "updatedAt": "", "profiles": [{ "id": "x", "rpcUrls": ["ftp://x"] }] });
+    assert!(parse_registry(bad_url).is_err());
+    let bad_chain = serde_json::json!({ "version": 1, "updatedAt": "", "profiles": [{ "id": "x", "chainId": -1 }] });
+    assert!(parse_registry(bad_chain).is_err());
+}

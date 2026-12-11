@@ -49,6 +49,15 @@ pub fn derive_scheme_seed(master_seed: &[u8; 32], scheme: PqScheme) -> Vec<u8> {
     out
 }
 
+/// Sizes and verify gas from BEP-736 (draft), with ECDSA for comparison: scheme, standard,
+/// public key, secret key, signature (bytes), verify gas (0 = not published).
+pub const PQ_TABLE: [(&str, &str, usize, usize, usize, u64); 4] = [
+    ("ml-dsa-44", "FIPS 204", 1312, 2560, 2420, 10_000),
+    ("slh-dsa-sha2-128s", "FIPS 205", 32, 64, 7856, 60_000),
+    ("slh-dsa-shake-128s", "FIPS 205", 32, 64, 7856, 0),
+    ("secp256k1", "SEC 2", 33, 32, 65, 3_000),
+];
+
 /// BEP-736 precompile input: `publicKey || message(32 B) || signature`, no padding.
 pub fn encode_precompile_input(public_key: &[u8], digest: &[u8; 32], signature: &[u8]) -> Vec<u8> {
     [public_key, digest.as_slice(), signature].concat()

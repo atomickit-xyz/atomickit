@@ -61,6 +61,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm rust:vectors
-      - run: git diff --exit-code rust/newl1/tests/vectors
+      - run: git diff --exit-code rust/newl1/tests/vectors rust/newl1/src/profiles.json
       - working-directory: rust
         run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo clippy --all-targets --no-default-features -- -D warnings && cargo test && cargo test --no-default-features

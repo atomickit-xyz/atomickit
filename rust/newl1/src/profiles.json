@@ -1,0 +1,116 @@
+[
+  {
+    "id": "newl1-devnet-3",
+    "name": "New L1 Devnet-3",
+    "kind": "newl1",
+    "deprecated": false,
+    "chainId": null,
+    "rpcUrls": [],
+    "wsUrls": [],
+    "explorerUrl": null,
+    "gatewayUrl": null,
+    "genesisHash": null,
+    "nativeCurrency": {
+      "name": "BNB",
+      "symbol": "tBNB",
+      "decimals": 18
+    },
+    "pqPrecompiles": null,
+    "status": {
+      "chainId": "unknown",
+      "rpcUrls": "unknown",
+      "explorerUrl": "unknown",
+      "gatewayUrl": "unknown",
+      "genesisHash": "unknown"
+    },
+    "notes": [
+      "Starts Dec 14, 2026 02:00 UTC (Dec 13, 6:00 PM PT).",
+      "No faucet: bridge tBNB from BSC Testnet.",
+      "PQ signing for existing addresses is announced; scheme and encoding are unpublished."
+    ],
+    "sources": [
+      "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance"
+    ]
+  },
+  {
+    "id": "newl1-devnet-2",
+    "name": "New L1 Devnet-2",
+    "kind": "newl1",
+    "deprecated": true,
+    "chainId": 1105,
+    "rpcUrls": [
+      "https://newl1-devnet-rpc.bnbchain.org/"
+    ],
+    "wsUrls": [
+      "wss://newl1-devnet-rpc.bnbchain.org/ws"
+    ],
+    "explorerUrl": null,
+    "gatewayUrl": null,
+    "genesisHash": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
+    "nativeCurrency": {
+      "name": "BNB",
+      "symbol": "tBNB",
+      "decimals": 18
+    },
+    "pqPrecompiles": null,
+    "status": {
+      "chainId": "confirmed",
+      "rpcUrls": "confirmed",
+      "explorerUrl": "unknown",
+      "gatewayUrl": "unknown",
+      "genesisHash": "confirmed"
+    },
+    "notes": [
+      "Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over.",
+      "Bridge tBNB back to BSC Testnet before the cutover."
+    ],
+    "sources": [
+      "https://docs.bnbchain.org/newl1/get-started/network-info/"
+    ]
+  },
+  {
+    "id": "bsc-testnet",
+    "name": "BSC Testnet",
+    "kind": "bsc",
+    "deprecated": false,
+    "chainId": 97,
+    "rpcUrls": [
+      "https://data-seed-prebsc-1-s1.bnbchain.org:8545"
+    ],
+    "wsUrls": [],
+    "explorerUrl": "https://testnet.bscscan.com",
+    "gatewayUrl": null,
+    "genesisHash": "0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34",
+    "nativeCurrency": {
+      "name": "BNB",
+      "symbol": "tBNB",
+      "decimals": 18
+    },
+    "pqPrecompiles": {
+      "mldsa44": [
+        "0x0000000000000000000000000000000000000071",
+        "0x0000000000000000000000000000000000000101"
+      ],
+      "slhdsaSha2_128s": [
+        "0x0000000000000000000000000000000000000072",
+        "0x0000000000000000000000000000000000000102"
+      ],
+      "status": "conflict",
+      "activationTimestamp": null
+    },
+    "status": {
+      "chainId": "confirmed",
+      "rpcUrls": "confirmed",
+      "explorerUrl": "confirmed",
+      "gatewayUrl": "unknown",
+      "genesisHash": "confirmed"
+    },
+    "notes": [
+      "BEP-736 PQ verify precompiles are draft. Address candidates conflict; probe before use."
+    ],
+    "sources": [
+      "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+      "https://github.com/bnb-chain/bsc/pull/3917"
+    ]
+  }
+]

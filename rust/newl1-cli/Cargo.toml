@@ -1,0 +1,26 @@
+[package]
+name = "newl1-cli"
+version = "0.0.1"
+description = "Unofficial command-line tool for BNB Chain New L1 (Rust port of @onchain-nomad/newl1-cli)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "newl1"
+path = "src/main.rs"
+
+[features]
+default = ["pq"]
+pq = ["newl1/pq"]
+
+[dependencies]
+newl1 = { path = "../newl1", default-features = false }
+serde_json = { version = "1", features = ["preserve_order"] }
+rpassword = "7"
+zeroize = "1"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }

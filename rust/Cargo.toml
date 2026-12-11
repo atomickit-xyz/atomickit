@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["newl1"]
+members = ["newl1", "newl1-cli"]
 
 [workspace.package]
 edition = "2021"

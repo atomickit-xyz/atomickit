@@ -12,8 +12,10 @@ import {
   signBatchSecp256k1, signBatchWithAccessKey, signFeePayer, signKeyAuthorization, deriveSchemeSeed, pqKeygen,
   pqAccessKey, buildPqKeyAuthorization, signBatchWithPqAccessKey, keychainSignature, serializeSignedBatch,
   PQ_SIGNATURE_PREFIX, PQ_KEY_TYPE, bscPqOwner, bscUserOpHash, signUserOperationPq, verifyPqUserOpSignature,
-  pqUserOpSignatureBytes, BSC_PQ_ALGORITHM_ID, encodePrecompileInput,
+  pqUserOpSignatureBytes, BSC_PQ_ALGORITHM_ID, encodePrecompileInput, builtinProfiles, makeRegistry,
+  signRegistry, registryHash, classifyProbe, checkBundle, gasWithMargin,
 } from "../dist/index.js";
+import { canonicalJson, registrySigningPayload, mergeRegistry } from "@onchain-nomad/newl1-profiles";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const outDir = join(root, "rust/newl1/tests/vectors");
@@ -170,11 +172,46 @@ for (const [scheme, impl] of Object.entries(bscImpl)) {
   });
 }
 
+// Registry signing (EIP-191 over canonical JSON). The second profile has awkward strings and an
+// extra field to pin down canonicalJson's escaping and key handling.
+const odd = {
+  ...builtinProfiles[2], id: "odd-profile", name: "Ünïcode \"quoted\" \\ back\tslash\n\u0001", notes: ["emoji 🚀", "</script>"],
+  extraField: { z: 1, a: [true, null, "x"] }, chainId: 424242,
+};
+const registry = await signRegistry(makeRegistry([builtinProfiles[1], odd], "2026-12-11T00:00:00.000Z"), rootKey);
+const registryVectors = {
+  registry,
+  signingPayload: registrySigningPayload(registry),
+  canonicalOdd: canonicalJson(odd),
+  hash: registryHash(registry),
+  merged: mergeRegistry([{ id: "newl1-devnet-3", chainId: 777, rpcUrls: ["https://example.invalid/rpc"] }], builtinProfiles),
+};
+
+// Codec-probe classifier and bundle checks.
+const probeMessages = [
+  ["root-secp256k1", "tx hash 0xabc", true],
+  ["self-sponsored", "-32000: self-sponsored fee payer is not allowed", false],
+  ["root-secp256k1", "-32000: insufficient funds for gas * price + value", false],
+  ["access-key-secp256k1", "-32000: signing key is not active", false],
+  ["inline-key-grant", "-32000: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)", false],
+  ["pq-access-key", "-32000: invalid NewL1 signature kind", false],
+  ["root-secp256k1", "-32602: rlp: input too short for decode", false],
+  ["access-key-secp256k1", "-32000: keychain verification failed", false],
+  ["root-secp256k1", "-32000: something new", false],
+].map(([variant, msg, sent]) => ({ variant, msg, sent, result: classifyProbe(variant, account, msg, sent) }));
+const bundleChecks = [[["0x01", "0x0203"]], [[]], [["0x01"], [3_000_000n, 2_000_001n]]].map(([txs, gas]) => ({
+  txs, declaredGas: gas?.map(String) ?? null, issues: checkBundle(txs, gas ? { declaredGas: gas } : {}),
+}));
+const gasMargins = [[100_000n, 10], [101n, 10], [21_000n, 15], [0n, 20]].map(([e, m]) => ({ estimated: String(e), marginPct: m, result: String(gasWithMargin(e, m)) }));
+
 mkdirSync(outDir, { recursive: true });
 const keys = { rootKey, accessKey, sponsorKey, account };
 writeFileSync(join(outDir, "codec.json"), JSON.stringify({ keys, cases: codec }, null, 2) + "\n");
 writeFileSync(join(outDir, "pq.json"), JSON.stringify(mlDsa, null, 2) + "\n");
 writeFileSync(join(outDir, "pq-account.json"), JSON.stringify(pqAccount, null, 2) + "\n");
 writeFileSync(join(outDir, "bsc-pq.json"), JSON.stringify({ entryPoint, userOps: bscOps, owners: bscOwners }, null, 2) + "\n");
+writeFileSync(join(root, "rust/newl1/src/profiles.json"), JSON.stringify(builtinProfiles, null, 2) + "\n");
+writeFileSync(join(outDir, "registry.json"), JSON.stringify(registryVectors, null, 2) + "\n");
+writeFileSync(join(outDir, "behavior.json"), JSON.stringify({ probeMessages, bundleChecks, gasMargins }, null, 2) + "\n");
 writeFileSync(join(outDir, "slh-dsa.json"), JSON.stringify(slhDsa, null, 2) + "\n");
 console.log(`wrote ${codec.length} codec cases, ${mlDsa.length} ML-DSA-44 cases, ${slhDsa.length} SLH-DSA cases, 1 PQ access-key case and ${bscOps.length} + ${bscOwners.length} BSC ERC-4337 cases to ${outDir}`);

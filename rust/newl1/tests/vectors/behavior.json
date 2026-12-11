@@ -1,0 +1,187 @@
+{
+  "probeMessages": [
+    {
+      "variant": "root-secp256k1",
+      "msg": "tx hash 0xabc",
+      "sent": true,
+      "result": {
+        "variant": "root-secp256k1",
+        "verdict": "decoded",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "tx hash 0xabc",
+        "explanation": "Node accepted the tx into the pool."
+      }
+    },
+    {
+      "variant": "self-sponsored",
+      "msg": "-32000: self-sponsored fee payer is not allowed",
+      "sent": false,
+      "result": {
+        "variant": "self-sponsored",
+        "verdict": "hash-confirmed",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: self-sponsored fee payer is not allowed",
+        "explanation": "Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct."
+      }
+    },
+    {
+      "variant": "root-secp256k1",
+      "msg": "-32000: insufficient funds for gas * price + value",
+      "sent": false,
+      "result": {
+        "variant": "root-secp256k1",
+        "verdict": "decoded",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: insufficient funds for gas * price + value",
+        "explanation": "Node decoded the tx and checked the sender's balance."
+      }
+    },
+    {
+      "variant": "access-key-secp256k1",
+      "msg": "-32000: signing key is not active",
+      "sent": false,
+      "result": {
+        "variant": "access-key-secp256k1",
+        "verdict": "decoded",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: signing key is not active",
+        "explanation": "Node decoded the keychain signature and looked up the access key (expected: the key is not registered)."
+      }
+    },
+    {
+      "variant": "inline-key-grant",
+      "msg": "-32000: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)",
+      "sent": false,
+      "result": {
+        "variant": "inline-key-grant",
+        "verdict": "not-supported",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)",
+        "explanation": "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents."
+      }
+    },
+    {
+      "variant": "pq-access-key",
+      "msg": "-32000: invalid NewL1 signature kind",
+      "sent": false,
+      "result": {
+        "variant": "pq-access-key",
+        "verdict": "signature-rejected",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: invalid NewL1 signature kind",
+        "explanation": "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2)."
+      }
+    },
+    {
+      "variant": "root-secp256k1",
+      "msg": "-32602: rlp: input too short for decode",
+      "sent": false,
+      "result": {
+        "variant": "root-secp256k1",
+        "verdict": "format-rejected",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32602: rlp: input too short for decode",
+        "explanation": "Node could not decode the tx: the 0x76 layout changed. Re-run packages/sdk/scripts/discover-0x76.mjs."
+      }
+    },
+    {
+      "variant": "access-key-secp256k1",
+      "msg": "-32000: keychain verification failed",
+      "sent": false,
+      "result": {
+        "variant": "access-key-secp256k1",
+        "verdict": "signature-rejected",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: keychain verification failed",
+        "explanation": "Node decoded the tx but rejected the signature or key authorization."
+      }
+    },
+    {
+      "variant": "root-secp256k1",
+      "msg": "-32000: something new",
+      "sent": false,
+      "result": {
+        "variant": "root-secp256k1",
+        "verdict": "unknown",
+        "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+        "nodeMessage": "-32000: something new",
+        "explanation": "Unrecognized response. Read nodeMessage and update the classifier."
+      }
+    }
+  ],
+  "bundleChecks": [
+    {
+      "txs": [
+        "0x01",
+        "0x0203"
+      ],
+      "declaredGas": null,
+      "issues": [
+        {
+          "code": "BUNDLE_SEMANTICS_UNVERIFIED",
+          "message": "Gateway bundles guarantee contiguous ordering; per-tx execution outcomes may differ. Not all-or-nothing.",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "txs": [],
+      "declaredGas": null,
+      "issues": [
+        {
+          "code": "BUNDLE_EMPTY",
+          "message": "A bundle needs at least 1 transaction.",
+          "severity": "error"
+        },
+        {
+          "code": "BUNDLE_SEMANTICS_UNVERIFIED",
+          "message": "Gateway bundles guarantee contiguous ordering; per-tx execution outcomes may differ. Not all-or-nothing.",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "txs": [
+        "0x01"
+      ],
+      "declaredGas": [
+        "3000000",
+        "2000001"
+      ],
+      "issues": [
+        {
+          "code": "BUNDLE_GAS",
+          "message": "Declared gas 5000001 exceeds 5000000.",
+          "severity": "error"
+        },
+        {
+          "code": "BUNDLE_SEMANTICS_UNVERIFIED",
+          "message": "Gateway bundles guarantee contiguous ordering; per-tx execution outcomes may differ. Not all-or-nothing.",
+          "severity": "warning"
+        }
+      ]
+    }
+  ],
+  "gasMargins": [
+    {
+      "estimated": "100000",
+      "marginPct": 10,
+      "result": "110000"
+    },
+    {
+      "estimated": "101",
+      "marginPct": 10,
+      "result": "112"
+    },
+    {
+      "estimated": "21000",
+      "marginPct": 15,
+      "result": "24150"
+    },
+    {
+      "estimated": "0",
+      "marginPct": 20,
+      "result": "0"
+    }
+  ]
+}

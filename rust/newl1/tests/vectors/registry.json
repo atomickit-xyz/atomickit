@@ -1,0 +1,223 @@
+{
+  "registry": {
+    "version": 1,
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "profiles": [
+      {
+        "id": "newl1-devnet-2",
+        "name": "New L1 Devnet-2",
+        "kind": "newl1",
+        "deprecated": true,
+        "chainId": 1105,
+        "rpcUrls": [
+          "https://newl1-devnet-rpc.bnbchain.org/"
+        ],
+        "wsUrls": [
+          "wss://newl1-devnet-rpc.bnbchain.org/ws"
+        ],
+        "explorerUrl": null,
+        "gatewayUrl": null,
+        "genesisHash": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
+        "nativeCurrency": {
+          "name": "BNB",
+          "symbol": "tBNB",
+          "decimals": 18
+        },
+        "pqPrecompiles": null,
+        "status": {
+          "chainId": "confirmed",
+          "rpcUrls": "confirmed",
+          "explorerUrl": "unknown",
+          "gatewayUrl": "unknown",
+          "genesisHash": "confirmed"
+        },
+        "notes": [
+          "Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over.",
+          "Bridge tBNB back to BSC Testnet before the cutover."
+        ],
+        "sources": [
+          "https://docs.bnbchain.org/newl1/get-started/network-info/"
+        ]
+      },
+      {
+        "id": "odd-profile",
+        "name": "Ünïcode \"quoted\" \\ back\tslash\n\u0001",
+        "kind": "bsc",
+        "deprecated": false,
+        "chainId": 424242,
+        "rpcUrls": [
+          "https://data-seed-prebsc-1-s1.bnbchain.org:8545"
+        ],
+        "wsUrls": [],
+        "explorerUrl": "https://testnet.bscscan.com",
+        "gatewayUrl": null,
+        "genesisHash": "0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34",
+        "nativeCurrency": {
+          "name": "BNB",
+          "symbol": "tBNB",
+          "decimals": 18
+        },
+        "pqPrecompiles": {
+          "mldsa44": [
+            "0x0000000000000000000000000000000000000071",
+            "0x0000000000000000000000000000000000000101"
+          ],
+          "slhdsaSha2_128s": [
+            "0x0000000000000000000000000000000000000072",
+            "0x0000000000000000000000000000000000000102"
+          ],
+          "status": "conflict",
+          "activationTimestamp": null
+        },
+        "status": {
+          "chainId": "confirmed",
+          "rpcUrls": "confirmed",
+          "explorerUrl": "confirmed",
+          "gatewayUrl": "unknown",
+          "genesisHash": "confirmed"
+        },
+        "notes": [
+          "emoji 🚀",
+          "</script>"
+        ],
+        "sources": [
+          "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+          "https://github.com/bnb-chain/bsc/pull/3917"
+        ],
+        "extraField": {
+          "z": 1,
+          "a": [
+            true,
+            null,
+            "x"
+          ]
+        }
+      }
+    ],
+    "signature": {
+      "signer": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
+      "sig": "0xc4b0775fcc680fe938d9966272f75ac0c83da740e55eb0c97cecc98b2ec296ec2e011d236590d2346015db7e6b9ea2d77aa508cbff50e0839e19d4790eb5ef3e1b"
+    }
+  },
+  "signingPayload": "{\"profiles\":[{\"chainId\":1105,\"deprecated\":true,\"explorerUrl\":null,\"gatewayUrl\":null,\"genesisHash\":\"0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13\",\"id\":\"newl1-devnet-2\",\"kind\":\"newl1\",\"name\":\"New L1 Devnet-2\",\"nativeCurrency\":{\"decimals\":18,\"name\":\"BNB\",\"symbol\":\"tBNB\"},\"notes\":[\"Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over.\",\"Bridge tBNB back to BSC Testnet before the cutover.\"],\"pqPrecompiles\":null,\"rpcUrls\":[\"https://newl1-devnet-rpc.bnbchain.org/\"],\"sources\":[\"https://docs.bnbchain.org/newl1/get-started/network-info/\"],\"status\":{\"chainId\":\"confirmed\",\"explorerUrl\":\"unknown\",\"gatewayUrl\":\"unknown\",\"genesisHash\":\"confirmed\",\"rpcUrls\":\"confirmed\"},\"wsUrls\":[\"wss://newl1-devnet-rpc.bnbchain.org/ws\"]},{\"chainId\":424242,\"deprecated\":false,\"explorerUrl\":\"https://testnet.bscscan.com\",\"extraField\":{\"a\":[true,null,\"x\"],\"z\":1},\"gatewayUrl\":null,\"genesisHash\":\"0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34\",\"id\":\"odd-profile\",\"kind\":\"bsc\",\"name\":\"Ünïcode \\\"quoted\\\" \\\\ back\\tslash\\n\\u0001\",\"nativeCurrency\":{\"decimals\":18,\"name\":\"BNB\",\"symbol\":\"tBNB\"},\"notes\":[\"emoji 🚀\",\"</script>\"],\"pqPrecompiles\":{\"activationTimestamp\":null,\"mldsa44\":[\"0x0000000000000000000000000000000000000071\",\"0x0000000000000000000000000000000000000101\"],\"slhdsaSha2_128s\":[\"0x0000000000000000000000000000000000000072\",\"0x0000000000000000000000000000000000000102\"],\"status\":\"conflict\"},\"rpcUrls\":[\"https://data-seed-prebsc-1-s1.bnbchain.org:8545\"],\"sources\":[\"https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md\",\"https://github.com/bnb-chain/bsc/pull/3917\"],\"status\":{\"chainId\":\"confirmed\",\"explorerUrl\":\"confirmed\",\"gatewayUrl\":\"unknown\",\"genesisHash\":\"confirmed\",\"rpcUrls\":\"confirmed\"},\"wsUrls\":[]}],\"updatedAt\":\"2026-12-11T00:00:00.000Z\",\"version\":1}",
+  "canonicalOdd": "{\"chainId\":424242,\"deprecated\":false,\"explorerUrl\":\"https://testnet.bscscan.com\",\"extraField\":{\"a\":[true,null,\"x\"],\"z\":1},\"gatewayUrl\":null,\"genesisHash\":\"0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34\",\"id\":\"odd-profile\",\"kind\":\"bsc\",\"name\":\"Ünïcode \\\"quoted\\\" \\\\ back\\tslash\\n\\u0001\",\"nativeCurrency\":{\"decimals\":18,\"name\":\"BNB\",\"symbol\":\"tBNB\"},\"notes\":[\"emoji 🚀\",\"</script>\"],\"pqPrecompiles\":{\"activationTimestamp\":null,\"mldsa44\":[\"0x0000000000000000000000000000000000000071\",\"0x0000000000000000000000000000000000000101\"],\"slhdsaSha2_128s\":[\"0x0000000000000000000000000000000000000072\",\"0x0000000000000000000000000000000000000102\"],\"status\":\"conflict\"},\"rpcUrls\":[\"https://data-seed-prebsc-1-s1.bnbchain.org:8545\"],\"sources\":[\"https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md\",\"https://github.com/bnb-chain/bsc/pull/3917\"],\"status\":{\"chainId\":\"confirmed\",\"explorerUrl\":\"confirmed\",\"gatewayUrl\":\"unknown\",\"genesisHash\":\"confirmed\",\"rpcUrls\":\"confirmed\"},\"wsUrls\":[]}",
+  "hash": "0x1857fd88a6e9827f29e3f9413cfb2cf21d3fb3c6432da87f87cf680119ed9f7a",
+  "merged": [
+    {
+      "id": "newl1-devnet-3",
+      "name": "New L1 Devnet-3",
+      "kind": "newl1",
+      "deprecated": false,
+      "chainId": 777,
+      "rpcUrls": [
+        "https://example.invalid/rpc"
+      ],
+      "wsUrls": [],
+      "explorerUrl": null,
+      "gatewayUrl": null,
+      "genesisHash": null,
+      "nativeCurrency": {
+        "name": "BNB",
+        "symbol": "tBNB",
+        "decimals": 18
+      },
+      "pqPrecompiles": null,
+      "status": {
+        "chainId": "unknown",
+        "rpcUrls": "unknown",
+        "explorerUrl": "unknown",
+        "gatewayUrl": "unknown",
+        "genesisHash": "unknown"
+      },
+      "notes": [
+        "Starts Dec 14, 2026 02:00 UTC (Dec 13, 6:00 PM PT).",
+        "No faucet: bridge tBNB from BSC Testnet.",
+        "PQ signing for existing addresses is announced; scheme and encoding are unpublished."
+      ],
+      "sources": [
+        "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance"
+      ]
+    },
+    {
+      "id": "newl1-devnet-2",
+      "name": "New L1 Devnet-2",
+      "kind": "newl1",
+      "deprecated": true,
+      "chainId": 1105,
+      "rpcUrls": [
+        "https://newl1-devnet-rpc.bnbchain.org/"
+      ],
+      "wsUrls": [
+        "wss://newl1-devnet-rpc.bnbchain.org/ws"
+      ],
+      "explorerUrl": null,
+      "gatewayUrl": null,
+      "genesisHash": "0x0f4f5040d324d3e37425180a52bf717e299861b25a55a3e13138ff3850c68a13",
+      "nativeCurrency": {
+        "name": "BNB",
+        "symbol": "tBNB",
+        "decimals": 18
+      },
+      "pqPrecompiles": null,
+      "status": {
+        "chainId": "confirmed",
+        "rpcUrls": "confirmed",
+        "explorerUrl": "unknown",
+        "gatewayUrl": "unknown",
+        "genesisHash": "confirmed"
+      },
+      "notes": [
+        "Deprecated when Devnet-3 starts (Dec 14, 2026 02:00 UTC). Contracts and balances do not carry over.",
+        "Bridge tBNB back to BSC Testnet before the cutover."
+      ],
+      "sources": [
+        "https://docs.bnbchain.org/newl1/get-started/network-info/"
+      ]
+    },
+    {
+      "id": "bsc-testnet",
+      "name": "BSC Testnet",
+      "kind": "bsc",
+      "deprecated": false,
+      "chainId": 97,
+      "rpcUrls": [
+        "https://data-seed-prebsc-1-s1.bnbchain.org:8545"
+      ],
+      "wsUrls": [],
+      "explorerUrl": "https://testnet.bscscan.com",
+      "gatewayUrl": null,
+      "genesisHash": "0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34",
+      "nativeCurrency": {
+        "name": "BNB",
+        "symbol": "tBNB",
+        "decimals": 18
+      },
+      "pqPrecompiles": {
+        "mldsa44": [
+          "0x0000000000000000000000000000000000000071",
+          "0x0000000000000000000000000000000000000101"
+        ],
+        "slhdsaSha2_128s": [
+          "0x0000000000000000000000000000000000000072",
+          "0x0000000000000000000000000000000000000102"
+        ],
+        "status": "conflict",
+        "activationTimestamp": null
+      },
+      "status": {
+        "chainId": "confirmed",
+        "rpcUrls": "confirmed",
+        "explorerUrl": "confirmed",
+        "gatewayUrl": "unknown",
+        "genesisHash": "confirmed"
+      },
+      "notes": [
+        "BEP-736 PQ verify precompiles are draft. Address candidates conflict; probe before use."
+      ],
+      "sources": [
+        "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md",
+        "https://github.com/bnb-chain/bsc/pull/3917"
+      ]
+    }
+  ]
+}
