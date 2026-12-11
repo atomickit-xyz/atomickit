@@ -77,6 +77,7 @@ The SDK never reports a Gateway bundle as atomic.
 Docs:
 
 - [docs/implementation-plan.md](docs/implementation-plan.md): phases, tasks, gates and exit criteria
+- [docs/launch-plan.md](docs/launch-plan.md): audience, messaging, assets and launch timeline
 - [docs/smoke-checklist.md](docs/smoke-checklist.md): release checklist (`pnpm smoke`, `pnpm smoke --network`)
 - [docs/status.md](docs/status.md): what is confirmed vs unknown
 - [docs/0x76-format.md](docs/0x76-format.md): the 0x76 wire format we found, with evidence

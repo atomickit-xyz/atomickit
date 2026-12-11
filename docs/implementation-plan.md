@@ -1,7 +1,7 @@
 # Implementation plan
 
 Source: the design doc (Dec 11, 2026). Dates assume Devnet-3 starts **Dec 14, 2026 02:00 UTC**.
-Each phase ends with a release and a pass of the [smoke checklist](smoke-checklist.md).
+Each phase ends with a release and a pass of the [smoke checklist](smoke-checklist.md). Launch and outreach work is in the [launch plan](launch-plan.md).
 
 Legend: ✅ done · 🔲 to do · ⛔ blocked on information BNB hasn't published · 👤 needs you (accounts, funds, decisions)
 
