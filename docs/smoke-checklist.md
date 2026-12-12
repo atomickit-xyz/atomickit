@@ -40,7 +40,7 @@ Open items say why. 👤 = needs you.
 - [x] `doctor` on a profile with no RPC exits 1; `codec-probe` without `--rpc` exits 1; an unknown command exits 2
 - [x] `pnpm day-one`: usage errors exit 2 (including `--write` with plain http); an unreachable RPC exits 1 and still writes `rpc.json`
 - [x] Website builds (`pnpm web:build`): landing page and scanner (`/scan/`), demo recording bundled; the landing page
-  keeps "Unofficial" and "Devnet only, pre-1.0" and never calls a Gateway bundle atomic
+  keeps "Independent" and "Devnet only, pre-1.0" and never calls a Gateway bundle atomic
 - [x] In a browser, the scanner gives findings for an address and for the example source (Dec 11, before the move to
   `/scan/`), and the landing page loads from the built files (Dec 11, over a temporary public preview)
 - [x] Live: `doctor --profile bsc-testnet` passes with chain 97 and the pinned genesis

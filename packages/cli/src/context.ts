@@ -3,7 +3,7 @@ import { applyRegistry } from "@atomickit/newl1-sdk";
 import type { Hex } from "viem";
 
 export const VERSION = "0.0.1";
-export const BANNER = "atomickit v" + VERSION + " (unofficial, devnet only, pre-1.0: do not use keys that hold real value)";
+export const BANNER = "atomickit v" + VERSION + " (independent, devnet only, pre-1.0: do not use keys that hold real value)";
 
 export function print(s: string) {
   process.stdout.write(s + "\n");

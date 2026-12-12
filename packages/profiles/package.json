@@ -1,7 +1,7 @@
 {
   "name": "@atomickit/newl1-profiles",
   "version": "0.0.1",
-  "description": "Network profiles and capability registry for BNB Chain New L1 devnets and BSC testnet (unofficial)",
+  "description": "Network profiles and capability registry for BNB Chain New L1 devnets and BSC testnet (independent)",
   "license": "MIT",
   "keywords": [
     "atomickit",

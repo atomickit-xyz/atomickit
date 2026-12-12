@@ -2,7 +2,7 @@
   "name": "atomickit-monorepo",
   "private": true,
   "type": "module",
-  "description": "Unofficial TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain New L1",
+  "description": "Independent TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain New L1",
   "license": "MIT",
   "engines": {
     "node": ">=20.19.0"

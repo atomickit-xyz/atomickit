@@ -10,7 +10,7 @@ use std::process::ExitCode;
 pub const VERSION: &str = "0.0.1";
 
 fn banner() -> String {
-    format!("atomickit v{VERSION} (unofficial, devnet only, pre-1.0: do not use keys that hold real value)")
+    format!("atomickit v{VERSION} (independent, devnet only, pre-1.0: do not use keys that hold real value)")
 }
 
 fn help() -> String {

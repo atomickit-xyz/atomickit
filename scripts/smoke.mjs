@@ -164,7 +164,7 @@ check("website (landing page and scanner) type-checks and builds", () => {
   const dist = join(root, "apps/web/dist");
   for (const f of ["index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
   const html = readFileSync(join(dist, "index.html"), "utf8");
-  for (const s of ["Unofficial community project", "Devnet only, pre-1.0", 'href="./scan/"']) assert(html.includes(s), `landing page lost "${s}"`);
+  for (const s of ["Independent community project", "Devnet only, pre-1.0", 'href="./scan/"']) assert(html.includes(s), `landing page lost "${s}"`);
   assert(!/Gateway bundle[^<]{0,40}atomic/i.test(html.replace("never calls a bundle atomic", "")), "landing page calls a Gateway bundle atomic");
   const assets = run("ls", [join(dist, "assets")]);
   assert(/demo-[\w-]+\.svg/.test(assets), "demo recording not bundled");

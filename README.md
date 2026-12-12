@@ -2,7 +2,7 @@
 
 # AtomicKit
 
-**Unofficial** TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain **New L1**, with a Rust port.
+**Independent** TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain **New L1**, with a Rust port.
 Website: [atomickit.xyz](https://atomickit.xyz) · X: [@atomickit_xyz](https://x.com/atomickit_xyz)
 Built for Devnet-3 (starts Dec 14, 2026 02:00 UTC / Dec 13, 6:00 PM PT). Not affiliated with or endorsed by BNB Chain.
 

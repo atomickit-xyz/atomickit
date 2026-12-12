@@ -1,7 +1,7 @@
 [package]
 name = "newl1-cli"
 version = "0.0.1"
-description = "AtomicKit command-line tool (atomickit) for BNB Chain New L1, unofficial: Rust port of @atomickit/newl1-cli"
+description = "AtomicKit command-line tool (atomickit) for BNB Chain New L1, independent: Rust port of @atomickit/newl1-cli"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

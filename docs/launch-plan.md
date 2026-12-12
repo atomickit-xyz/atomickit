@@ -31,7 +31,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 **Proof points to show, not claim:** the Devnet-2 decoder evidence (`docs/reference/0x76-format.md`), the scan output on `LegacyVault.sol`, a `doctor` run against Devnet-3.
 
 **Rules for every public word**
-- Say **"unofficial"** and **"for BNB Chain New L1"**. Never use BNB's logo or "BNB SDK" as the product name, and never imply endorsement.
+- Say **"independent"** and **"for BNB Chain New L1"**. Never use BNB's logo or "BNB SDK" as the product name, and never imply endorsement.
 - Never call a Gateway bundle atomic. Never call our PQ format "the New L1 format" until Devnet-3 accepts it.
 - Every claim about New L1 links to a source or to `docs/reference/status.md`.
 - "Devnet only, pre-1.0" is visible on the README, npm pages and landing page.
@@ -127,7 +127,7 @@ Final drafts, with character counts checked: [launch-posts.md](launch-posts.md).
 
 | Risk | Response |
 | --- | --- |
-| Looks like an official BNB product | "Unofficial" in every asset; original logo; no BNB marks |
+| Looks like an official BNB product | "Independent" in every asset; original logo; no BNB marks |
 | Our 0x76 format turns out wrong on Devnet-3 | Say so publicly within hours; fix; the debugging story becomes content |
 | BNB publishes an official SDK | Position ours as the independent cross-check and the PQ scanner; contribute findings upstream |
 | Launch-day traffic hits a bug | Smoke C passes before publishing; patch release path is ready; pin a "known issues" note |

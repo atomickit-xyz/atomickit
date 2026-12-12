@@ -2,7 +2,7 @@
 
 TypeScript SDK for BNB Chain **New L1**: network probing, native **0x76** atomic batches, Gateway bundles, and opt-in **post-quantum** signing.
 
-> **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
+> **Independent, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
 
 Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit-xyz/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
 

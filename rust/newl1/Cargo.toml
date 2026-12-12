@@ -1,7 +1,7 @@
 [package]
 name = "newl1"
 version = "0.0.1"
-description = "Unofficial Rust SDK for BNB Chain New L1: 0x76 batch codec, secp256k1 and post-quantum signing"
+description = "Independent Rust SDK for BNB Chain New L1: 0x76 batch codec, secp256k1 and post-quantum signing"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

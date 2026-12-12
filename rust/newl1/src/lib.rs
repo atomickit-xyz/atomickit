@@ -1,4 +1,4 @@
-//! Unofficial Rust SDK for BNB Chain New L1. Port of the TypeScript SDK in `packages/sdk`.
+//! Independent Rust SDK for BNB Chain New L1. Port of the TypeScript SDK in `packages/sdk`.
 //!
 //! - [`tx`]: the 0x76 batch codec (build, sign, sponsor, serialize, parse).
 //! - [`secp`]: 65-byte secp256k1 signatures that match viem byte for byte.

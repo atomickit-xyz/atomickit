@@ -32,7 +32,7 @@ Each post is under 280 characters as written. Brackets add a little; recount aft
 **1/8**
 New L1 Devnet-3 is live, and its docs say there's no supported SDK yet.
 
-So we built one: AtomicKit, an unofficial, open-source TypeScript SDK and CLI (with a Rust port) for 0x76 batches, Gateway bundles and post-quantum keys.
+So we built one: AtomicKit, an independent, open-source TypeScript SDK and CLI (with a Rust port) for 0x76 batches, Gateway bundles and post-quantum keys.
 
 atomickit.xyz 🧵
 
@@ -74,7 +74,7 @@ Or in your browser: atomickit.xyz/scan
 **7/8**
 Every detail we haven't confirmed is labeled: confirmed, draft, candidate or unknown. The table, with a source for each row: [link to docs/reference/status.md]
 
-Unofficial, devnet only, pre-1.0. Don't use keys that hold real value.
+Independent, devnet only, pre-1.0. Don't use keys that hold real value.
 
 **8/8**
 MIT licensed: github.com/atomickit-xyz/atomickit
@@ -83,17 +83,17 @@ Issues and PRs welcome, especially scanner rules and network findings. What shou
 
 ### Optional teaser (Sunday Dec 13)
 
-Devnet-3 for BNB Chain New L1 starts today at 6:00 PM PT (Dec 14, 02:00 UTC). We'll have an unofficial SDK ready for it on day one: 0x76 batches, Gateway bundles, post-quantum readiness. atomickit.xyz
+Devnet-3 for BNB Chain New L1 starts today at 6:00 PM PT (Dec 14, 02:00 UTC). We'll have an independent SDK ready for it on day one: 0x76 batches, Gateway bundles, post-quantum readiness. atomickit.xyz
 
 ## Forum post (A8), for forum.bnbchain.org
 
 **Category:** New L1 / Developers (whichever the forum uses for devnet feedback)
 
-**Title:** Unofficial open-source SDK for New L1, and what Devnet-2 told us about the 0x76 format
+**Title:** Independent open-source SDK for New L1, and what Devnet-2 told us about the 0x76 format
 
 ---
 
-Hi all. We've been building AtomicKit, an **unofficial** TypeScript SDK and CLI (with a Rust port) for New L1:
+Hi all. We've been building AtomicKit, an **independent** TypeScript SDK and CLI (with a Rust port) for New L1:
 0x76 batches, Gateway bundles and post-quantum readiness. It isn't affiliated with BNB Chain. This post shares
 what we learned about the 0x76 wire format on Devnet-2, and asks the team to confirm or correct a few things.
 

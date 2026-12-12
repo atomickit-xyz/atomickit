@@ -2,7 +2,7 @@
 
 Post-quantum readiness scanner for Solidity, off-chain code, EVM bytecode and deployed contracts. Text, JSON and SARIF 2.1.0 output.
 
-> **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
+> **Independent, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
 
 Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit-xyz/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
 
