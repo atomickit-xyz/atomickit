@@ -6,13 +6,43 @@
     <title>PQ readiness scanner for BNB Chain contracts | AtomicKit</title>
     <meta name="description" content="Check whether a contract keeps working when accounts switch to post-quantum keys. Runs in your browser." />
     <link rel="canonical" href="https://atomickit.xyz/scan/" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='2' height='10' fill='%231b2330'/%3E%3Crect x='5' y='3' width='10' height='10' fill='%232f4ba6'/%3E%3C/svg%3E" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="../logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../src/style.css" />
   </head>
   <body>
+    <div class="strip">
+      <div class="in">
+        <div class="group">
+          <span class="live">Runs in your browser</span>
+          <span>BEP-736 draft sizes</span>
+        </div>
+        <div class="group">
+          <a href="https://github.com/atomickit/atomickit">github.com/atomickit/atomickit</a>
+          <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="sitebar">
+      <div class="in">
+        <a class="brand" href="../" aria-label="AtomicKit home">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+          <span class="name">AtomicKit</span>
+        </a>
+        <span class="tagline">Post-quantum readiness scanner</span>
+        <button type="button" class="theme" aria-pressed="false">Dark mode</button>
+        <nav class="nav" aria-label="Site">
+          <a href="../#status">Status</a>
+          <a href="../#pq">Post-quantum</a>
+          <a href="./" aria-current="page">Scanner</a>
+          <a class="out" href="../#start">Get started</a>
+        </nav>
+      </div>
+    </header>
+
     <header class="hero">
-      <p class="unofficial"><a href="../">AtomicKit</a>: unofficial community tool, not affiliated with BNB Chain.</p>
+      <p class="eyebrow">Post-quantum readiness · Unofficial, not affiliated with BNB Chain</p>
       <h1>Will this contract still work when accounts move to post‑quantum keys?</h1>
       <p class="lede">
         A post-quantum signature is dozens of times longer than today's. Contracts that expect 65-byte signatures,
@@ -79,15 +109,22 @@
       <section id="results" class="results" aria-live="polite" hidden></section>
     </main>
 
-    <footer>
-      <p>
-        Heuristic and advisory: expect false positives. The same checks run in CI with the
-        <a href="https://github.com/atomickit/atomickit/tree/main/packages/cli">AtomicKit CLI</a>
-        (<code>atomickit scan ./contracts --format sarif</code>). Source on
-        <a href="https://github.com/atomickit/atomickit">GitHub</a>, MIT licensed.
-      </p>
+    <footer class="sitefoot">
+      <div class="in">
+        <p>
+          Heuristic and advisory: expect false positives. The same checks run in CI with the
+          <a href="https://github.com/atomickit/atomickit/tree/main/packages/cli">AtomicKit CLI</a>
+          (<code>atomickit scan ./contracts --format sarif</code>).
+        </p>
+        <p class="meta">
+          MIT licensed<br />
+          <a href="https://github.com/atomickit/atomickit">Source on GitHub</a><br />
+          <a href="https://x.com/atomickit_xyz">@atomickit_xyz on X</a>
+        </p>
+      </div>
     </footer>
 
+    <script type="module" src="../src/theme.ts"></script>
     <script type="module" src="../src/main.ts"></script>
   </body>
 </html>

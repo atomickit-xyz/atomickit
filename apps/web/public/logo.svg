@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AtomicKit">
+  <rect width="64" height="64" rx="10" fill="#161512"/>
+  <path d="M22 16h-6v32h6" fill="none" stroke="#f9f7f2" stroke-width="4"/>
+  <path d="M42 16h6v32h-6" fill="none" stroke="#f9f7f2" stroke-width="4"/>
+  <rect x="25" y="23" width="14" height="18" fill="#e0782f"/>
+</svg>

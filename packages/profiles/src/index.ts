@@ -143,8 +143,8 @@ export function isUsable(p: NetworkProfile): { ok: boolean; missing: string[] } 
 }
 
 /**
- * Load a registry from a URL or parsed JSON and merge it over the built-ins.
- * Signature verification of the remote registry is a TODO (design: "signed JSON registry").
+ * Merge registry profiles over the built-ins. This does not check a signature: verify the registry first
+ * with verifyRegistry from the SDK (or `atomickit registry verify`).
  */
 export function mergeRegistry(remote: readonly NetworkProfile[], base: readonly NetworkProfile[] = builtinProfiles): NetworkProfile[] {
   const byId = new Map(base.map((p) => [p.id, p] as const));

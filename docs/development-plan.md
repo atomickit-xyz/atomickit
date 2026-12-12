@@ -1,6 +1,6 @@
 # Development plan
 
-Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
+Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 12, 2026.
 👤 = needs you. Everything else is mine. Release checks: [smoke-checklist.md](smoke-checklist.md).
 
 ## Phase 0: Scaffold (Dec 11)
@@ -36,6 +36,8 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 11, 2026.
 - [ ] 1.8c 👤 Point `atomickit.xyz` at GitHub Pages: at your DNS host add A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153 (optionally AAAA 2606:50c0:8000::153, 8001::153, 8002::153, 8003::153) and a CNAME for `www` to `atomickit.github.io`; after the first deploy, set the custom domain in Settings > Pages and tick "Enforce HTTPS". The site ships a `CNAME` file
 - [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the site (landing page and scanner) to atomickit.xyz
 - [x] 1.10 Terminal demo (`docs/media/demo.svg`, `demo.cast`)
+- [x] 1.11 Pre-public review (Dec 12): no tokens, keys, `.env` or personal data in any commit; the only committed secrets are test fixtures; publish dry run and pack test pass. Note: commits carry the author email from `.env` (`GIT_EMAIL`), which becomes public with the repo
+- [x] 1.12 Site restyle (Dec 12): ledger look for the landing page and scanner (Newsreader, IBM Plex, self-hosted fonts, light and dark), logo, social preview image; launch drafts in [launch-posts.md](launch-posts.md)
 - [x] Exit check: smoke A, B and C pass
 
 ## Phase 2: Devnet-3 day one (Dec 14 to 15)

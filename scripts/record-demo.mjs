@@ -46,7 +46,7 @@ const body = svgLines.map((l, i) => `<text x="16" y="${44 + i * lh}" fill="${col
 writeFileSync(
   join(root, "docs/media/demo.svg"),
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 7.6 + 32}" height="${h}" viewBox="0 0 ${W * 7.6 + 32} ${h}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">
-  <rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+  <rect width="100%" height="100%" fill="#171614"/>
   <circle cx="18" cy="16" r="5" fill="#ff5f56"/><circle cx="34" cy="16" r="5" fill="#ffbd2e"/><circle cx="50" cy="16" r="5" fill="#27c93f"/>
   ${body}
 </svg>

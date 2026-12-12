@@ -58,13 +58,13 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 
 ### Dec 12 (T-2): get ready
 - [x] 👤 X handle: `@atomickit_xyz`
-- [ ] 👤 Create npm org `atomickit`, GitHub org `atomickit`, forum account; join BNB developer chats (A12)
+- [ ] 👤 GitHub org `atomickit`, forum account; join BNB developer chats (A12). npm is done: user `atomickit` owns `@atomickit`
 - [ ] 👤 Bridge Devnet-2 tBNB back to BSC Testnet; keep some to bridge to Devnet-3
-- [ ] 🤖 Polish README (A2), logo (A11). Landing page (A5) drafted Dec 11 in `apps/web`
-- [ ] 🤖 Release workflow + publish dry run (implementation plan 1.4, 1.5)
+- [x] 🤖 Polish README (A2), logo (A11, `apps/web/public/logo.svg`; 👤 approve), social preview image (A1, `apps/web/public/social.png`, source `docs/media/social-card.html`). Landing page (A5) and scanner restyled Dec 12
+- [x] 🤖 Release workflow + publish dry run (implementation plan 1.4, 1.5): `pnpm -r publish --dry-run` and `pnpm pack-test` pass (Dec 12)
 
 ### Dec 13 (T-1): pre-launch
-- [ ] 🤖 Final thread draft (A7) and forum draft (A8); 👤 review
+- [x] 🤖 Final thread draft (A7) and forum draft (A8) in [launch-posts.md](launch-posts.md); 👤 review
 - [ ] 👤 Record demo GIF (A3) against Devnet-2 / BSC Testnet
 - [ ] 👤 Make repo public, tag `v0.0.1`, publish to npm (A1, A4); run smoke section C on the published packages
 - [ ] 👤 Optional teaser post: "Devnet-3 starts tomorrow 02:00 UTC. We'll have an SDK ready for it." Link the repo
@@ -113,28 +113,9 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 5. **Traction:** metrics from section 1.
 6. **Open source and maintenance:** MIT, CI, changelog per devnet, response time on issues.
 
-## 6. Draft launch thread (A7)
+## 6. Launch thread (A7) and 7. forum post (A8)
 
-Fill the bracketed values on launch day. Keep each post under the character limit.
-
-1. New L1 Devnet-3 is live, and BNB's own docs say there's no SDK yet. So we built one. Open source, TypeScript: AtomicKit, atomickit.xyz 🧵
-2. `npm i -g @atomickit/newl1-cli` then `atomickit doctor --profile newl1-devnet-3`. It checks chain ID, client, genesis and RPC methods before you sign anything. [GIF]
-3. Native 0x76 batches: up to 64 calls, one signature, all-or-nothing. `client.sendBatch([...])`. First batch on Devnet-3: [tx hash]
-4. "Bundle" means three different things on BNB. Only one is atomic. The SDK tells you which guarantee you actually got. [image of the table]
-5. There's no public 0x76 spec, so we decoded the format from the node's own error messages using an empty key. Full evidence: [link to docs/reference/0x76-format.md]
-6. Post-quantum: `atomickit scan ./contracts` finds what breaks when users move to PQ keys: ecrecover, 65-byte signature checks, tx.origin gates, missing EIP-1271. SARIF for GitHub code scanning.
-7. Everything unconfirmed is labeled. Our confirmed-vs-unknown table: [link]. Unofficial, devnet-only, pre-1.0.
-8. Repo: github.com/atomickit/atomickit. Issues and PRs welcome, especially scanner rules. What should we build next?
-
-## 7. Draft forum post outline (A8)
-
-**Title:** Open-source TypeScript SDK for New L1 + notes on the 0x76 wire format
-
-- What it is (2 lines) and that it's unofficial
-- The 0x76 layout we found, the method (empty key, decoder errors) and the evidence table
-- What is still unconfirmed (signing hash, key-authorization hash, `token_fee`, PQ format), with an explicit ask to BNB devs to confirm or correct
-- The nine open questions from `docs/day-one.md`
-- How to try it (3 commands) and where to report issues
+Final drafts, with character counts checked: [launch-posts.md](launch-posts.md).
 
 ## 8. Risks
 
