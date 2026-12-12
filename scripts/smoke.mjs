@@ -206,6 +206,9 @@ check("live demo: refuses mainnet and plain http, asks for funds, then passes al
     assert(rec.steps.find((x) => x.id === "bundle").facts.contiguous === true, "bundle should land contiguous on the mock");
     assert(!JSON.stringify(rec).includes(JSON.parse(readFileSync(key, "utf8")).privateKey.slice(2)), "the site record must not contain the key");
     assert(!/atomic/i.test(rec.steps.find((x) => x.id === "bundle").detail), "the bundle result must not be called atomic");
+    assert(rec.rehearsal === true, "a rehearsal record must say so, so the site never shows it");
+    const toSite = demo("--rpc", url, "--chain-id", "7777", "--rehearsal", "--key", key, "--out", out, "--publish");
+    assert(toSite.status === 2 && /rehearsal on the website/.test(toSite.stderr + toSite.stdout), `a rehearsal must not publish to the real site file, got ${toSite.status}`);
   } finally {
     mock.kill();
   }

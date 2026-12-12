@@ -210,8 +210,8 @@ function finish(code, status) {
 
 // The public record: no RPC internals beyond what the site needs.
 function siteRecord() {
-  const { schema, status, profile: p, network, chainId: c, clientVersion, genesisHash, gateway, explorer: ex, sdk: s, demoAccount, startedAt: a, finishedAt: b, steps, summary } = record;
-  return { schema, status, profile: p, network, chainId: c, clientVersion, genesisHash, gateway: Boolean(gateway), explorer: ex, sdk: s, demoAccount, startedAt: a, finishedAt: b, steps, summary };
+  const { schema, status, profile: p, network, chainId: c, clientVersion, genesisHash, gateway, explorer: ex, sdk: s, demoAccount, startedAt: a, finishedAt: b, steps, summary, rehearsal } = record;
+  return { schema, status, profile: p, network, chainId: c, clientVersion, genesisHash, gateway: Boolean(gateway), explorer: ex, sdk: s, demoAccount, startedAt: a, finishedAt: b, steps, summary, ...(rehearsal ? { rehearsal: true } : {}) };
 }
 
 // ---------- 0. check the network before signing ----------
