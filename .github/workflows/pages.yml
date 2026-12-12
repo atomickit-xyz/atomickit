@@ -1,9 +1,18 @@
 name: site
-# Publishes apps/web to GitHub Pages at https://atomickit.xyz: the landing page at / and the web scanner at /scan/.
-# apps/web/public/CNAME sets the domain. Manual until the repo is public and Pages is enabled (Settings > Pages >
-# Source: GitHub Actions; DNS in development plan 1.8c); then add a push trigger on main if wanted.
+# Publishes apps/web to GitHub Pages: the landing page at / and the web scanner at /scan/. Until atomickit.xyz has
+# DNS (development plan 1.8c) and is set as the custom domain in Settings > Pages, the site is served at
+# https://atomickit-xyz.github.io/atomickit/. Runs on every push to main that touches the site or what it
+# shows (including apps/web/public/live.json from `pnpm live-demo --publish`), and by hand.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps/web/**
+      - packages/scanner/**
+      - packages/profiles/**
+      - docs/media/demo.svg
+      - .github/workflows/pages.yml
 
 permissions:
   contents: read
@@ -28,7 +37,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test -- packages/scanner
+      - run: pnpm build
+      - run: pnpm exec vitest run packages/scanner
       - run: pnpm web:build
       - uses: actions/upload-pages-artifact@v3
         with:
