@@ -44,7 +44,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 | A1 | GitHub repo public, topics set (`bnb-chain`, `post-quantum`, `typescript`, `sdk`, `evm`), social preview image | 👤 + 🤖 image | Dec 13 | Make public only after A2 and the npm publish dry run pass |
 | A2 | README polished: 10-second pitch, install, 3 commands, status table, demo GIF | 🤖 | Dec 12 | Most visitors read only this |
 | A3 | Demo GIF / asciinema: `doctor` → `scan` → `codec-probe` (≤ 30 s) | 🤖 script, 👤 record | Dec 13 | Re-record on Dec 14 against Devnet-3 |
-| A4 | npm packages `@atomickit/*` v0.0.1 | 👤 org + token, 🤖 workflow | Dec 13 | See implementation plan 1.1 to 1.9 |
+| A4 | npm packages `@atomickit/*` v0.0.1 | 👤 org + token, 🤖 workflow | Dec 13 | Published Dec 12 with provenance (development plan 1.2) |
 | A5 | Landing page (one page) | 🤖 | Dec 13 | Hero line, install command, GIF, 3 messages, links; at atomickit.xyz on GitHub Pages (DNS: development plan 1.8c) |
 | A6 | Docs site (or README + `docs/` to start) | 🤖 | Week 1 | Quickstart, API, CLI reference, status, 0x76 format |
 | A7 | Launch thread (X), 6 to 8 posts | 🤖 draft, 👤 post | Dec 13 draft | Draft in section 6 |
@@ -66,7 +66,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 ### Dec 13 (T-1): pre-launch
 - [x] 🤖 Final thread draft (A7) and forum draft (A8) in [launch-posts.md](launch-posts.md); 👤 review
 - [ ] 👤 Record demo GIF (A3) against Devnet-2 / BSC Testnet
-- [ ] 👤 Make repo public, tag `v0.0.1`, publish to npm (A1, A4); run smoke section C on the published packages
+- [x] Repo public (A1) and `v0.0.1` on npm (A4), done Dec 12; the published packages install and run from a clean folder
 - [ ] 👤 Optional teaser post: "Devnet-3 starts tomorrow 02:00 UTC. We'll have an SDK ready for it." Link the repo
 - [ ] 👤 Deploy landing page (A5)
 

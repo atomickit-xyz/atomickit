@@ -104,8 +104,9 @@ and refused against live Devnet-2 as designed. The smoke test runs the same rehe
 
 - 🤖 commit `apps/web/public/live.json`, the `docs/compat/live-demo-…` folder and the filled profile.
 - 🤖 update `docs/reference/status.md` and the CHANGELOG; bump to 0.0.2.
-- 👤 deploy the site (`pnpm web:build`, then publish `apps/web/dist`) and check the Live demo section.
-- 👤 make the repo public, tag `v0.0.2`, publish to npm.
+- 🤖 push to main: the site redeploys by itself (GitHub Pages workflow). 👤 check the Live demo section.
+- 🤖 tag `v0.0.2`: the release workflow publishes to npm. 👤 approve the four staged packages on npmjs.com, unless
+  trusted publishing (development plan 1.2b) is set up by then; they appear a few minutes after approval.
 
 ## Monday morning: the demo post
 
