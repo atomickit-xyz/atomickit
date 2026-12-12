@@ -26,7 +26,7 @@ Commands:
                                  --write-profile saves the probed values as a registry file
   registry sign <file> --key keystore | registry verify <file> --signer 0x..
                                  Sign or verify a profile registry (NEWL1_TRUSTED_SIGNERS enforces it on load)
-  send    --key keystore --call to[:value[:data]]... [--gas n] [--profile id] [--rpc url] [--dry-run]
+  send    --key keystore --call to[:value[:data]]... [--gas n] [--profile id] [--rpc url] [--dry-run] [--wait]
                                  Build, sign and send a 0x76 batch (all calls succeed or none do)
   sim     --from 0x.. --call to[:value[:data]]... [--profile id] [--rpc url]
                                  Simulate each call with eth_call and estimate gas

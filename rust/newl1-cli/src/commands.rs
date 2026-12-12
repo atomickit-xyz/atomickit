@@ -559,9 +559,16 @@ pub fn limits() -> Res {
         limits::BUNDLE_EXPIRY_SECONDS
     );
     println!("  ordering is contiguous; execution is NOT all-or-nothing");
-    println!("Signature schemes (BEP-736 draft)");
+    println!("Signature schemes (sizes and verify gas, with the source of each row)");
     for (name, _, pk, _, sig, gas) in PQ_TABLE {
-        println!("  {name:<18} pk {pk:>5} B  sig {sig:>5} B  verify {gas} gas");
+        let verify = if gas > 0 { format!("{gas} gas") } else { "-".to_string() };
+        // Only the two BEP-736 schemes have precompiles; keep in step with schemeSource() in the TS CLI.
+        let source = match name {
+            "secp256k1" => "ecrecover",
+            "slh-dsa-shake-128s" => "New L1 candidate (unconfirmed), no precompile",
+            _ => "BEP-736 draft",
+        };
+        println!("  {name:<18} pk {pk:>5} B  sig {sig:>5} B  verify {verify:<9}  {source}");
     }
     Ok(0)
 }

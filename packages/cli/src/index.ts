@@ -23,7 +23,7 @@ Commands:
                                  --write-profile saves the probed values as a registry file
   registry sign <file> --key keystore | registry verify <file> --signer 0x..
                                  Sign or verify a profile registry (NEWL1_TRUSTED_SIGNERS enforces it on load)
-  send    --key keystore --call to[:value[:data]]... [--gas n] [--profile id] [--rpc url] [--dry-run]
+  send    --key keystore --call to[:value[:data]]... [--gas n] [--profile id] [--rpc url] [--dry-run] [--wait]
                                  Build, sign and send a 0x76 batch (all calls succeed or none do)
   sim     --from 0x.. --call to[:value[:data]]... [--profile id] [--rpc url]
                                  Simulate each call with eth_call and estimate gas
@@ -227,14 +227,24 @@ async function cmdCodecProbe(args: string[]): Promise<number> {
   return results.some((r) => r.verdict === "format-rejected" || (r.variant === "self-sponsored" && r.verdict !== "hash-confirmed")) ? 1 : 0;
 }
 
+/** Where each row of the limits table comes from. Only the two BEP-736 schemes have precompiles. */
+function schemeSource(scheme: string): string {
+  if (scheme === "secp256k1") return "ecrecover";
+  if (scheme === "slh-dsa-shake-128s") return "New L1 candidate (unconfirmed), no precompile";
+  return "BEP-736 draft";
+}
+
 function cmdLimits(): number {
   print("0x76 native batch (confirmed)");
   print(`  calls ${BATCH_0X76.minCalls}-${BATCH_0X76.maxCalls}, max ${BATCH_0X76.maxBytes} B, gas cap ${BATCH_0X76.gasCap}, nonce_key ${BATCH_0X76.nonceKey}`);
   print("Gateway bundle (docs PR #983, unmerged)");
   print(`  max ${GATEWAY_BUNDLE.maxTxs} txs, ${GATEWAY_BUNDLE.maxDeclaredGas} declared gas, ${GATEWAY_BUNDLE.maxBytes} B, expires after ${GATEWAY_BUNDLE.expirySeconds}s`);
   print("  ordering is contiguous; execution is NOT all-or-nothing");
-  print("Signature schemes (BEP-736 draft)");
-  for (const [k, v] of Object.entries(PQ_TABLE)) print(`  ${k.padEnd(18)} pk ${String(v.publicKey).padStart(5)} B  sig ${String(v.signature).padStart(5)} B  verify ${v.verifyGas} gas`);
+  print("Signature schemes (sizes and verify gas, with the source of each row)");
+  for (const [k, v] of Object.entries(PQ_TABLE)) {
+    const verify = v.verifyGas > 0 ? `${v.verifyGas} gas` : "-";
+    print(`  ${k.padEnd(18)} pk ${String(v.publicKey).padStart(5)} B  sig ${String(v.signature).padStart(5)} B  verify ${verify.padEnd(9)}  ${schemeSource(k)}`);
+  }
   return 0;
 }
 
