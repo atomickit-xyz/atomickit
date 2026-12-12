@@ -143,7 +143,9 @@ function renderLive(r: LiveRecord) {
       badge.textContent = `Devnet-3 · ${r.summary?.passed ?? 0}/${r.summary?.total ?? 3} passed`;
     }
     const version = box.querySelector(".ledger-version");
-    if (version && r.clientVersion) version.textContent = r.clientVersion.split(" ")[0] ?? r.clientVersion;
+    if (version) version.textContent = "Devnet-3 node";
+    const client = document.getElementById("ledger-client");
+    if (client && r.clientVersion) client.textContent = r.clientVersion.split(" ")[0] ?? r.clientVersion;
     const sub = box.querySelector(".ledger-sub");
     if (sub) sub.textContent = `Real transactions on Devnet-3, ${when}: ${r.steps.map((s) => `${s.id} ${s.ok ? "passed" : "failed"}`).join(", ")}. Details and explorer links below.`;
   }
