@@ -103,6 +103,7 @@ and refused against live Devnet-2 as designed. The smoke test runs the same rehe
 ### 4. Site, record, release (👤 + 🤖)
 
 - 🤖 commit `apps/web/public/live.json`, the `docs/compat/live-demo-…` folder and the filled profile.
+- 🤖 only if the batch and bundle steps passed: change the hero kicker in `apps/web/index.html` from "Built for Devnet-3" to "Live on Devnet-3". If the demo failed, leave it.
 - 🤖 update `docs/reference/status.md` and the CHANGELOG; bump to 0.0.2.
 - 🤖 push to main: the site redeploys by itself (GitHub Pages workflow). 👤 check the Live demo section.
 - 🤖 tag `v0.0.2`: the release workflow publishes to npm. 👤 approve the four staged packages on npmjs.com, unless
