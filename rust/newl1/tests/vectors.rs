@@ -426,7 +426,9 @@ fn profiles_and_registry_match_typescript() {
     );
     assert_eq!(get_profile("newl1-devnet-2", builtins).unwrap().chain_id, Some(1105));
     assert!(get_profile("nope", builtins).is_err());
-    let (ok, missing) = get_profile("newl1-devnet-3", builtins).unwrap().is_usable();
+    let mut unfilled = get_profile("newl1-devnet-3", builtins).unwrap();
+    (unfilled.chain_id, unfilled.rpc_urls) = (None, vec![]);
+    let (ok, missing) = unfilled.is_usable();
     assert!(!ok);
     assert_eq!(missing, ["chainId", "rpcUrls"]);
 

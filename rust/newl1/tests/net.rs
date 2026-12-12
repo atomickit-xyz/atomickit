@@ -208,8 +208,11 @@ fn doctor_matches_typescript_rules() {
     assert!(!r.ok);
     assert!(assert_safe_to_sign(&r, &profile("newl1-devnet-2")).is_err());
 
-    let r = probe_network(&profile("newl1-devnet-3"), None);
-    assert_eq!((r.ok, r.checks[0].name.as_str()), (false, "rpc"), "no RPC URL published yet");
+    // Devnet-3 as it was before its values were published (the built-in gets filled on day one).
+    let mut unfilled = profile("newl1-devnet-3");
+    (unfilled.chain_id, unfilled.rpc_urls, unfilled.genesis_hash) = (None, vec![], None);
+    let r = probe_network(&unfilled, None);
+    assert_eq!((r.ok, r.checks[0].name.as_str()), (false, "rpc"), "no RPC URL");
 
     let mut reset = profile("newl1-devnet-2");
     reset.genesis_hash = Some(format!("0x{}", "00".repeat(32)));

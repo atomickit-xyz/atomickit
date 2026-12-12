@@ -37,7 +37,8 @@ Open items say why. 👤 = needs you.
 - [x] `scan --ignore` and inline suppressions remove findings
 - [x] `bundle-check` passes 2 txs and fails 33
 - [x] `send`, `sim`, `keys`, `bundle` reject bad arguments
-- [x] `doctor` on Devnet-3 with no RPC exits 1; `codec-probe` without `--rpc` exits 1; an unknown command exits 2
+- [x] `doctor` on a profile with no RPC exits 1; `codec-probe` without `--rpc` exits 1; an unknown command exits 2
+- [x] `pnpm day-one`: usage errors exit 2 (including `--write` with plain http); an unreachable RPC exits 1 and still writes `rpc.json`
 - [x] Website builds (`pnpm web:build`): landing page and scanner (`/scan/`), demo recording bundled; the landing page
   keeps "Unofficial" and "Devnet only, pre-1.0" and never calls a Gateway bundle atomic
 - [x] In a browser, the scanner gives findings for an address and for the example source (Dec 11, before the move to

@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { builtinProfiles, getProfile, isUsable, mergeRegistry, withOverrides } from "../src/index.js";
 
+// Devnet-3 as it was before its values were published; the built-in gets filled on day one.
+const unfilled = { ...getProfile("newl1-devnet-3"), chainId: null, rpcUrls: [] };
+
 describe("profiles", () => {
-  it("Devnet-3 is not usable until values are published", () => {
-    expect(isUsable(getProfile("newl1-devnet-3"))).toEqual({ ok: false, missing: ["chainId", "rpcUrls"] });
+  it("a profile without chain ID and RPC is not usable", () => {
+    expect(isUsable(unfilled)).toEqual({ ok: false, missing: ["chainId", "rpcUrls"] });
   });
   it("overrides fill in day-one values", () => {
-    const p = withOverrides(getProfile("newl1-devnet-3"), { chainId: 1, rpcUrls: ["https://x"] });
+    const p = withOverrides(unfilled, { chainId: 1, rpcUrls: ["https://x"] });
     expect(isUsable(p).ok).toBe(true);
   });
   it("Devnet-2 is deprecated", () => {

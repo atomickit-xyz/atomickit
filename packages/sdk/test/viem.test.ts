@@ -11,7 +11,7 @@ describe("viem extension", () => {
     const c = newl1Chain(withOverrides(networks.newl1Devnet3, { chainId: 777, rpcUrls: ["https://r.example"] }));
     expect(c.id).toBe(777);
     expect(c.rpcUrls.default.http[0]).toBe("https://r.example");
-    expect(() => newl1Chain(networks.newl1Devnet3)).toThrow(/no chain ID/);
+    expect(() => newl1Chain({ ...networks.newl1Devnet3, chainId: null })).toThrow(/no chain ID/);
   });
 
   it("wallet.sendBatch signs with the local account and sends a valid 0x76 tx", async () => {

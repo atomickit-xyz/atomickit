@@ -3,6 +3,7 @@
 ## 0.0.1 (unreleased, pre-Devnet-3)
 
 - Project name **AtomicKit** ([atomickit.xyz](https://atomickit.xyz), [@atomickit_xyz](https://x.com/atomickit_xyz)): packages are `@atomickit/newl1-*`, the command is `atomickit`, the repo is `atomickit/atomickit`, and inline scan suppressions are `atomickit-scan-ignore`. Key derivation and keystore format identifiers are unchanged.
+- `pnpm day-one`: one-command Devnet-3 day-one runner (endpoints, doctor, codec-probe, unfunded Gateway bundles, report, optional profile fill).
 - Website: landing page and scanner in a ledger style (Newsreader and IBM Plex, self-hosted; light and dark), logo and social preview image.
 - Network profiles for New L1 Devnet-3 (values pending), Devnet-2 (deprecated) and BSC Testnet.
 - `probeNetwork` / `atomickit doctor`: chain ID pinning, client version, genesis reset detection, `newl1_*` method probe, Gateway reachability, BEP-736 precompile known-answer probe.

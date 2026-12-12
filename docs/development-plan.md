@@ -44,6 +44,7 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 12, 2026.
 
 Runbook: [day-one.md](day-one.md).
 
+- [x] 2.0 Day-one runner (Dec 12): `pnpm day-one --rpc … [--gateway --ws --explorer --source] --write` does 2.1 to 2.3, 2.6 and 2.8 in one run and drafts 2.7; rehearsed against Devnet-2 and a mock Devnet-3, including a full test run with the profile filled. See [day-one.md](day-one.md)
 - [ ] 2.1 Collect chain ID, RPC, WS, explorer and Gateway URL, with sources, into [status](reference/status.md)
 - [ ] 2.2 Run `doctor` against Devnet-3 and save the output
 - [ ] 2.3 Fill the `newl1Devnet3` profile and pin its genesis hash

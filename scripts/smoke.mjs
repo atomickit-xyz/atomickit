@@ -114,8 +114,13 @@ check("bundle-check passes 2 txs, fails 33", () => {
   const r = cli("bundle-check", bad);
   assert(r.code === 1 && r.out.includes("BUNDLE_TOO_MANY_TXS"), r.out);
 });
-check("doctor on Devnet-3 without RPC exits 1", () => {
-  const r = cli("doctor");
+check("doctor on a profile without RPC exits 1", () => {
+  // Devnet-3 as it was before its values were published (the built-in gets filled on day one).
+  const f = join(tmp, "unfilled.json");
+  const profilesUrl = new URL(`file://${join(root, "packages/profiles/dist/index.js")}`).href;
+  const p = JSON.parse(execFileSync(process.execPath, ["-e", `import(${JSON.stringify(profilesUrl)}).then((m) => console.log(JSON.stringify(m.newl1Devnet3)))`], { encoding: "utf8" }));
+  writeFileSync(f, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), profiles: [{ ...p, chainId: null, rpcUrls: [], genesisHash: null }] }));
+  const r = cli("doctor", "--registry", f);
   assert(r.code === 1 && r.out.includes("No RPC URL"), r.out);
 });
 const PW = { NEWL1_PASSWORD: "smoke-test-password" };
@@ -163,6 +168,14 @@ check("website (landing page and scanner) type-checks and builds", () => {
   assert(!/Gateway bundle[^<]{0,40}atomic/i.test(html.replace("never calls a bundle atomic", "")), "landing page calls a Gateway bundle atomic");
   const assets = run("ls", [join(dist, "assets")]);
   assert(/demo-[\w-]+\.svg/.test(assets), "demo recording not bundled");
+});
+check("day-one runner: usage errors exit 2, an unreachable RPC exits 1 with a record", () => {
+  const dayOne = (...a) => spawnSync(process.execPath, [join(root, "scripts/day-one.mjs"), ...a], { cwd: root, encoding: "utf8", timeout: 60_000 });
+  assert(dayOne().status === 2, "no --rpc should exit 2");
+  assert(dayOne("--rpc", "http://127.0.0.1:1/", "--write").status === 2, "--write with plain http should exit 2");
+  const out = join(tmp, "day-one");
+  const r = dayOne("--rpc", "http://127.0.0.1:1/", "--out", out);
+  assert(r.status === 1 && existsSync(join(out, "rpc.json")), `${r.status}: ${r.stderr}`);
 });
 check("codec-probe without --rpc fails", () => {
   const r = cli("codec-probe");

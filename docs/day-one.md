@@ -8,9 +8,24 @@ Before (Dec 12 to 13)
 
 At launch (from 02:00 UTC)
 - [ ] Get chain ID, RPC, WS, explorer and Gateway URL from docs.bnbchain.org/newl1/get-started/network-info
-- [ ] `atomickit doctor --profile newl1-devnet-3 --rpc <url> --gateway <url>`
-- [ ] Fill `newl1Devnet3` in `packages/profiles/src/index.ts`, set statuses to `confirmed`, pin `genesisHash` from doctor output
-- [ ] Check whether `newl1_sendBundle`, `newl1_getKey`, `newl1_subscribe` exist; send a 2-tx bundle and record the response shape
+- [ ] Run the day-one runner (no funds needed; every transaction comes from a fresh empty key):
+
+  ```bash
+  pnpm build
+  pnpm day-one --rpc <rpc> --gateway <gateway> --ws <wss> --explorer <explorer> \
+    --source https://docs.bnbchain.org/newl1/get-started/network-info/ --write
+  ```
+
+  It checks the RPC, WS and explorer; runs `doctor`, `codec-probe`, `newl1_getKey` and `sim` (`pnpm compat`);
+  sends two unfunded 2-tx bundles (0x76 and EIP-1559) to the Gateway and the node; and writes
+  `docs/compat/day-one-newl1-devnet-3-<date>/REPORT.md` with every result compared with Devnet-2 and the
+  open questions below answered where a run can answer them. `--write` fills `newl1Devnet3` in
+  `packages/profiles/src/index.ts` (statuses `confirmed`, genesis pinned) and saves the Gateway response as
+  `packages/sdk/test/fixtures/gateway-bundle-newl1-devnet-3.json`. It refuses to write if the node still
+  has Devnet-2's genesis (BNB may reuse the hostname) or if an endpoint is not https/wss.
+  Exit code 0 means our codec is compatible. Rehearsed against Devnet-2 and a mock Devnet-3 on Dec 12
+  (`--rehearsal` allows a dry-run write; revert it afterwards).
+- [ ] Review `git diff`, then `pnpm build && pnpm test`, `pnpm rust:vectors`, `cargo test` in `rust/`
 - [ ] Look for the 0x76 codec / test vectors in the client release; if present, start the encoder
 - [ ] Look for the PQ scheme and key registration spec
 - [ ] Update `docs/reference/status.md`, CHANGELOG, bump to 0.0.2, publish, post the launch thread

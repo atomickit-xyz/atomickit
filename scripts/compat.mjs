@@ -10,6 +10,11 @@ import { parseArgs } from "node:util";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cli = join(root, "packages/cli/dist/index.js");
 const { values } = parseArgs({ options: { rpc: { type: "string" }, profile: { type: "string", default: "newl1-devnet-3" }, gateway: { type: "string" }, out: { type: "string" } } });
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 20 || (major === 20 && minor < 19)) {
+  console.error(`Node ${process.versions.node} is too old (the SDK needs 20.19 or later): run it as pnpm compat`);
+  process.exit(2);
+}
 if (!values.rpc) {
   console.error("usage: pnpm compat --rpc <url> [--profile id] [--gateway url]");
   process.exit(2);

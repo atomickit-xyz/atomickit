@@ -72,14 +72,17 @@ describe("limits", () => {
   });
 });
 
+// Devnet-3 as it was before its values were published; the built-in gets filled on day one.
+const unfilled = { ...networks.newl1Devnet3, chainId: null, rpcUrls: [], genesisHash: null };
+
 describe("probe and client", () => {
-  it("fails doctor when Devnet-3 has no RPC yet", async () => {
-    const r = await probeNetwork(networks.newl1Devnet3);
+  it("fails doctor when a profile has no RPC yet", async () => {
+    const r = await probeNetwork(unfilled);
     expect(r.ok).toBe(false);
-    expect(() => assertSafeToSign(r, networks.newl1Devnet3)).toThrow();
+    expect(() => assertSafeToSign(r, unfilled)).toThrow();
   });
   it("sendBatch refuses to sign when the network is not verified", async () => {
-    const c = await createNewL1Client({ profile: networks.newl1Devnet3 });
+    const c = await createNewL1Client({ profile: unfilled });
     await expect(c.sendBatch([{ to: "0x0000000000000000000000000000000000000001" }], { from: "0x0000000000000000000000000000000000000002", gas: 1n, sign: () => "0x" })).rejects.toThrow(/refusing to sign/);
   });
 });
