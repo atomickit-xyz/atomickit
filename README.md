@@ -65,6 +65,10 @@ node packages/cli/dist/index.js send --profile newl1-devnet-3 --rpc <url> --key 
 
 # Is everything still compatible after a devnet reset?
 pnpm compat --rpc <url>
+
+# Live demo: a 3-call 0x76 batch, a sponsored send from an empty account and a 3-tx Gateway bundle,
+# with receipts checked (devnet only; the first run prints a demo address to fund)
+pnpm live-demo --rpc <url> --gateway <url> --explorer <url>
 ```
 
 ```ts

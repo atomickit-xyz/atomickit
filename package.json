@@ -19,6 +19,8 @@
     "kat": "node packages/sdk/scripts/export-vectors.mjs > .kat-vectors.json && python3 -I scripts/kat/ml_dsa_check.py .kat-vectors.json && node scripts/kat/verify-foreign.mjs .kat-vectors.json.foreign.json",
     "compat": "node scripts/compat.mjs",
     "day-one": "node scripts/day-one.mjs",
+    "live-demo": "node scripts/live-demo.mjs",
+    "mock-node": "node scripts/mock-newl1.mjs",
     "record-demo": "node scripts/record-demo.mjs",
     "web": "pnpm --filter @atomickit/newl1-web dev",
     "web:build": "pnpm --filter @atomickit/newl1-web build",

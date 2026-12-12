@@ -5,7 +5,7 @@
 //   --skip-rust      skip F (the Rust port; also skipped when cargo is not installed)
 //   --full           also C (pnpm pack-test) and the ML-DSA known-answer check (pnpm kat, needs dilithium-py)
 //   NEWL1_RPC        New L1 RPC URL for section D; NEWL1_GATEWAY optional Gateway URL
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, statSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -176,6 +176,39 @@ check("day-one runner: usage errors exit 2, an unreachable RPC exits 1 with a re
   const out = join(tmp, "day-one");
   const r = dayOne("--rpc", "http://127.0.0.1:1/", "--out", out);
   assert(r.status === 1 && existsSync(join(out, "rpc.json")), `${r.status}: ${r.stderr}`);
+});
+check("live demo: refuses mainnet and plain http, asks for funds, then passes all 3 steps on a mock node", () => {
+  const demo = (...a) => spawnSync(process.execPath, [join(root, "scripts/live-demo.mjs"), ...a], { cwd: root, encoding: "utf8", timeout: 120_000 });
+  assert(demo("--rpc", "https://127.0.0.1:1/", "--chain-id", "56").status === 2, "BSC mainnet chain ID should exit 2");
+  assert(demo("--rpc", "http://127.0.0.1:1/", "--chain-id", "7777").status === 2, "plain http without --rehearsal should exit 2");
+  const port = String(18700 + Math.floor(Math.random() * 200));
+  const mock = spawn(process.execPath, [join(root, "scripts/mock-newl1.mjs"), "--port", port], { stdio: "ignore" });
+  try {
+    const url = `http://127.0.0.1:${port}`;
+    const key = join(tmp, "live-demo.key");
+    const out = join(tmp, "live-demo");
+    const site = join(tmp, "live.json");
+    const args = ["--rpc", url, "--gateway", url, "--chain-id", "7777", "--rehearsal", "--key", key, "--out", out, "--site-file", site];
+    let first;
+    for (let i = 0; i < 40; i++) {
+      first = demo(...args);
+      if (first.status !== 1 || !/ECONNREFUSED|fetch failed/.test(first.stderr)) break;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+    assert(first.status === 3, `an unfunded key should exit 3, got ${first.status}: ${first.stderr.slice(-400)}`);
+    const address = JSON.parse(readFileSync(key, "utf8")).address;
+    const fund = spawnSync("curl", ["-s", "-X", "POST", "-H", "content-type: application/json", "-d", JSON.stringify({ jsonrpc: "2.0", id: 1, method: "mock_fund", params: [address, "1000000000000000000"] }), url], { encoding: "utf8" });
+    assert(fund.status === 0 && fund.stdout.includes("result"), `mock_fund failed: ${fund.stdout}${fund.stderr}`);
+    const second = demo(...args);
+    assert(second.status === 0, `funded run should pass, got ${second.status}: ${second.stderr.slice(-600)}`);
+    const rec = JSON.parse(readFileSync(site, "utf8"));
+    assert(rec.summary.ok && rec.steps.length === 3 && rec.steps.every((x) => x.ok), "every step should pass");
+    assert(rec.steps.find((x) => x.id === "bundle").facts.contiguous === true, "bundle should land contiguous on the mock");
+    assert(!JSON.stringify(rec).includes(JSON.parse(readFileSync(key, "utf8")).privateKey.slice(2)), "the site record must not contain the key");
+    assert(!/atomic/i.test(rec.steps.find((x) => x.id === "bundle").detail), "the bundle result must not be called atomic");
+  } finally {
+    mock.kill();
+  }
 });
 check("codec-probe without --rpc fails", () => {
   const r = cli("codec-probe");

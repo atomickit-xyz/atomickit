@@ -8,3 +8,6 @@ coverage/
 
 # Rust
 rust/target/
+
+# live-demo signing keys (devnet only)
+.demo/

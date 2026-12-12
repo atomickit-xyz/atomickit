@@ -1,5 +1,8 @@
 # Devnet-3 day-one runbook (Dec 14, 2026)
 
+The full launch schedule (demo Sunday night PT, demo post Monday morning, launch Monday 6:00 PM PT,
+go/no-go at 2:00 PM) is in [launch-runbook.md](launch-runbook.md). This page covers the network check.
+
 Before (Dec 12 to 13)
 - [ ] Bridge tBNB from Devnet-2 back to BSC Testnet (balances don't carry over)
 - [ ] Have tBNB on BSC Testnet ready to bridge to Devnet-3
@@ -28,7 +31,8 @@ At launch (from 02:00 UTC)
 - [ ] Review `git diff`, then `pnpm build && pnpm test`, `pnpm rust:vectors`, `cargo test` in `rust/`
 - [ ] Look for the 0x76 codec / test vectors in the client release; if present, start the encoder
 - [ ] Look for the PQ scheme and key registration spec
-- [ ] Update `docs/reference/status.md`, CHANGELOG, bump to 0.0.2, publish, post the launch thread
+- [ ] Fund the demo key and run `pnpm live-demo … --publish` ([launch-runbook.md](launch-runbook.md), step 3)
+- [ ] Update `docs/reference/status.md`, CHANGELOG, bump to 0.0.2, publish; the launch thread waits for the go/no-go
 
 Open questions to answer (from the design doc)
 1. Devnet-3 endpoints, and is the Gateway public adapter enabled?

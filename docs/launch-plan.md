@@ -70,18 +70,24 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 - [ ] 👤 Optional teaser post: "Devnet-3 starts tomorrow 02:00 UTC. We'll have an SDK ready for it." Link the repo
 - [ ] 👤 Deploy landing page (A5)
 
-### Dec 14 (launch day, UTC)
-| Time (UTC) | Action | Owner |
-| --- | --- | --- |
-| 02:00 | Devnet-3 starts. Collect endpoints from BNB docs | 👤 / 🤖 |
-| +0:30 | `doctor` + `codec-probe` against Devnet-3; save output | 🤖 |
-| +1:00 | Fill the profile, bridge tBNB, send the first funded 0x76 batch | 👤 funds, 🤖 code |
-| +2:00 | Publish `v0.0.2` with Devnet-3 profile; update `docs/reference/status.md` | 👤 publish, 🤖 changes |
-| +2:30 | Post the launch thread (A7) with a real Devnet-3 tx hash | 👤 |
-| +3:00 | Post on the forum (A8); share in BNB developer chats (one message each, no spam) | 👤 |
-| +4:00 → end of day | Reply to every question; fix anything broken; patch release if needed | 👤 + 🤖 |
+### Dec 13 to 15: demo first, then launch
 
-**If Devnet-3 is late or broken:** launch on BSC Testnet + the scanner + the Devnet-2 decoding story anyway. Post "Devnet-3 support lands as soon as the network is up." Don't wait silently.
+Launch is **Monday Dec 14, 6:00 PM PT** (Dec 15, 02:00 UTC; 10:00 Beijing), and only after a working demo.
+Devnet-3 opens Sunday Dec 13 at 6:00 PM PT; `pnpm live-demo` runs that night, the demo post goes out Monday
+9:00 AM PT, and the go/no-go is Monday 2:00 PM PT. No demo by then means launching Wednesday Dec 16, same time.
+Step-by-step, with the failure table: [launch-runbook.md](launch-runbook.md).
+
+| Pacific | Action | Owner |
+| --- | --- | --- |
+| Sun 6:00 PM | Devnet-3 opens. Collect endpoints; `pnpm day-one --write` | 👤 / 🤖 |
+| Sun 7:00 PM | Fund the demo key; `pnpm live-demo`, then `--publish` | 👤 funds, 🤖 |
+| Sun night | Redeploy the site with `live.json`; publish `v0.0.2` with the Devnet-3 profile | 👤 publish, 🤖 changes |
+| Mon 9:00 AM | Post the demo (draft in the demo's REPORT.md) | 👤 |
+| Mon 2:00 PM | Go / no-go | 👤 |
+| Mon 6:00 PM | Launch thread (A7), forum post (A8), one message per developer chat | 👤 |
+| Mon evening on | Reply to every question; fix anything broken; patch release if needed | 👤 + 🤖 |
+
+**If Devnet-3 is late or broken:** no demo means no launch; slide to Wednesday Dec 16 and say so in one line. The site, scanner and Devnet-2 field notes stay up meanwhile.
 
 **If `codec-probe` says format-rejected on Devnet-3:** post honestly ("Devnet-3 changed the 0x76 format; re-decoding now"), re-run the discovery script, ship the fix as `v0.0.3`. That story is content, not a failure.
 

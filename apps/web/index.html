@@ -39,10 +39,10 @@
           <button type="button" class="theme-btn" aria-pressed="false">Dark mode</button>
         </div>
         <nav class="primary-nav" aria-label="Sections">
+          <a href="#live">Live demo</a>
           <a href="#status">Status</a>
           <a href="#notes">Field notes</a>
           <a href="#packages">Packages</a>
-          <a href="#bundles">Bundles</a>
           <a href="#pq">Post-quantum</a>
           <a href="./scan/">Scanner</a>
           <a class="nav-connect" href="#start">Get started →</a>
@@ -83,6 +83,49 @@
               <div><div class="stat-k">PQ signature</div><div class="stat-v">2,420 B</div></div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section class="band" id="live" aria-labelledby="live-title" data-state="waiting">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Live demo · New L1 Devnet-3</p>
+              <h2 id="live-title">Real transactions on Devnet-3</h2>
+            </div>
+            <p class="section-note" id="live-note">
+              Devnet-3 opens Sunday, Dec 13 at 6:00 PM PT (Dec 14, 02:00 UTC). AtomicKit checks the network, then sends
+              these three from a devnet-only key. Each result appears here with its block and explorer link, failures included.
+            </p>
+          </div>
+
+          <ol class="live-grid" id="live-steps">
+            <li class="live-step" data-step="batch">
+              <div class="live-top"><span class="agent-num">Step 1</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <h3 class="live-title">One 0x76 transaction, three calls</h3>
+              <p class="live-detail">Three transfers to new addresses in one transaction. Passes only if all three addresses received the funds.</p>
+              <ul class="live-txs"></ul>
+            </li>
+            <li class="live-step" data-step="sponsored">
+              <div class="live-top"><span class="agent-num">Step 2</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <h3 class="live-title">An empty account sends; another key pays the fee</h3>
+              <p class="live-detail">A brand-new account with no funds sends a transaction. Passes only if it still holds nothing afterwards and its nonce moved.</p>
+              <ul class="live-txs"></ul>
+            </li>
+            <li class="live-step" data-step="bundle">
+              <div class="live-top"><span class="agent-num">Step 3</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <h3 class="live-title">A three-transaction bundle through the Gateway</h3>
+              <p class="live-detail">A 0x76, an EIP-1559 and another 0x76, sent together with <code>newl1_sendBundle</code>. Reports whether they landed in one block, in order.</p>
+              <ul class="live-txs"></ul>
+            </li>
+          </ol>
+
+          <div class="fleet-stats live-meta" id="live-meta" hidden></div>
+          <p class="live-foot">
+            Run it yourself: <code>pnpm live-demo --rpc &lt;url&gt; --gateway &lt;url&gt;</code>. The record is
+            <a class="code-link" href="./live.json">live.json</a>; the script is
+            <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/scripts/live-demo.mjs">scripts/live-demo.mjs</a>.
+          </p>
         </div>
       </section>
 

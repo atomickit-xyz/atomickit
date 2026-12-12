@@ -7,7 +7,25 @@ Fill every `[bracket]` on launch day from real Devnet-3 output, and delete any p
 Images to attach: `apps/web/public/social.png` (link card, also used by atomickit.xyz), `docs/media/demo.svg`
 exported as PNG or a GIF (A3), and a screenshot of the "three kinds of bundle" cards from atomickit.xyz.
 
-## Launch thread for X (A7), from @atomickit_xyz
+## Demo post for X, Monday Dec 14, 9:00 AM PT
+
+`pnpm live-demo` writes this post at the end of its `REPORT.md`
+(`docs/compat/live-demo-newl1-devnet-3-<date>/`), with the real explorer links and its X character count.
+Its shape:
+
+```text
+AtomicKit is live on BNB Chain New L1 Devnet-3:
+
+- 1 tx, 3 calls (0x76): [batch link]
+- empty account, fee paid by another key: [sponsored link]
+- 3-tx Gateway bundle, one block, in order: [bundle link]
+
+github.com/atomickit/atomickit
+```
+
+Drop a line whose step failed rather than softening it. Attach a screenshot of the site's Live demo section.
+
+## Launch thread for X (A7), from @atomickit_xyz, Monday Dec 14, 6:00 PM PT
 
 Each post is under 280 characters as written. Brackets add a little; recount after filling.
 
@@ -30,7 +48,7 @@ Native 0x76 batches: up to 64 calls, one signature, all-or-nothing by consensus.
 
 await client.sendBatch({ calls: [approve, swap] })
 
-Our first batch on Devnet-3: [explorer link to tx]
+Our first batch on Devnet-3: [batch link from the demo record]
 
 **4/8**
 "Bundle" means three different things around BNB Chain, and only one is atomic:
@@ -63,9 +81,9 @@ MIT licensed: github.com/atomickit/atomickit
 
 Issues and PRs welcome, especially scanner rules and network findings. What should we check next on Devnet-3?
 
-### Optional teaser (Dec 13)
+### Optional teaser (Sunday Dec 13)
 
-Devnet-3 for BNB Chain New L1 starts Dec 14, 02:00 UTC. We'll have an unofficial SDK ready for it on day one: 0x76 batches, Gateway bundles, post-quantum readiness. atomickit.xyz
+Devnet-3 for BNB Chain New L1 starts today at 6:00 PM PT (Dec 14, 02:00 UTC). We'll have an unofficial SDK ready for it on day one: 0x76 batches, Gateway bundles, post-quantum readiness. atomickit.xyz
 
 ## Forum post (A8), for forum.bnbchain.org
 

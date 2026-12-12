@@ -45,14 +45,132 @@ for (const bar of document.querySelectorAll<HTMLElement>("[data-filter-for]")) {
   }
 }
 
-// Top-bar countdown to Devnet-3 (Dec 14, 2026 02:00 UTC); static text stays if scripts are off.
-const countdown = document.getElementById("countdown");
+// ---------- live demo record (apps/web/public/live.json, written by `pnpm live-demo --publish`) ----------
+interface LiveTx { kind: string; hash: string; status: string; block: number | null; index: number | null; explorerUrl: string | null }
+interface LiveStep { id: string; title: string; ok: boolean; detail: string; txs: LiveTx[] }
+interface LiveRecord {
+  status: string;
+  rehearsal?: boolean;
+  network?: string;
+  chainId?: number;
+  clientVersion?: string | null;
+  sdk?: string;
+  demoAccount?: string;
+  finishedAt?: string | null;
+  steps: LiveStep[];
+  summary?: { ok: boolean; passed: number; total: number } | null;
+}
+
 const DEVNET3 = Date.UTC(2026, 11, 14, 2, 0, 0);
+let live: LiveRecord | null = null;
+
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+const short = (h: string) => `${h.slice(0, 10)}…${h.slice(-6)}`;
+const safeLink = (u: string | null) => {
+  try {
+    return u && new URL(u).protocol === "https:" ? u : null;
+  } catch {
+    return null;
+  }
+};
+
+function renderLive(r: LiveRecord) {
+  const section = document.getElementById("live");
+  if (!section || r.status !== "done" || r.rehearsal) return;
+  section.dataset.state = "done";
+  const when = r.finishedAt ? new Date(r.finishedAt).toUTCString().replace(/:\d\d GMT$/, " UTC") : "";
+  const note = document.getElementById("live-note");
+  if (note) note.textContent = `Ran ${when} with ${r.sdk ?? "the AtomicKit SDK"}: ${r.summary?.passed ?? 0} of ${r.summary?.total ?? 3} steps passed. Every hash links to the explorer.`;
+  for (const s of r.steps) {
+    const card = section.querySelector<HTMLElement>(`.live-step[data-step="${s.id}"]`);
+    if (!card) continue;
+    card.dataset.ok = String(s.ok);
+    const badge = card.querySelector(".live-badge");
+    if (badge) {
+      badge.className = `badge live-badge ${s.ok ? "badge-ok" : "badge-danger"}`;
+      badge.textContent = s.ok ? "Passed" : "Failed";
+    }
+    const detail = card.querySelector(".live-detail");
+    if (detail) detail.textContent = s.detail.charAt(0).toUpperCase() + s.detail.slice(1) + ".";
+    const list = card.querySelector(".live-txs");
+    if (!list) continue;
+    list.replaceChildren();
+    for (const t of s.txs) {
+      const li = el("li");
+      li.append(el("span", "tx-kind", t.kind));
+      const href = safeLink(t.explorerUrl);
+      if (href) {
+        const a = el("a", "code-link", short(t.hash));
+        a.href = href;
+        li.append(a);
+      } else li.append(el("span", undefined, short(t.hash)));
+      li.append(el("span", undefined, t.block !== null ? `block ${t.block} · #${t.index}` : t.status));
+      list.append(li);
+    }
+  }
+  const meta = document.getElementById("live-meta");
+  if (meta) {
+    const blocks = [...new Set(r.steps.flatMap((s) => s.txs.map((t) => t.block)).filter((b): b is number => b !== null))];
+    const tiles: [string, string][] = [
+      ["Chain ID", String(r.chainId ?? "?")],
+      ["Client", r.clientVersion ?? "unknown"],
+      ["Blocks", blocks.length ? blocks.join(", ") : "–"],
+      ["Steps passed", `${r.summary?.passed ?? 0} / ${r.summary?.total ?? 3}`],
+      ["Demo account", r.demoAccount ? short(r.demoAccount) : "–"],
+    ];
+    meta.replaceChildren(
+      ...tiles.map(([k, v]) => {
+        const d = el("div", "fleet-stat-card");
+        d.append(el("div", "stat-k", k), el("div", "stat-v", v));
+        return d;
+      }),
+    );
+    meta.hidden = false;
+  }
+  // The hero's ledger box shows the newest network evidence.
+  const title = document.getElementById("ledger-title");
+  const box = title?.closest(".ledger-box");
+  if (box && title) {
+    title.textContent = "Live demo";
+    const badge = box.querySelector(".ledger-head .badge");
+    if (badge) {
+      badge.className = `badge ${r.summary?.ok ? "badge-ok" : "badge-warn"}`;
+      badge.textContent = `Devnet-3 · ${r.summary?.passed ?? 0}/${r.summary?.total ?? 3} passed`;
+    }
+    const version = box.querySelector(".ledger-version");
+    if (version && r.clientVersion) version.textContent = r.clientVersion.split(" ")[0] ?? r.clientVersion;
+    const sub = box.querySelector(".ledger-sub");
+    if (sub) sub.textContent = `Real transactions on Devnet-3, ${when}: ${r.steps.map((s) => `${s.id} ${s.ok ? "passed" : "failed"}`).join(", ")}. Details and explorer links below.`;
+  }
+}
+
+fetch("./live.json", { cache: "no-store" })
+  .then((res) => (res.ok ? res.json() : null))
+  .then((r: LiveRecord | null) => {
+    if (r && Array.isArray(r.steps)) {
+      live = r;
+      renderLive(r);
+      tick();
+    }
+  })
+  .catch(() => {});
+
+// Top-bar status: countdown to Devnet-3, then the demo's result. Static text stays if scripts are off.
+const countdown = document.getElementById("countdown");
 function tick() {
   if (!countdown) return;
+  if (live?.status === "done" && !live.rehearsal) {
+    countdown.textContent = `Devnet-3 live demo: ${live.summary?.passed ?? 0}/${live.summary?.total ?? 3} passed`;
+    return;
+  }
   const ms = DEVNET3 - Date.now();
   if (ms <= 0) {
-    countdown.textContent = "Devnet-3 is live";
+    countdown.textContent = "Devnet-3 is live · demo running";
     return;
   }
   const h = Math.floor(ms / 3_600_000);

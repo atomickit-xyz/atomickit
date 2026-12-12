@@ -45,13 +45,15 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 12, 2026.
 Runbook: [day-one.md](day-one.md).
 
 - [x] 2.0 Day-one runner (Dec 12): `pnpm day-one --rpc … [--gateway --ws --explorer --source] --write` does 2.1 to 2.3, 2.6 and 2.8 in one run and drafts 2.7; rehearsed against Devnet-2 and a mock Devnet-3, including a full test run with the profile filled. See [day-one.md](day-one.md)
+- [x] 2.0b Live demo (Dec 12): `pnpm live-demo` sends a funded 0x76 batch, a sponsored transaction and a Gateway bundle, tracks receipts and publishes the record to the site; rehearsed on a mock node and in smoke. Schedule and go/no-go: [launch-runbook.md](launch-runbook.md)
+- [ ] 2.0c 👤 Fund the demo key on Devnet-3 (address printed by the first `pnpm live-demo` run), then I run it with `--publish`
 - [ ] 2.1 Collect chain ID, RPC, WS, explorer and Gateway URL, with sources, into [status](reference/status.md)
 - [ ] 2.2 Run `doctor` against Devnet-3 and save the output
 - [ ] 2.3 Fill the `newl1Devnet3` profile and pin its genesis hash
 - [ ] 2.6 Submit 2 unfunded signed txs to the Gateway; save the response shape as a test fixture
 - [ ] 2.7 Answer the open questions in `day-one.md`
 - [ ] 2.8 Run `codec-probe` and `pnpm compat` against Devnet-3; record every variant, including `inline-key-grant` and PQ
-- [ ] 2.9 Release `v0.0.2` (me); 👤 write and post the launch thread and forum post
+- [ ] 2.9 Release `v0.0.2` (me); 👤 post the demo Monday Dec 14 morning PT, then the launch thread and forum post at 6:00 PM PT if the go/no-go passes ([launch-runbook.md](launch-runbook.md)); otherwise Wednesday Dec 16
 - [ ] Exit check: smoke D passes against Devnet-3
 
 ## Phase 3: Weeks 1 to 2 (to about Dec 28)
