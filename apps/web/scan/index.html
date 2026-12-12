@@ -11,38 +11,37 @@
     <link rel="stylesheet" href="../src/style.css" />
   </head>
   <body>
-    <div class="strip">
-      <div class="in">
-        <div class="group">
-          <span class="live">Runs in your browser</span>
-          <span>BEP-736 draft sizes</span>
-        </div>
-        <div class="group">
-          <a href="https://github.com/atomickit/atomickit">github.com/atomickit/atomickit</a>
-          <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
-        </div>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <span class="live-indicator"><span class="dot"></span>PQ readiness scanner<span class="sep">·</span>Runs in your browser<span class="sep hide-sm">·</span><span class="hide-sm">BEP-736 draft sizes</span></span>
+        <span class="hide-sm">DOMAIN: atomickit.xyz<span class="sep">·</span><a href="https://github.com/atomickit/atomickit">github.com/atomickit/atomickit</a><span class="sep">·</span><a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a></span>
       </div>
     </div>
 
-    <header class="sitebar">
-      <div class="in">
-        <a class="brand" href="../" aria-label="AtomicKit home">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
-          <span class="name">AtomicKit</span>
-        </a>
-        <span class="tagline">Post-quantum readiness scanner</span>
-        <button type="button" class="theme" aria-pressed="false">Dark mode</button>
-        <nav class="nav" aria-label="Site">
+    <header class="masthead">
+      <div class="wrap masthead-row">
+        <div class="brand-row">
+          <a class="brand-lockup" href="../" aria-label="AtomicKit home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            <span class="brand-text">
+              <span class="wordmark">AtomicKit<span class="accent-dot">.</span></span>
+              <span class="tagline">Post-quantum readiness scanner</span>
+            </span>
+          </a>
+          <button type="button" class="theme-btn" aria-pressed="false">Dark mode</button>
+        </div>
+        <nav class="primary-nav" aria-label="Site">
           <a href="../#status">Status</a>
+          <a href="../#notes">Field notes</a>
           <a href="../#pq">Post-quantum</a>
           <a href="./" aria-current="page">Scanner</a>
-          <a class="out" href="../#start">Get started</a>
+          <a class="nav-connect" href="../#start">Get started →</a>
         </nav>
       </div>
     </header>
 
     <header class="hero">
-      <p class="eyebrow">Post-quantum readiness · Unofficial, not affiliated with BNB Chain</p>
+      <p class="kicker">Post-quantum readiness · Unofficial, not affiliated with BNB Chain</p>
       <h1>Will this contract still work when accounts move to post‑quantum keys?</h1>
       <p class="lede">
         A post-quantum signature is dozens of times longer than today's. Contracts that expect 65-byte signatures,
@@ -109,17 +108,23 @@
       <section id="results" class="results" aria-live="polite" hidden></section>
     </main>
 
-    <footer class="sitefoot">
-      <div class="in">
-        <p>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row">
+          <span class="footer-brand">
+            <svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            AtomicKit · MIT licensed
+          </span>
+          <span class="footer-links">
+            <a href="https://github.com/atomickit/atomickit">GitHub</a>
+            <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
+            <a href="../">Home</a>
+          </span>
+        </div>
+        <p class="footer-note">
           Heuristic and advisory: expect false positives. The same checks run in CI with the
           <a href="https://github.com/atomickit/atomickit/tree/main/packages/cli">AtomicKit CLI</a>
           (<code>atomickit scan ./contracts --format sarif</code>).
-        </p>
-        <p class="meta">
-          MIT licensed<br />
-          <a href="https://github.com/atomickit/atomickit">Source on GitHub</a><br />
-          <a href="https://x.com/atomickit_xyz">@atomickit_xyz on X</a>
         </p>
       </div>
     </footer>

@@ -19,176 +19,374 @@
     <link rel="stylesheet" href="./src/landing.css" />
   </head>
   <body>
-    <div class="strip">
-      <div class="in">
-        <div class="group">
-          <span class="live">AtomicKit v0.0.1: Devnet only, pre-1.0</span>
-          <span>Devnet-2 node newl1/v0.1.2</span>
-          <span>Devnet-3 starts Dec 14, 02:00 UTC</span>
-        </div>
-        <div class="group">
-          <a href="https://github.com/atomickit/atomickit">github.com/atomickit/atomickit</a>
-          <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
-        </div>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-12</span><span class="sep">·</span><span id="countdown">Devnet-3 starts Dec 14, 02:00 UTC</span></span>
+        <span class="hide-sm">DOMAIN: atomickit.xyz<span class="sep">·</span><a href="https://github.com/atomickit/atomickit">github.com/atomickit/atomickit</a><span class="sep">·</span><a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a></span>
       </div>
     </div>
 
-    <header class="sitebar">
-      <div class="in">
-        <a class="brand" href="./" aria-label="AtomicKit home">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
-          <span class="name">AtomicKit</span>
-        </a>
-        <span class="tagline">Unofficial SDK for BNB Chain New L1</span>
-        <button type="button" class="theme" aria-pressed="false">Dark mode</button>
-        <nav class="nav" aria-label="Sections">
+    <header class="masthead">
+      <div class="wrap masthead-row">
+        <div class="brand-row">
+          <a class="brand-lockup" href="./" aria-label="AtomicKit home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            <span class="brand-text">
+              <span class="wordmark">AtomicKit<span class="accent-dot">.</span></span>
+              <span class="tagline">Unofficial SDK · BNB Chain New L1 · Post-quantum ready</span>
+            </span>
+          </a>
+          <button type="button" class="theme-btn" aria-pressed="false">Dark mode</button>
+        </div>
+        <nav class="primary-nav" aria-label="Sections">
           <a href="#status">Status</a>
-          <a href="#doctor">Network check</a>
+          <a href="#notes">Field notes</a>
+          <a href="#packages">Packages</a>
           <a href="#bundles">Bundles</a>
           <a href="#pq">Post-quantum</a>
           <a href="./scan/">Scanner</a>
-          <a class="out" href="#start">Get started</a>
+          <a class="nav-connect" href="#start">Get started →</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="pitch">
-          <p class="eyebrow">Unofficial · Devnet only · Not for keys that hold real value</p>
-          <h1>Build on BNB Chain New L1 now, and know which parts are still guesses.</h1>
-          <p class="lede">
-            AtomicKit is a TypeScript SDK and CLI, with a Rust port, for New L1’s atomic <code>0x76</code> batches,
-            Gateway bundles and <strong>post-quantum keys</strong>. Anything we could not confirm is labeled, and the
-            client will not sign until it has checked the network.
-          </p>
-          <div class="actions">
-            <a class="btn dark" href="#start">Install the CLI</a>
-            <a class="btn" href="./scan/">Check a contract</a>
-            <a class="btn" href="https://github.com/atomickit/atomickit">Read the source</a>
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker">Unofficial SDK · BNB Chain New L1 · Devnet-3 ready</p>
+            <h1>Build on BNB Chain New L1 now, and know which parts are still guesses.</h1>
+            <p class="hero-lead">
+              AtomicKit pairs a TypeScript SDK and CLI with a byte-for-byte <strong>Rust port</strong> for New L1’s atomic
+              <code>0x76</code> batches, Gateway bundles and <strong>post-quantum keys</strong>. Every detail we could not
+              confirm is labeled, every claim links to the node response behind it, and the client refuses to sign
+              until it has checked the network.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#start">Install the CLI →</a>
+              <a class="btn btn-secondary" href="#notes">Read the field notes ↓</a>
+              <a class="btn btn-secondary" href="./scan/">Check a contract</a>
+            </div>
           </div>
-          <div class="command">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code id="hero-cmd">npx @atomickit/newl1-cli doctor --profile bsc-testnet</code>
-            <button type="button" class="copy" data-copy="hero-cmd">Copy</button>
-          </div>
-        </div>
 
-        <aside class="probe" aria-labelledby="probe-title">
-          <div class="probe-head">
-            <span id="probe-title">Last network check</span>
-            <span class="chip ok">Devnet-2</span>
-          </div>
-          <p class="probe-client">newl1/v0.1.2</p>
-          <p class="probe-note"><code>codec-probe</code> on December 11: we sent the node five signed transaction shapes and recorded what it said.</p>
-          <ol class="variants">
-            <li><code>root-secp256k1</code><span class="chip ok">Decoded</span></li>
-            <li><code>access-key-secp256k1</code><span class="chip ok">Decoded</span></li>
-            <li><code>self-sponsored</code><span class="chip ok">Hash confirmed</span></li>
-            <li><code>inline-key-grant</code><span class="chip muted">Not supported yet</span></li>
-            <li><code>pq-access-key</code><span class="chip accent">Signature rejected</span></li>
-          </ol>
-          <div class="meter" role="img" aria-label="3 of 7 facts about New L1 confirmed">
-            <div class="meter-label"><span>Facts confirmed</span><span>3 / 7</span></div>
-            <div class="meter-bar"><span style="--n: 3"></span></div>
-          </div>
-          <dl class="stats">
-            <div><dt>Calls per batch</dt><dd>1–64</dd></div>
-            <div><dt>Bundle size</dt><dd>≤ 32 txs</dd></div>
-            <div><dt>PQ signature</dt><dd>2,420 B</dd></div>
-          </dl>
-        </aside>
+          <aside class="ledger-box" aria-labelledby="ledger-title">
+            <div class="ledger-head"><span id="ledger-title">Last network check</span><span class="badge badge-ok">Devnet-2 · 5 probes</span></div>
+            <p class="ledger-version">newl1/v0.1.2</p>
+            <p class="ledger-sub">Latest probe, Dec 12 (day-one rehearsal): the node decodes our root, access-key and sponsored transactions. Inline key grants and the post-quantum candidate are still refused.</p>
+            <div class="progress">
+              <div class="progress-label"><span>Facts confirmed</span><span>3 / 7</span></div>
+              <div class="bar-track" role="img" aria-label="3 of 7 facts about New L1 confirmed"><div class="bar-fill" style="width: 42.857%"></div></div>
+            </div>
+            <div class="ledger-stats">
+              <div><div class="stat-k">Calls / batch</div><div class="stat-v">1–64</div></div>
+              <div><div class="stat-k">Txs / bundle</div><div class="stat-v">≤ 32</div></div>
+              <div><div class="stat-k">PQ signature</div><div class="stat-v">2,420 B</div></div>
+            </div>
+          </aside>
+        </div>
       </section>
 
-      <section class="band" aria-labelledby="why-title">
-        <div class="in">
+      <section class="band manifesto" aria-labelledby="why-title">
+        <div class="wrap manifesto-grid">
           <div>
-            <p class="eyebrow" id="why-title">Why AtomicKit</p>
-            <blockquote>
-              <p>“A devnet can reset, and a draft can change overnight. An SDK for a chain that isn’t finished should say which parts it is sure of.”</p>
-            </blockquote>
+            <p class="kicker" id="why-title">Why AtomicKit</p>
+            <blockquote class="manifesto-quote">“A devnet can reset, and a draft can change overnight. An SDK for a chain that isn’t finished should say which parts it is sure of.”</blockquote>
           </div>
-          <div class="why-body">
+          <div class="manifesto-copy">
             <p>
-              <strong>AtomicKit</strong> tracks New L1 while it is being built. We read the docs and the draft
-              proposals, then check each detail against a running node. The <code>0x76</code> wire format, for
-              example, was worked out from the errors Devnet-2 returned to our probes.
+              <strong>AtomicKit</strong> tracks New L1 while it is being built. BNB’s own docs say there is no supported
+              SDK or client codec yet, so we read the docs and the draft proposals, then check every detail against a
+              running node. The <code>0x76</code> wire format, for example, was worked out from the errors Devnet-2
+              returned to transactions signed by an empty key.
             </p>
             <p>
-              Each fact below carries a mark for how sure we are: confirmed, draft, candidate or unknown. The
-              mark changes when the network does, and the full table gives a source for every row.
+              Each fact carries a mark for how sure we are: <strong>confirmed</strong>, <strong>draft</strong>,
+              <strong>candidate</strong> or <strong>unknown</strong>. The marks change when the network does, the field
+              notes below keep the raw node responses, and on Devnet-3’s first day one command re-runs every check.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="block" id="status" aria-labelledby="status-title">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Status ledger</p>
-            <h2 id="status-title">What is known about New L1, as of December 11, 2026</h2>
+      <section class="band" id="packages" aria-labelledby="packages-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Five packages · TypeScript and Rust</p>
+              <h2 id="packages-title">Follow what each package does</h2>
+            </div>
+            <p class="section-note">Four npm packages under <code>@atomickit</code> and a Rust crate with its own <code>atomickit</code> binary. All MIT licensed, all checked on every release.</p>
           </div>
-          <p class="aside">
-            <a href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">The full table</a> has a
-            source for every row. Here is <a href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">how we worked out the 0x76 format</a>.
-          </p>
+          <div class="agents-grid">
+            <article class="agent-card" style="--c: #2f5fd0">
+              <div class="agent-top"><span class="agent-num"><span class="agent-swatch"></span>Package 01</span><span class="badge badge-ok">Works</span></div>
+              <h3 class="agent-name">Profiles</h3>
+              <p class="agent-role">@atomickit/newl1-profiles</p>
+              <p class="agent-action">Network profiles with a source and a status for every field, so the client knows what is confirmed before it signs.</p>
+            </article>
+            <article class="agent-card" style="--c: #d95d16">
+              <div class="agent-top"><span class="agent-num"><span class="agent-swatch"></span>Package 02</span><span class="badge badge-ok">Works</span></div>
+              <h3 class="agent-name">SDK</h3>
+              <p class="agent-role">@atomickit/newl1-sdk</p>
+              <p class="agent-action">0x76 batches with sponsored fees, Gateway bundles, post-quantum signers, keystores and a viem extension.</p>
+            </article>
+            <article class="agent-card" style="--c: #0f766e">
+              <div class="agent-top"><span class="agent-num"><span class="agent-swatch"></span>Package 03</span><span class="badge badge-ok">Works</span></div>
+              <h3 class="agent-name">Scanner</h3>
+              <p class="agent-role">@atomickit/newl1-scanner</p>
+              <p class="agent-action">Finds what breaks when accounts move to post-quantum keys, in Solidity, off-chain code and deployed bytecode.</p>
+            </article>
+            <article class="agent-card" style="--c: #b91c1c">
+              <div class="agent-top"><span class="agent-num"><span class="agent-swatch"></span>Package 04</span><span class="badge badge-ok">Works</span></div>
+              <h3 class="agent-name">CLI</h3>
+              <p class="agent-role">@atomickit/newl1-cli</p>
+              <p class="agent-action"><code>doctor</code>, <code>codec-probe</code>, <code>send</code>, <code>sim</code>, <code>bundle</code>, <code>scan</code>, <code>keygen</code> and five more, as <code>atomickit</code>.</p>
+            </article>
+            <article class="agent-card" style="--c: #6d3fc0">
+              <div class="agent-top"><span class="agent-num"><span class="agent-swatch"></span>Package 05</span><span class="badge badge-ok">Works</span></div>
+              <h3 class="agent-name">Rust port</h3>
+              <p class="agent-role">newl1 crate · atomickit binary</p>
+              <p class="agent-action">The SDK and CLI in Rust, with output, exit codes and keystores checked against the TypeScript CLI.</p>
+            </article>
+          </div>
+          <div class="fleet-stats">
+            <div class="fleet-stat-card"><div class="stat-k">TypeScript tests</div><div class="stat-v">74</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">Rust tests</div><div class="stat-v">36</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">CLI commands</div><div class="stat-v">12</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">Release checks</div><div class="stat-v">32</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">Probe variants</div><div class="stat-v">5</div></div>
+          </div>
         </div>
-        <table class="ledger">
-          <thead>
-            <tr><th scope="col">Fact</th><th scope="col">Mark</th><th scope="col">Evidence</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>A <code>0x76</code> batch holds 1 to 64 calls, up to 128 KiB and 16,777,216 gas</td>
-              <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-              <td>New L1 docs</td>
-            </tr>
-            <tr>
-              <td>The <code>0x76</code> wire layout and its signing hashes</td>
-              <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-              <td>Devnet-2, by probing the node</td>
-            </tr>
-            <tr>
-              <td>Sponsored transactions, where a second key pays the fee</td>
-              <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-              <td>Devnet-2</td>
-            </tr>
-            <tr>
-              <td>Gateway bundles: up to 32 transactions, kept in order, not all-or-nothing</td>
-              <td><span class="mark" data-s="draft">Draft</span></td>
-              <td>An unmerged docs change</td>
-            </tr>
-            <tr>
-              <td>Precompile addresses for post-quantum signature checks (BEP-736)</td>
-              <td><span class="mark" data-s="draft">Draft</span></td>
-              <td>Drafts disagree: 0x71/0x72 or 0x101/0x102</td>
-            </tr>
-            <tr>
-              <td>How New L1 accounts will sign with post-quantum keys</td>
-              <td><span class="mark" data-s="candidate">Candidate</span></td>
-              <td>Announced, not published; we ship a labeled guess</td>
-            </tr>
-            <tr>
-              <td>Devnet-3 chain ID, RPC and Gateway URLs</td>
-              <td><span class="mark" data-s="unknown">Unknown</span></td>
-              <td>Until Devnet-3 starts on December 14</td>
-            </tr>
-          </tbody>
-        </table>
       </section>
 
-      <section class="block split" id="doctor" aria-labelledby="doctor-title">
-        <div>
-          <p class="eyebrow">Network check</p>
-          <h2 id="doctor-title">It checks the network before it signs</h2>
-          <p>
-            An RPC URL can point somewhere unexpected. Before the client signs anything, <code>doctor</code>
-            compares the node’s chain ID, genesis hash, <code>newl1_*</code> methods and Gateway with the network
-            profile. If they don’t match, it refuses to sign.
-          </p>
-          <p class="small">The same check runs from the CLI, so you can try it before writing any code.</p>
+      <section class="band" id="status" aria-labelledby="status-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Status ledger · as of December 12, 2026</p>
+              <h2 id="status-title">What is known about New L1</h2>
+            </div>
+            <p class="section-note">
+              The <a href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">full table</a> has a
+              source for every row. Filter by how sure we are.
+            </p>
+          </div>
+          <div class="filter-bar" role="toolbar" aria-label="Filter facts" data-filter-for="ledger">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="filter-btn" data-filter="confirmed" aria-pressed="false">Confirmed (3)</button>
+            <button type="button" class="filter-btn" data-filter="draft" aria-pressed="false">Draft (2)</button>
+            <button type="button" class="filter-btn" data-filter="candidate" aria-pressed="false">Candidate (1)</button>
+            <button type="button" class="filter-btn" data-filter="unknown" aria-pressed="false">Unknown (1)</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="ledger">
+              <thead>
+                <tr><th scope="col">Fact</th><th scope="col">Mark</th><th scope="col">Evidence</th><th scope="col">Source</th></tr>
+              </thead>
+              <tbody>
+                <tr data-tag="confirmed">
+                  <td class="fact">A <code>0x76</code> batch holds 1 to 64 calls, up to 128 KiB and 16,777,216 gas</td>
+                  <td><span class="mark" data-s="confirmed">Confirmed</span></td>
+                  <td>New L1 docs</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">status.md</a></td>
+                </tr>
+                <tr data-tag="confirmed">
+                  <td class="fact">The <code>0x76</code> wire layout and its signing hashes</td>
+                  <td><span class="mark" data-s="confirmed">Confirmed</span></td>
+                  <td>Devnet-2, by probing the node</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">0x76-format.md</a></td>
+                </tr>
+                <tr data-tag="confirmed">
+                  <td class="fact">Sponsored transactions, where a second key pays the fee</td>
+                  <td><span class="mark" data-s="confirmed">Confirmed</span></td>
+                  <td>Devnet-2, both hashes</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">0x76-format.md</a></td>
+                </tr>
+                <tr data-tag="draft">
+                  <td class="fact">Gateway bundles: up to 32 transactions, kept in order, not all-or-nothing</td>
+                  <td><span class="mark" data-s="draft">Draft</span></td>
+                  <td>An unmerged docs change</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">status.md</a></td>
+                </tr>
+                <tr data-tag="draft">
+                  <td class="fact">Precompile addresses for post-quantum signature checks (BEP-736)</td>
+                  <td><span class="mark" data-s="draft">Draft</span></td>
+                  <td>Drafts disagree: 0x71/0x72 or 0x101/0x102</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/bsc-pq-accounts.md">bsc-pq-accounts.md</a></td>
+                </tr>
+                <tr data-tag="candidate">
+                  <td class="fact">How New L1 accounts will sign with post-quantum keys</td>
+                  <td><span class="mark" data-s="candidate">Candidate</span></td>
+                  <td>Announced, not published; we ship a labeled guess</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">status.md</a></td>
+                </tr>
+                <tr data-tag="unknown">
+                  <td class="fact">Devnet-3 chain ID, RPC and Gateway URLs</td>
+                  <td><span class="mark" data-s="unknown">Unknown</span></td>
+                  <td>Until Devnet-3 starts on December 14</td>
+                  <td><a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/day-one.md">day-one.md</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <pre class="code"><code><span class="k">import</span> { createNewL1Client, networks, withOverrides }
+      </section>
+
+      <section class="band" id="notes" aria-labelledby="notes-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Field notes · probe log · <a class="kicker-link" href="https://github.com/atomickit/atomickit/tree/main/docs/compat">raw reports →</a></p>
+              <h2 id="notes-title">What the network told us</h2>
+            </div>
+            <div class="filter-bar" role="toolbar" aria-label="Filter field notes" data-filter-for="notes-list">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All entries</button>
+              <button type="button" class="filter-btn" data-filter="codec" aria-pressed="false">Codec</button>
+              <button type="button" class="filter-btn" data-filter="keys" aria-pressed="false">Keys</button>
+              <button type="button" class="filter-btn" data-filter="pq" aria-pressed="false">Post-quantum</button>
+              <button type="button" class="filter-btn" data-filter="gateway" aria-pressed="false">Gateway</button>
+            </div>
+          </div>
+          <div class="pagination-bar"><span id="notes-count">Showing 7 of 7 entries</span><span>Every transaction signed by an empty key: nothing could execute</span></div>
+
+          <div class="debate-list" id="notes-list">
+            <article class="debate-entry" data-tag="gateway">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #6d3fc0"></span>day-one rehearsal</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-accent">Gateway</span>
+                <div class="meta-date">2026-12-12</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Does the public node take <code>newl1_sendBundle</code>?</h3>
+                <p class="debate-summary">We sent two 2-transaction bundles (0x76 and ordinary) straight to the node. Both came back “Method not found”: bundle submission isn’t on the public RPC, so it needs the Gateway’s own URL. On Devnet-3 the day-one runner sends the same pair to the Gateway and saves the response shape.</p>
+                <div class="tags"><span>node-rpc · 2 × 0x76 → -32601</span><span>node-rpc · 2 × EIP-1559 → -32601</span><span>Gateway URL · not published yet</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/scripts/day-one.mjs">code: scripts/day-one.mjs →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>newl1_sendBundle [{ transactions: [0x76…, 0x76…] }]
+-32601: Method not found</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="codec">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #d95d16"></span>codec-probe</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-ok">Codec</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Can we decode <code>0x76</code> without a published spec?</h3>
+                <p class="debate-summary">BNB hasn’t published the 0x76 codec, so we sent candidate encodings from a fresh key with no funds and read the decoder’s errors. A 14-field layout with a 65-byte signature came back “insufficient funds”: the node had parsed the transaction, recovered a sender and checked its balance.</p>
+                <div class="tags"><span>14 fields · chain_id … signature</span><span>v as 0/1 or 27/28 → both decode</span><span>Tempo’s 0x76 layout → unexpected list</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">notes: docs/reference/0x76-format.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>[decoded] root-secp256k1
+-32000: insufficient funds for gas * price + value: insufficient effective balance: available 0 &lt; needed 200000000000</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="codec">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #d95d16"></span>codec-probe</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-ok">Codec</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Do our sender and sponsor signing hashes match the node’s?</h3>
+                <p class="debate-summary">We signed one transaction with the same key as both sender and fee payer. A node that recovers both signers correctly notices they are the same account and says so. It did, which confirms both signing hashes without spending anything.</p>
+                <div class="tags"><span>self-sponsored → hash-confirmed</span><span>position 10 = fee payer signature</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">notes: docs/reference/0x76-format.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>[hash-confirmed] self-sponsored
+-32000: self-sponsored fee payer</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="keys">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #2f5fd0"></span>codec-probe</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-ok">Keys</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Does the node read a keychain access-key signature?</h3>
+                <p class="debate-summary">An access key signs as <code>0x04 ‖ account ‖ signature</code>. The node decoded it, looked the key up on the account and reported it inactive, which is the expected answer for a key that was never registered.</p>
+                <div class="tags"><span>keychain V2 · 0x04 prefix → decoded</span><span>0x03 prefix → invalid signature</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">notes: docs/reference/0x76-format.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>[decoded] access-key-secp256k1
+-32000: keychain key rejected: aa: signing key is not active</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="keys">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #2f5fd0"></span>codec-probe</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-warn">Keys</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Will Devnet-2 accept an inline key grant?</h3>
+                <p class="debate-summary">The node checks a grant’s chain ID and signature kind, so we learned what those fields are. But every grant we sent was refused before any signature check, whatever it contained. The grant’s signing hash can only be tested on a network that accepts them: we retest on Devnet-3.</p>
+                <div class="tags"><span>field 0 = chain ID (1105)</span><span>signature kinds 0–2 valid</span><span>verdict · not-supported</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md">notes: docs/reference/0x76-format.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>[not-supported] inline-key-grant
+-32000: invalid AA transaction: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="pq">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #0f766e"></span>codec-probe</div>
+                <div>Devnet-2 · newl1/v0.1.2</div>
+                <span class="badge badge-danger">Post-quantum</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Does the node accept our post-quantum access-key candidate?</h3>
+                <p class="debate-summary">Post-quantum signing for New L1 accounts is announced but unpublished, so the SDK ships a clearly labeled candidate: an SLH-DSA access key on your existing address. Devnet-2 parses the transaction and refuses the signature kind, as expected. Devnet-3 is where the real format should appear.</p>
+                <div class="tags"><span>SLH-DSA-SHAKE-128s · 7,856 B</span><span>verdict · signature-rejected</span><span>plan item 4.1</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md">notes: docs/reference/status.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>[signature-rejected] pq-access-key
+-32602: invalid params: decode_2718 failed: invalid NewL1 signature kind</pre></details>
+              </div>
+            </article>
+
+            <article class="debate-entry" data-tag="pq">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #0f766e"></span>doctor</div>
+                <div>BSC Testnet · chain 97</div>
+                <span class="badge badge-warn">Post-quantum</span>
+                <div class="meta-date">2026-12-11</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Are the BEP-736 precompiles live on BSC Testnet?</h3>
+                <p class="debate-summary"><code>doctor</code> signs a digest locally and asks each candidate address to verify it; only an address that answers “valid” counts. Neither address answers yet, at either draft’s location, so post-quantum smart accounts on BSC wait for activation.</p>
+                <div class="tags"><span>ml-dsa-44 · 0x71 / 0x101 → not active</span><span>slh-dsa-sha2-128s · 0x72 / 0x102 → not active</span></div>
+                <a class="code-link" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/bsc-pq-accounts.md">notes: docs/reference/bsc-pq-accounts.md →</a>
+                <details class="raw-log"><summary>▸ Inspect raw doctor output</summary><pre>[ok  ] chainId 97
+[warn] precompile ml-dsa-44         not active at 0x…0071 or 0x…0101
+[warn] precompile slh-dsa-sha2-128s not active at 0x…0072 or 0x…0102</pre></details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="doctor" aria-labelledby="doctor-title">
+        <div class="wrap two-col">
+          <div>
+            <p class="kicker">Network check</p>
+            <h2 id="doctor-title">It checks the network before it signs</h2>
+            <p class="body-copy">
+              An RPC URL can point somewhere unexpected, and a devnet can reset. Before the client signs anything,
+              <code>doctor</code> compares the node’s chain ID, genesis hash, <code>newl1_*</code> methods and Gateway with
+              the network profile. If they don’t match, it refuses to sign.
+            </p>
+            <p class="body-copy">The same check runs from the CLI, so you can try it before writing any code.</p>
+          </div>
+          <div class="code-block-wrap">
+            <pre class="code"><code><span class="k">import</span> { createNewL1Client, networks, withOverrides }
   <span class="k">from</span> <span class="s">"@atomickit/newl1-sdk"</span>;
 
 <span class="k">const</span> profile = withOverrides(networks.newl1Devnet3, overrides);
@@ -197,112 +395,135 @@
 <span class="k">await</span> client.doctor();   <span class="c">// chain ID, genesis, methods, Gateway</span>
 <span class="k">await</span> client.sendBatch({ calls: [approve, swap], gas: <span class="s">120_000n</span> });
 <span class="c">// one 0x76 transaction: both calls succeed, or neither does</span></code></pre>
-      </section>
-
-      <figure class="demo">
-        <div class="demo-head"><span>Terminal, recorded December 11</span><span>doctor, codec-probe, scan</span></div>
-        <div class="scroll" tabindex="0" role="region" aria-label="Terminal output, scrolls sideways on small screens">
-          <img id="demo" width="883" height="958" loading="lazy"
-            alt="Terminal output. atomickit doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. atomickit codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes; it rejects inline key grants and the candidate post-quantum signature, as expected. atomickit scan: two high and two medium post-quantum findings in an example contract." />
-        </div>
-      </figure>
-
-      <section class="block" id="bundles" aria-labelledby="bundles-title">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Three kinds of bundle</p>
-            <h2 id="bundles-title">It never calls a bundle atomic</h2>
           </div>
-          <p class="aside">“Bundle” means three different things around BNB Chain. Only one is all-or-nothing, and the SDK reports which guarantee you actually got.</p>
         </div>
-        <div class="kinds">
-          <article class="kind" style="--c: var(--ok)">
-            <span class="chip ok">All-or-nothing</span>
-            <h3><code>0x76</code> batch</h3>
-            <p class="scope">One account, 1 to 64 calls</p>
-            <p>Every call succeeds or none do. Consensus enforces it, so nothing can land between your calls.</p>
-          </article>
-          <article class="kind" style="--c: var(--warn)">
-            <span class="chip warn">Order only</span>
-            <h3>Gateway bundle</h3>
-            <p class="scope">Up to 32 signed transactions, any senders</p>
-            <p>The Gateway keeps them in order, but each one can still fail on its own. The SDK tracks every receipt.</p>
-          </article>
-          <article class="kind" style="--c: var(--muted)">
-            <span class="chip muted">Per operation</span>
-            <h3>ERC-4337 bundle</h3>
-            <p class="scope">BNB Smart Chain only</p>
-            <p>A bundler packs many user operations into one transaction. Each operation passes or fails by itself.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="block split" id="pq" aria-labelledby="pq-title">
-        <div>
-          <p class="eyebrow">Post-quantum readiness</p>
-          <h2 id="pq-title">It shows what breaks when accounts move to post-quantum keys</h2>
-          <p>
-            A post-quantum signature is dozens of times longer than today’s, and it can’t be recovered to an
-            address. Contracts that expect 65-byte signatures, call <code>ecrecover</code> or only trust externally
-            owned accounts stop working for those accounts.
-          </p>
-          <p>
-            <code>atomickit scan</code> finds these patterns in Solidity, off-chain code and deployed bytecode, and
-            writes SARIF for code scanning in CI. You can also <a href="./scan/">check a deployed contract in your
-            browser</a>. ML-DSA-44 and SLH-DSA signers plug into the same client.
-          </p>
-        </div>
-        <div>
-          <figure class="sizes" aria-labelledby="sizes-caption">
-            <div class="size" style="--bytes: 65"><span class="name">ECDSA, today</span><span class="n">65 B</span><span class="bar"></span></div>
-            <div class="size" style="--bytes: 2420"><span class="name">ML-DSA-44</span><span class="n">2,420 B</span><span class="bar"></span></div>
-            <div class="size" style="--bytes: 7856"><span class="name">SLH-DSA-128s</span><span class="n">7,856 B</span><span class="bar"></span></div>
-            <figcaption id="sizes-caption">Signature sizes, drawn to scale, from the BEP-736 draft.</figcaption>
+        <div class="wrap">
+          <figure class="demo">
+            <div class="demo-head"><span>Terminal · recorded 2026-12-11</span><span>doctor · codec-probe · scan</span></div>
+            <div class="scroll" tabindex="0" role="region" aria-label="Terminal output, scrolls sideways on small screens">
+              <img id="demo" width="883" height="958" loading="lazy"
+                alt="Terminal output. atomickit doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. atomickit codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes; it rejects inline key grants and the candidate post-quantum signature, as expected. atomickit scan: two high and two medium post-quantum findings in an example contract." />
+            </div>
           </figure>
-          <pre class="code"><code>npx @atomickit/newl1-cli scan ./contracts \
-  --format sarif --out pq.sarif --fail-on high</code></pre>
         </div>
       </section>
 
-      <section class="block" id="start" aria-labelledby="start-title">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Get started</p>
-            <h2 id="start-title">Three ways in</h2>
+      <section class="band" id="bundles" aria-labelledby="bundles-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Three kinds of bundle</p>
+              <h2 id="bundles-title">It never calls a bundle atomic</h2>
+            </div>
+            <p class="section-note">“Bundle” means three different things around BNB Chain. Only one is all-or-nothing, and the SDK reports which guarantee you actually got.</p>
           </div>
-          <p class="aside">
-            The <a href="https://github.com/atomickit/atomickit#readme">README</a> has a quickstart for each. The
-            <a href="https://github.com/atomickit/atomickit/blob/main/docs/development-plan.md">development plan</a>
-            lists what is built and what waits on Devnet-3.
-          </p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Mechanism</th><th scope="col">Scope</th><th scope="col">All-or-nothing</th><th scope="col">What the SDK reports</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="fact"><code>0x76</code> batch</td><td>One account, 1 to 64 calls</td><td><span class="badge badge-ok">Yes, by consensus</span></td><td><code>sendBatch</code> receipt: every call or none</td></tr>
+                <tr><td class="fact">Gateway bundle</td><td>Up to 32 signed transactions, any senders</td><td><span class="badge badge-warn">Order only</span></td><td><code>guarantee: "ordered-contiguous"</code>, plus each receipt</td></tr>
+                <tr><td class="fact">ERC-4337 bundle</td><td>BNB Smart Chain only</td><td><span class="badge badge-muted">Per operation</span></td><td>Each user operation passes or fails by itself</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <dl class="ways">
+      </section>
+
+      <section class="band" id="pq" aria-labelledby="pq-title">
+        <div class="wrap two-col">
           <div>
-            <dt>TypeScript SDK</dt>
-            <dd><div class="command"><span class="prompt" aria-hidden="true">$</span><code id="cmd-sdk">npm i @atomickit/newl1-sdk</code><button type="button" class="copy" data-copy="cmd-sdk">Copy</button></div></dd>
+            <p class="kicker">Post-quantum readiness</p>
+            <h2 id="pq-title">It shows what breaks when accounts move to post-quantum keys</h2>
+            <p class="body-copy">
+              A post-quantum signature is dozens of times longer than today’s, and it can’t be recovered to an address.
+              Contracts that expect 65-byte signatures, call <code>ecrecover</code> or only trust externally owned accounts
+              stop working for those accounts.
+            </p>
+            <p class="body-copy">
+              <code>atomickit scan</code> finds these patterns in Solidity, off-chain code and deployed bytecode, and writes
+              SARIF for code scanning in CI. You can also <a href="./scan/">check a deployed contract in your browser</a>.
+            </p>
           </div>
           <div>
-            <dt>Command-line tool</dt>
-            <dd><div class="command"><span class="prompt" aria-hidden="true">$</span><code id="cmd-cli">npx @atomickit/newl1-cli --help</code><button type="button" class="copy" data-copy="cmd-cli">Copy</button></div></dd>
+            <figure class="sizes" aria-labelledby="sizes-caption">
+              <div class="size" style="--bytes: 65"><span class="name">ECDSA, today</span><span class="n">65 B</span><span class="bar-track"><span class="bar-fill"></span></span></div>
+              <div class="size" style="--bytes: 2420"><span class="name">ML-DSA-44</span><span class="n">2,420 B</span><span class="bar-track"><span class="bar-fill"></span></span></div>
+              <div class="size" style="--bytes: 7856"><span class="name">SLH-DSA-128s</span><span class="n">7,856 B</span><span class="bar-track"><span class="bar-fill"></span></span></div>
+              <figcaption id="sizes-caption">Signature sizes, drawn to scale, from the BEP-736 draft.</figcaption>
+            </figure>
+            <div class="code-block-wrap">
+              <pre class="code"><code>npx @atomickit/newl1-cli scan ./contracts \
+  --format sarif --out pq.sarif --fail-on high</code></pre>
+            </div>
           </div>
-          <div>
-            <dt>Rust crate and CLI</dt>
-            <dd><div class="command"><span class="prompt" aria-hidden="true">$</span><code id="cmd-rust">cargo install --git https://github.com/atomickit/atomickit newl1-cli</code><button type="button" class="copy" data-copy="cmd-rust">Copy</button></div></dd>
+        </div>
+      </section>
+
+      <section class="band" id="start" aria-labelledby="start-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Get started</p>
+              <h2 id="start-title">Three ways in</h2>
+            </div>
+            <p class="section-note">
+              The <a href="https://github.com/atomickit/atomickit#readme">README</a> has a quickstart for each, and the
+              <a href="https://github.com/atomickit/atomickit/blob/main/docs/development-plan.md">development plan</a>
+              lists what is built and what waits on Devnet-3.
+            </p>
           </div>
-        </dl>
+          <div class="safety-grid">
+            <div class="safety-card"><strong>Unofficial</strong><span>Unofficial community project, not affiliated with or endorsed by BNB Chain.</span></div>
+            <div class="safety-card"><strong>Devnet only</strong><span>Pre-1.0. Do not use keys that hold real value.</span></div>
+            <div class="safety-card"><strong>Checks first</strong><span>The client refuses to sign until <code>doctor</code> has verified the network.</span></div>
+            <div class="safety-card"><strong>No funds to probe</strong><span><code>codec-probe</code> and <code>day-one</code> sign with a fresh, empty key.</span></div>
+          </div>
+          <div class="connect-grid">
+            <div class="connect-card">
+              <h3>TypeScript SDK</h3>
+              <p>Batches, bundles, post-quantum signers and a viem extension.</p>
+              <div class="code-block-wrap"><pre><code id="cmd-sdk">npm i @atomickit/newl1-sdk</code></pre><button type="button" class="copy-btn" data-copy="cmd-sdk">Copy</button></div>
+            </div>
+            <div class="connect-card">
+              <h3>Command-line tool</h3>
+              <p>Start with <code>doctor</code> on BSC Testnet: it needs no keys.</p>
+              <div class="code-block-wrap"><pre><code id="cmd-cli">npx @atomickit/newl1-cli doctor --profile bsc-testnet</code></pre><button type="button" class="copy-btn" data-copy="cmd-cli">Copy</button></div>
+            </div>
+            <div class="connect-card">
+              <h3>Rust crate and CLI</h3>
+              <p>The same commands as a single <code>atomickit</code> binary.</p>
+              <div class="code-block-wrap"><pre><code id="cmd-rust">cargo install --git https://github.com/atomickit/atomickit newl1-cli</code></pre><button type="button" class="copy-btn" data-copy="cmd-rust">Copy</button></div>
+            </div>
+          </div>
+          <div class="repo-tree">
+            <a class="repo-item" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/status.md"><span><span class="repo-path">docs/reference/status.md</span><span class="repo-desc">Confirmed versus unknown, with a source for every row</span></span><span class="badge">Doc</span></a>
+            <a class="repo-item" href="https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md"><span><span class="repo-path">docs/reference/0x76-format.md</span><span class="repo-desc">The 0x76 wire format and the node response behind each field</span></span><span class="badge">Doc</span></a>
+            <a class="repo-item" href="https://github.com/atomickit/atomickit/blob/main/docs/day-one.md"><span><span class="repo-path">docs/day-one.md</span><span class="repo-desc">The Devnet-3 day-one runbook and its open questions</span></span><span class="badge">Doc</span></a>
+            <a class="repo-item" href="https://github.com/atomickit/atomickit/tree/main/rust"><span><span class="repo-path">rust/</span><span class="repo-desc">The Rust crate and the <code>atomickit</code> binary</span></span><span class="badge">Code</span></a>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="sitefoot">
-      <div class="in">
-        <p>
-          Unofficial community project. AtomicKit is not affiliated with or endorsed by BNB Chain, and New L1 is
-          still in development: details here may change at any devnet reset.
-        </p>
-        <p class="meta">
-          MIT licensed<br />
-          <a href="https://github.com/atomickit/atomickit">Source on GitHub</a><br />
-          <a href="https://x.com/atomickit_xyz">@atomickit_xyz on X</a>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row">
+          <span class="footer-brand">
+            <svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            AtomicKit · MIT licensed
+          </span>
+          <span class="footer-links">
+            <a href="https://github.com/atomickit/atomickit">GitHub</a>
+            <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
+            <a href="./scan/">Scanner</a>
+          </span>
+        </div>
+        <p class="footer-note">
+          Unofficial community project. AtomicKit is not affiliated with or endorsed by BNB Chain, and New L1 is still
+          in development: details here may change at any devnet reset.
         </p>
       </div>
     </footer>

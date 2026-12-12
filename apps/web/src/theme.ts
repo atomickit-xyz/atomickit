@@ -14,7 +14,7 @@ function saved(): "light" | "dark" | null {
 
 function apply(theme: "light" | "dark") {
   root.dataset.theme = theme;
-  for (const b of document.querySelectorAll<HTMLButtonElement>("button.theme")) {
+  for (const b of document.querySelectorAll<HTMLButtonElement>("button.theme-btn")) {
     b.textContent = theme === "dark" ? "Light mode" : "Dark mode";
     b.setAttribute("aria-pressed", String(theme === "dark"));
   }
@@ -23,7 +23,7 @@ function apply(theme: "light" | "dark") {
 apply(saved() ?? (system.matches ? "dark" : "light"));
 system.addEventListener("change", (e) => { if (!saved()) apply(e.matches ? "dark" : "light"); });
 
-for (const b of document.querySelectorAll<HTMLButtonElement>("button.theme")) {
+for (const b of document.querySelectorAll<HTMLButtonElement>("button.theme-btn")) {
   b.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem(KEY, next); } catch { /* private mode: still switch for this visit */ }

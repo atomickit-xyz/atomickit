@@ -18,3 +18,46 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-c
     setTimeout(() => (button.textContent = "Copy"), 2000);
   });
 }
+
+// Filter pills for the status ledger and the field notes. Rows and entries carry data-tag.
+for (const bar of document.querySelectorAll<HTMLElement>("[data-filter-for]")) {
+  const target = document.getElementById(bar.dataset.filterFor ?? "");
+  if (!target) continue;
+  const items = [...target.querySelectorAll<HTMLElement>("[data-tag]")];
+  const count = target.id === "notes-list" ? document.getElementById("notes-count") : null;
+  const buttons = [...bar.querySelectorAll<HTMLButtonElement>("button[data-filter]")];
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      const f = b.dataset.filter ?? "all";
+      for (const x of buttons) {
+        const on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", String(on));
+      }
+      let shown = 0;
+      for (const it of items) {
+        const show = f === "all" || it.dataset.tag === f;
+        it.hidden = !show;
+        if (show) shown++;
+      }
+      if (count) count.textContent = `Showing ${shown} of ${items.length} entries`;
+    });
+  }
+}
+
+// Top-bar countdown to Devnet-3 (Dec 14, 2026 02:00 UTC); static text stays if scripts are off.
+const countdown = document.getElementById("countdown");
+const DEVNET3 = Date.UTC(2026, 11, 14, 2, 0, 0);
+function tick() {
+  if (!countdown) return;
+  const ms = DEVNET3 - Date.now();
+  if (ms <= 0) {
+    countdown.textContent = "Devnet-3 is live";
+    return;
+  }
+  const h = Math.floor(ms / 3_600_000);
+  const m = Math.floor((ms % 3_600_000) / 60_000);
+  countdown.textContent = `Devnet-3 in ${h >= 24 ? `${Math.floor(h / 24)}d ${h % 24}h` : `${h}h ${String(m).padStart(2, "0")}m`}`;
+}
+tick();
+setInterval(tick, 30_000);

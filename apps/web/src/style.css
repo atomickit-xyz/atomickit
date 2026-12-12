@@ -1,21 +1,21 @@
 /* Scanner page, in the shared ledger style (tokens.css). Severity colours only on findings. */
 @import "./tokens.css";
 
-.hero, main { width: min(48rem, 100% - 2.5rem); margin-inline: auto; }
+.hero, main { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
 
-.hero { padding-block: 3.25rem 2.5rem; }
+.hero { padding: 44px 0 36px; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
 
 h1 {
   margin: 0;
-  max-width: 20ch;
-  font-size: clamp(2.2rem, 5vw, 3.3rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  max-width: 22ch;
+  font-size: clamp(32px, 4.3vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
-.lede { max-width: 38rem; margin: 1.25rem 0 0; font-size: 1.06rem; color: var(--ink-2); }
+.lede { max-width: 60ch; margin: 18px 0 0; font-size: 16.5px; color: var(--ink-2); }
 
 /* ---------- the byte ruler ---------- */
 .ruler { margin: 2.5rem 0 0; display: grid; gap: 0.9rem; }
@@ -30,7 +30,7 @@ h1 {
 
 .bar .fill {
   grid-area: fill;
-  height: 1.25rem;
+  height: 9px;
   width: max(3px, calc(var(--bytes) / 7856 * 100%));
   background: var(--accent);
   transform-origin: left;
@@ -55,25 +55,23 @@ h1 {
   padding: 1.6rem clamp(1.1rem, 4vw, 2rem) 1.5rem;
 }
 
-h2 { margin: 0 0 1rem; font-size: 1.7rem; line-height: 1.15; }
+h2 { margin: 0 0 1rem; font-size: 28px; line-height: 1.2; }
 
 .modes { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
 
+.modes { border-bottom: 0; gap: 8px; }
 .modes button {
   appearance: none;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  padding: 0.4rem 0 0.6rem;
-  font: 500 0.75rem var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 5px 11px;
+  font: 11.5px var(--mono);
+  color: var(--ink-2);
   cursor: pointer;
 }
 
-.modes button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.modes button:hover { border-color: var(--ink); color: var(--ink); }
+.modes button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
 .hint { font-weight: 400; color: var(--muted); }
@@ -103,15 +101,16 @@ button.primary, button.quiet { cursor: pointer; }
 
 button.primary {
   margin-top: 1.35rem;
-  padding: 0.75rem 1.25rem;
+  padding: 10px 16px;
   background: var(--ink);
   color: var(--bg);
   border: 1px solid var(--ink);
-  font: 500 0.8rem/1 var(--mono);
+  font: 500 12.5px/1.2 var(--mono);
+  transition: background 120ms ease;
 }
 
 .actions button.primary { margin-top: 0; }
-button.primary:hover { background: var(--ink-2); }
+button.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 button.primary:disabled { opacity: 0.7; cursor: progress; }
 
 button.quiet {
