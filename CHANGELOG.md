@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.1 (unreleased, pre-Devnet-3)
+## 0.0.1 (2026-12-12)
 
 - Project name **AtomicKit** ([atomickit.xyz](https://atomickit.xyz), [@atomickit_xyz](https://x.com/atomickit_xyz)): packages are `@atomickit/newl1-*`, the command is `atomickit`, the repo is `atomickit-xyz/atomickit`, and inline scan suppressions are `atomickit-scan-ignore`. Key derivation and keystore format identifiers are unchanged.
 - `pnpm live-demo`: proves the SDK on a live network with real transactions (a 3-call 0x76 batch, a sponsored send from an empty account, a 3-tx Gateway bundle with receipt tracking); checks the network first, refuses mainnet chain IDs and Devnet-2, writes a report with a demo post draft and, with `--publish`, the website's `live.json`. `pnpm mock-node` is a local in-memory node for rehearsals.
