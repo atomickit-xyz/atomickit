@@ -4,7 +4,7 @@ TypeScript SDK for BNB Chain **New L1**: network probing, native **0x76** atomic
 
 > **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
 
-Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
+Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit-xyz/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
 
 ```bash
 npm i @atomickit/newl1-sdk
@@ -26,7 +26,7 @@ const hash = await client.sendBatch(
 | Feature | Status |
 | --- | --- |
 | `probeNetwork` / `doctor` | Works |
-| 0x76 codec (`buildBatch`, `signBatchSecp256k1`, `signBatchWithAccessKey`) | Layout confirmed on Devnet-2; see [0x76-format.md](https://github.com/atomickit/atomickit/blob/main/docs/reference/0x76-format.md) |
+| 0x76 codec (`buildBatch`, `signBatchSecp256k1`, `signBatchWithAccessKey`) | Layout confirmed on Devnet-2; see [0x76-format.md](https://github.com/atomickit-xyz/atomickit/blob/main/docs/reference/0x76-format.md) |
 | Gateway bundles (`sendBundle`, `trackBundle`) | Experimental (docs PR #983) |
 | ML-DSA-44 / SLH-DSA keys, BEP-736 encoding | Works |
 | PQ access key on an existing address (`pqAccount`) | Candidate, unverified on chain |

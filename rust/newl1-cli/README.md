@@ -6,7 +6,7 @@ The [AtomicKit](https://atomickit.xyz) command, `atomickit`, in Rust: a port of 
 cd rust && cargo build --release -p newl1-cli   # binary: target/release/atomickit
 ```
 
-Or install it with `cargo install --git https://github.com/atomickit/atomickit newl1-cli`.
+Or install it with `cargo install --git https://github.com/atomickit-xyz/atomickit newl1-cli`.
 
 Same commands, options, output and exit codes as the TypeScript CLI: `profiles`, `doctor`, `registry`,
 `send`, `sim`, `bundle`, `keys`, `keygen`, `codec-probe`, `limits`, `bundle-check`. `scan` stays in the

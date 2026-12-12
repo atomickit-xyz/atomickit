@@ -19,7 +19,7 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 
 ## 2. Positioning
 
-**Name:** AtomicKit. **Site:** [atomickit.xyz](https://atomickit.xyz). **X:** [@atomickit_xyz](https://x.com/atomickit_xyz). **Repo:** `atomickit/atomickit`.
+**Name:** AtomicKit. **Site:** [atomickit.xyz](https://atomickit.xyz). **X:** [@atomickit_xyz](https://x.com/atomickit_xyz). **Repo:** `atomickit-xyz/atomickit`.
 
 **One line:** AtomicKit is the open-source TypeScript SDK and CLI for BNB Chain New L1: atomic 0x76 batches, Gateway bundles, and post-quantum readiness, with every unconfirmed detail labeled.
 
@@ -52,13 +52,13 @@ Legend: 👤 you (accounts, posting, money, decisions) · 🤖 Claude can draft 
 | A9 | Write-up: "How we decoded New L1's 0x76 format without a spec" | 🤖 draft, 👤 publish | Week 1 | Blog / Mirror / dev.to; strongest piece of content we have |
 | A10 | Grant application | 🤖 draft, 👤 submit | Week 2 | Check current BNB Chain builder grant programs and their form first |
 | A11 | Logo / avatar (original, not BNB's) | 🤖 SVG draft, 👤 approve | Dec 13 | Simple "AtomicKit" wordmark is fine; the site uses a serif text wordmark for now |
-| A12 | Accounts: X, forum, BNB developer Discord/Telegram, npm org, GitHub org | 👤 | Dec 12 | X is `@atomickit_xyz`; use `atomickit` for npm and GitHub, and on the forum if available |
+| A12 | Accounts: X, forum, BNB developer Discord/Telegram, npm org, GitHub org | 👤 | Dec 12 | X is `@atomickit_xyz`; npm is `atomickit`, GitHub is `atomickit-xyz`; use `atomickit` on the forum if available |
 
 ## 4. Timeline
 
 ### Dec 12 (T-2): get ready
 - [x] 👤 X handle: `@atomickit_xyz`
-- [ ] 👤 GitHub org `atomickit`, forum account; join BNB developer chats (A12). npm is done: user `atomickit` owns `@atomickit`
+- [ ] 👤 Forum account (GitHub org `atomickit-xyz` is done); join BNB developer chats (A12). npm is done: user `atomickit` owns `@atomickit`
 - [ ] 👤 Bridge Devnet-2 tBNB back to BSC Testnet; keep some to bridge to Devnet-3
 - [x] 🤖 Polish README (A2), logo (A11, `apps/web/public/logo.svg`; 👤 approve), social preview image (A1, `apps/web/public/social.png`, source `docs/media/social-card.html`). Landing page (A5) and scanner restyled Dec 12
 - [x] 🤖 Release workflow + publish dry run (implementation plan 1.4, 1.5): `pnpm -r publish --dry-run` and `pnpm pack-test` pass (Dec 12)

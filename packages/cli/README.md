@@ -4,7 +4,7 @@ The `atomickit` command: probe networks, check the 0x76 codec, scan for post-qua
 
 > **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
 
-Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
+Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit-xyz/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
 
 ```bash
 npm i -g @atomickit/newl1-cli

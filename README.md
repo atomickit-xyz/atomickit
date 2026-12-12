@@ -21,7 +21,7 @@ npx @atomickit/newl1-cli scan ./contracts              # what breaks with post-q
 ```
 
 Install the SDK with `npm i @atomickit/newl1-sdk`, or the Rust CLI with
-`cargo install --git https://github.com/atomickit/atomickit newl1-cli` (binary: `atomickit`).
+`cargo install --git https://github.com/atomickit-xyz/atomickit newl1-cli` (binary: `atomickit`).
 Or check a deployed contract in your browser at [atomickit.xyz/scan](https://atomickit.xyz/scan/).
 
 ## Why

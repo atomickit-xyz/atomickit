@@ -4,7 +4,7 @@ Post-quantum readiness scanner for Solidity, off-chain code, EVM bytecode and de
 
 > **Unofficial, devnet only, pre-1.0.** Not affiliated with BNB Chain. Do not use keys that control real value.
 
-Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
+Part of [AtomicKit](https://atomickit.xyz) ([GitHub](https://github.com/atomickit-xyz/atomickit), [@atomickit_xyz](https://x.com/atomickit_xyz) on X).
 
 ```bash
 npm i @atomickit/newl1-scanner

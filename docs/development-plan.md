@@ -32,8 +32,8 @@ Devnet-3 starts **Dec 14, 2026 02:00 UTC**. Updated Dec 12, 2026.
 - [x] 1.5 Pack test: install the tarballs in an empty project (Node 20.19 and 22)
 - [x] 1.6 `scan --ignore` and inline suppressions
 - [x] 1.7 Encrypted keystore by default for `keygen --out`
-- [ ] 1.8b 👤 Create the GitHub org `atomickit` and transfer this repo to it as `atomickit/atomickit` (GitHub redirects the old URL); then I point the git remote there. The push token in `.env` needs access to the new org
-- [ ] 1.8c 👤 Point `atomickit.xyz` at GitHub Pages: at your DNS host add A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153 (optionally AAAA 2606:50c0:8000::153, 8001::153, 8002::153, 8003::153) and a CNAME for `www` to `atomickit.github.io`; after the first deploy, set the custom domain in Settings > Pages and tick "Enforce HTTPS". The site ships a `CNAME` file
+- [x] 1.8b GitHub org (Dec 12): the org is `atomickit-xyz` (`atomickit` was not used); the repo moved from `knoxpqc/newl1-sdk` to `atomickit-xyz/atomickit` (old URLs redirect), the git remote points there and the push token has admin access. All commits are authored by knoxpqc
+- [ ] 1.8c 👤 Point `atomickit.xyz` at GitHub Pages: at your DNS host add A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153 (optionally AAAA 2606:50c0:8000::153, 8001::153, 8002::153, 8003::153) and a CNAME for `www` to `atomickit-xyz.github.io`; after the first deploy, set the custom domain in Settings > Pages and tick "Enforce HTTPS". The site ships a `CNAME` file
 - [ ] 1.9 👤 Make the repo public and enable GitHub Pages (Dec 13, after my final review); then I tag `v0.0.1`, publish and deploy the site (landing page and scanner) to atomickit.xyz
 - [x] 1.10 Terminal demo (`docs/media/demo.svg`, `demo.cast`)
 - [x] 1.11 Pre-public review (Dec 12): no tokens, keys, `.env` or personal data in any commit; the only committed secrets are test fixtures; publish dry run and pack test pass. Note: commits carry the author email from `.env` (`GIT_EMAIL`), which becomes public with the repo

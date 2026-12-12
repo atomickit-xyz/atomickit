@@ -6,7 +6,7 @@ members = ["newl1", "newl1-cli"]
 edition = "2021"
 rust-version = "1.81"
 license = "MIT"
-repository = "https://github.com/atomickit/atomickit"
+repository = "https://github.com/atomickit-xyz/atomickit"
 homepage = "https://atomickit.xyz"
 authors = ["AtomicKit contributors"]
 

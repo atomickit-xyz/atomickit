@@ -12,11 +12,11 @@
   ],
   "homepage": "https://atomickit.xyz",
   "bugs": {
-    "url": "https://github.com/atomickit/atomickit/issues"
+    "url": "https://github.com/atomickit-xyz/atomickit/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/atomickit/atomickit.git",
+    "url": "git+https://github.com/atomickit-xyz/atomickit.git",
     "directory": "packages/cli"
   },
   "type": "module",

@@ -404,7 +404,7 @@ function report() {
       ...(ok("sponsored") ? [`- empty account, fee paid by another key: ${link("sponsored")}`] : []),
       `- 3-tx ${b.facts.submittedTo === "gateway" ? "Gateway " : ""}bundle${b.facts.contiguous ? ", one block, in order" : ""}: ${link("bundle")}`,
       "",
-      "github.com/atomickit/atomickit",
+      "github.com/atomickit-xyz/atomickit",
     ];
     const post = lines.join("\n");
     // X's count: every link is 23; code points outside its light ranges (like "•") count 2.

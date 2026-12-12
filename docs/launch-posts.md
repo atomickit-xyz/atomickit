@@ -20,7 +20,7 @@ AtomicKit is live on BNB Chain New L1 Devnet-3:
 - empty account, fee paid by another key: [sponsored link]
 - 3-tx Gateway bundle, one block, in order: [bundle link]
 
-github.com/atomickit/atomickit
+github.com/atomickit-xyz/atomickit
 ```
 
 Drop a line whose step failed rather than softening it. Attach a screenshot of the site's Live demo section.
@@ -77,7 +77,7 @@ Every detail we haven't confirmed is labeled: confirmed, draft, candidate or unk
 Unofficial, devnet only, pre-1.0. Don't use keys that hold real value.
 
 **8/8**
-MIT licensed: github.com/atomickit/atomickit
+MIT licensed: github.com/atomickit-xyz/atomickit
 
 Issues and PRs welcome, especially scanner rules and network findings. What should we check next on Devnet-3?
 
@@ -97,7 +97,7 @@ Hi all. We've been building AtomicKit, an **unofficial** TypeScript SDK and CLI 
 0x76 batches, Gateway bundles and post-quantum readiness. It isn't affiliated with BNB Chain. This post shares
 what we learned about the 0x76 wire format on Devnet-2, and asks the team to confirm or correct a few things.
 
-**Links:** site atomickit.xyz · source github.com/atomickit/atomickit (MIT) · npm `@atomickit/newl1-sdk`, `@atomickit/newl1-cli`
+**Links:** site atomickit.xyz · source github.com/atomickit-xyz/atomickit (MIT) · npm `@atomickit/newl1-sdk`, `@atomickit/newl1-cli`
 
 ### How we worked out the format
 
@@ -148,4 +148,4 @@ npx @atomickit/newl1-cli scan ./contracts                   # post-quantum readi
 `codec-probe` sends five signed shapes and prints what the node says about each. If you run it on Devnet-3, we'd
 love the output in an issue. Everything is pre-1.0 and devnet only: please don't use keys that hold real value.
 
-Bug reports and corrections: github.com/atomickit/atomickit/issues
+Bug reports and corrections: github.com/atomickit-xyz/atomickit/issues
