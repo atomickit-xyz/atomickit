@@ -1,14 +1,47 @@
 name: release
+# A v* tag publishes the packages to npm. Running this workflow by hand (Actions > release > Run workflow)
+# publishes nothing: it only checks that npm accepts this workflow as a trusted publisher for every package.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write # npm provenance
 
 jobs:
+  # Asks GitHub for an OIDC token and npm to exchange it for a short-lived publish token per package.
+  # 2xx = trusted; 404 = npm has no matching trusted publisher (repo, workflow file or environment differ).
+  # The exchanged token is discarded, never printed.
+  trusted-publishing-check:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - name: Exchange an OIDC token with npm for each package (no publish)
+        shell: bash
+        run: |
+          set -euo pipefail
+          id_token=$(curl -sf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=npm:registry.npmjs.org" | jq -r .value)
+          echo "::add-mask::$id_token"
+          failed=0
+          for pkg in @atomickit/newl1-profiles @atomickit/newl1-sdk @atomickit/newl1-scanner @atomickit/newl1-cli; do
+            code=$(curl -s -o "$RUNNER_TEMP/resp" -w '%{http_code}' -X POST -H "Authorization: Bearer $id_token" \
+              "https://registry.npmjs.org/-/npm/v1/oidc/token/exchange/package/${pkg/\//%2F}")
+            if [[ "$code" == 2* ]]; then
+              echo "ok    $pkg: npm trusts this workflow"
+            else
+              failed=1
+              echo "FAIL  $pkg: HTTP $code $(jq -r '.error // .message // empty' "$RUNNER_TEMP/resp" 2>/dev/null | head -c 200)"
+            fi
+            rm -f "$RUNNER_TEMP/resp"
+          done
+          exit $failed
+
   publish:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: npm
     steps:
