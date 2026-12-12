@@ -15,16 +15,33 @@ export class RpcError extends Error {
 
 let nextId = 1;
 
-/** Minimal JSON-RPC over fetch. Kept dependency-free so probing works without viem chain config. */
+const STALE_SOCKET = new Set(["ECONNRESET", "EPIPE", "UND_ERR_SOCKET"]);
+
+/** True when fetch failed because a reused keep-alive socket was already closed, before any reply. */
+function staleSocket(e: unknown): boolean {
+  const cause = (e as { cause?: { code?: string } })?.cause;
+  return e instanceof TypeError && STALE_SOCKET.has(cause?.code ?? "");
+}
+
+/**
+ * Minimal JSON-RPC over fetch. Kept dependency-free so probing works without viem chain config.
+ *
+ * Retries once if the connection was reset before any reply. Post-quantum signing is synchronous and
+ * can block the event loop past the server's keep-alive timeout; the next request then goes out on a
+ * socket the server is closing. Resending the same body is safe: a signed transaction keeps its hash.
+ */
 export async function rpcCall<T = unknown>(url: string, method: string, params: unknown[] = [], timeoutMs = 10_000): Promise<T> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
-    signal: AbortSignal.timeout(timeoutMs),
-  });
+  const body = JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params });
+  const post = () => fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body, signal: AbortSignal.timeout(timeoutMs) });
+  let res: Response;
+  try {
+    res = await post();
+  } catch (e) {
+    if (!staleSocket(e)) throw e;
+    res = await post();
+  }
   if (!res.ok) throw new RpcError(-32000 - res.status, `HTTP ${res.status} from ${url}`);
-  const body = (await res.json()) as { result?: T; error?: { code: number; message: string; data?: unknown } };
-  if (body.error) throw new RpcError(body.error.code, body.error.message, body.error.data);
-  return body.result as T;
+  const reply = (await res.json()) as { result?: T; error?: { code: number; message: string; data?: unknown } };
+  if (reply.error) throw new RpcError(reply.error.code, reply.error.message, reply.error.data);
+  return reply.result as T;
 }

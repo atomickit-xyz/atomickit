@@ -4,6 +4,7 @@
 
 - Project name **AtomicKit** ([atomickit.xyz](https://atomickit.xyz), [@atomickit_xyz](https://x.com/atomickit_xyz)): packages are `@atomickit/newl1-*`, the command is `atomickit`, the repo is `atomickit/atomickit`, and inline scan suppressions are `atomickit-scan-ignore`. Key derivation and keystore format identifiers are unchanged.
 - `pnpm live-demo`: proves the SDK on a live network with real transactions (a 3-call 0x76 batch, a sponsored send from an empty account, a 3-tx Gateway bundle with receipt tracking); checks the network first, refuses mainnet chain IDs and Devnet-2, writes a report with a demo post draft and, with `--publish`, the website's `live.json`. `pnpm mock-node` is a local in-memory node for rehearsals.
+- JSON-RPC: retry once when a reused keep-alive connection was reset before any reply. Post-quantum signing blocks the event loop for seconds, which could outlast a node's keep-alive timeout and make the next request (often the PQ probe or send) fail as "unknown". Fixes an intermittent CI failure in the codec-probe tests.
 - Website: "Live demo" section, hero card and top bar read `live.json`; a waiting state until Devnet-3 results are published.
 - `pnpm day-one`: one-command Devnet-3 day-one runner (endpoints, doctor, codec-probe, unfunded Gateway bundles, report, optional profile fill).
 - Website: landing page and scanner in a ledger style (Newsreader and IBM Plex, self-hosted; light and dark), logo and social preview image.

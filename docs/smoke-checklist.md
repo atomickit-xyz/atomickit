@@ -17,7 +17,7 @@ Open items say why. 👤 = needs you.
 
 - [x] `pnpm install --frozen-lockfile` on Node 22
 - [x] `pnpm build` has no TypeScript errors
-- [x] `pnpm test`: all 74 tests pass
+- [x] `pnpm test`: all 76 tests pass
 - [x] CI green on `main` (`test`, `rust` and `kat` jobs)
 
 ## B. CLI
