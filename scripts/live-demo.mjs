@@ -4,7 +4,7 @@
 //   pnpm live-demo --rpc <url> [--gateway <url>] [--explorer <url>] [--chain-id <n>] [--publish]
 //
 // It signs with a demo key kept in .demo/<profile>.key (gitignored, created on the first run). The
-// first run prints the key's address and exits 3: fund it from the devnet faucet, then run again.
+// first run prints the key's address and exits 3: fund it (New L1 has no faucet: bridge tBNB from BSC Testnet), then run again.
 // The client checks the network (chain ID, genesis) before it signs anything. Then, in order:
 //
 //   1. batch      one 0x76 transaction with three calls, each sending a small amount to a new address;
@@ -107,7 +107,8 @@ if (profiles) {
     }
   })();
   if (!profile) errors.push(`unknown profile ${values.profile}`);
-  else if (profile.chainId !== null && chainArg !== null && profile.chainId !== chainArg)
+  // A rehearsal runs against a mock or local node, so its --chain-id replaces the real network's pins.
+  else if (profile.chainId !== null && chainArg !== null && profile.chainId !== chainArg && !values.rehearsal)
     errors.push(`--chain-id ${chainArg} does not match the ${profile.id} profile (${profile.chainId})`);
   else if (profile.chainId === null && chainArg === null)
     errors.push(`${profile.id} has no chain ID yet: run pnpm day-one --write first, or pass --chain-id from BNB's announcement`);
@@ -134,7 +135,7 @@ const log = (s = "") => {
   transcript.push(s);
   process.stderr.write(`${s}\n`);
 };
-const chainId = profile.chainId ?? chainArg;
+const chainId = values.rehearsal && chainArg !== null ? chainArg : profile.chainId ?? chainArg;
 const rpcUrl = values.rpc;
 const gatewayUrl = values.gateway ?? profile.gatewayUrl ?? null;
 const explorer = (values.explorer ?? profile.explorerUrl ?? "").replace(/\/$/, "") || null;
@@ -215,7 +216,7 @@ function siteRecord() {
 }
 
 // ---------- 0. check the network before signing ----------
-const pinned = profiles.withOverrides(profile, { chainId, rpcUrls: [rpcUrl], ...(gatewayUrl ? { gatewayUrl } : {}), ...(explorer ? { explorerUrl: explorer } : {}) });
+const pinned = profiles.withOverrides(profile, { chainId, ...(values.rehearsal && chainId !== profile.chainId ? { genesisHash: null } : {}), rpcUrls: [rpcUrl], ...(gatewayUrl ? { gatewayUrl } : {}), ...(explorer ? { explorerUrl: explorer } : {}) });
 const client = await sdk.createNewL1Client({ profile: pinned, rpcUrl });
 let doctor;
 try {
@@ -247,7 +248,7 @@ const needed = batchGas * 4n * fees.maxFeePerGas + plainGas * fees.maxFeePerGas 
 const have = await balanceOf(demo.address);
 if (have < needed) {
   log(`\n  The demo account needs funds: it holds ${fmt(have)}, the demo needs about ${fmt(needed)} (gas at ${gasPrice} wei).`);
-  log(`  Send devnet funds from the faucet to ${demo.address}, then run the same command again.`);
+  log(`  Fund ${demo.address} (New L1 has no faucet: bridge tBNB from BSC Testnet), then run the same command again.`);
   record.fundsNeeded = { have: have.toString(), needed: needed.toString() };
   finish(3, "needs-funds");
 }
@@ -382,7 +383,7 @@ function report() {
   L.push("| | |", "| --- | --- |");
   L.push(`| Chain ID | ${record.chainId} |`, `| Client | ${record.clientVersion ?? "unknown"} |`, `| Genesis | \`${record.genesisHash ?? "unknown"}\` |`);
   L.push(`| RPC | ${record.rpc} |`, `| Gateway | ${record.gateway ?? "none"} |`, `| Explorer | ${record.explorer ?? "none"} |`, `| Demo account | \`${record.demoAccount}\` |`, "");
-  if (record.fundsNeeded) L.push(`The demo account needs funds: it holds ${fmt(BigInt(record.fundsNeeded.have))}, the demo needs about ${fmt(BigInt(record.fundsNeeded.needed))}. Fund \`${record.demoAccount}\` from the faucet and run again.`, "");
+  if (record.fundsNeeded) L.push(`The demo account needs funds: it holds ${fmt(BigInt(record.fundsNeeded.have))}, the demo needs about ${fmt(BigInt(record.fundsNeeded.needed))}. Fund \`${record.demoAccount}\` (New L1 has no faucet: bridge tBNB from BSC Testnet) and run again.`, "");
   for (const s of record.steps) {
     L.push(`## ${s.ok ? "✓" : "✗"} ${s.title}`, "", s.detail, "");
     if (s.txs.length) {

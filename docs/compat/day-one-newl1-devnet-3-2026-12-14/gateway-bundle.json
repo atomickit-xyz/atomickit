@@ -1,0 +1,96 @@
+{
+  "note": "Unfunded signed txs from a fresh key: nothing can execute. Saved to record the Gateway's response shape.",
+  "checkedAt": "2026-12-14T14:45:25.385Z",
+  "chainId": 1105,
+  "sender": "0x49d7db04a56591922B6b0160660F2EF8E50b8206",
+  "submissions": [
+    {
+      "path": "gateway",
+      "url": "https://newl1-devnet-rpc.bnbchain.org/",
+      "kind": "0x76",
+      "request": {
+        "method": "newl1_sendBundle",
+        "params": [
+          {
+            "transactions": [
+              "0x76f8738204518080830f4240831e8480830186a0d8d794000000000000000000000000000000000000dead8080c08080808080b841538b5c0d91ef5bc33339dfe2cca30fbed8cb6db8718d5c5302a5975a818fc4e6197ebedb4429a671c0271c01bc89c55d4a60622d6345727fde0bcef189ee665801",
+              "0x76f8738204518001830f4240831e8480830186a0d8d794000000000000000000000000000000000000dead8080c08080808080b841a8656028a3624f1ba97c9ad7dd31fdd9fa67905b9950a98f873f4818752ccea76189be835adeed03be9b7c6fe6175aec809a5ceb8949d00e4d2b0950da8e461301"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      }
+    },
+    {
+      "path": "gateway",
+      "url": "https://newl1-devnet-rpc.bnbchain.org/",
+      "kind": "eip1559",
+      "request": {
+        "method": "newl1_sendBundle",
+        "params": [
+          {
+            "transactions": [
+              "0x02f86a82045180830f4240831e848082520894000000000000000000000000000000000000dead8080c080a0662404c48828bb577d3a5c3ad2cab13bd61948ac56b26cc51ce94eba4eecfe47a0013fac62a8f96c5daf749efad7dc7549f4bc4a984ff2b224fe6a04eee1037c39",
+              "0x02f86a82045101830f4240831e848082520894000000000000000000000000000000000000dead8080c080a0d2eae081685cab2b80c895d8c9fe46ff3e402204e636bfb383e978b69fbf7341a05f644b5a25f2d7a1a86f6750e5dfebf4477083c0264ece331f890a7dd446971c"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      }
+    },
+    {
+      "path": "node-rpc",
+      "url": "https://newl1-devnet-rpc.bnbchain.org/",
+      "kind": "0x76",
+      "request": {
+        "method": "newl1_sendBundle",
+        "params": [
+          {
+            "transactions": [
+              "0x76f8738204518080830f4240831e8480830186a0d8d794000000000000000000000000000000000000dead8080c08080808080b841538b5c0d91ef5bc33339dfe2cca30fbed8cb6db8718d5c5302a5975a818fc4e6197ebedb4429a671c0271c01bc89c55d4a60622d6345727fde0bcef189ee665801",
+              "0x76f8738204518001830f4240831e8480830186a0d8d794000000000000000000000000000000000000dead8080c08080808080b841a8656028a3624f1ba97c9ad7dd31fdd9fa67905b9950a98f873f4818752ccea76189be835adeed03be9b7c6fe6175aec809a5ceb8949d00e4d2b0950da8e461301"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      }
+    },
+    {
+      "path": "node-rpc",
+      "url": "https://newl1-devnet-rpc.bnbchain.org/",
+      "kind": "eip1559",
+      "request": {
+        "method": "newl1_sendBundle",
+        "params": [
+          {
+            "transactions": [
+              "0x02f86a82045180830f4240831e848082520894000000000000000000000000000000000000dead8080c080a0662404c48828bb577d3a5c3ad2cab13bd61948ac56b26cc51ce94eba4eecfe47a0013fac62a8f96c5daf749efad7dc7549f4bc4a984ff2b224fe6a04eee1037c39",
+              "0x02f86a82045101830f4240831e848082520894000000000000000000000000000000000000dead8080c080a0d2eae081685cab2b80c895d8c9fe46ff3e402204e636bfb383e978b69fbf7341a05f644b5a25f2d7a1a86f6750e5dfebf4477083c0264ece331f890a7dd446971c"
+            ]
+          }
+        ]
+      },
+      "response": {
+        "error": {
+          "code": -32601,
+          "message": "Method not found"
+        }
+      }
+    }
+  ]
+}

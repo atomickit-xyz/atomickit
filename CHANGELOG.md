@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Devnet-3 profile filled from the live network (Dec 14): chain ID 1105 (unchanged from Devnet-2), RPC and WebSocket, Gateway at the RPC address, genesis `0xe7bcb9be…f5b5`. Day-one report in `docs/compat/day-one-newl1-devnet-3-2026-12-14/`: our 0x76 codec is compatible; `newl1_sendBundle` and `newl1_subscribe` answer "Method not found".
+- `pnpm live-demo`: says to bridge tBNB from BSC Testnet (New L1 has no faucet); `--rehearsal` lets `--chain-id` replace the profile's pinned chain ID and genesis, so rehearsals on the mock node keep working now that Devnet-3 is pinned.
+
 ## 0.0.1 (2026-12-12)
 
 - Project name **AtomicKit** ([atomickit.xyz](https://atomickit.xyz), [@atomickit_xyz](https://x.com/atomickit_xyz)): packages are `@atomickit/newl1-*`, the command is `atomickit`, the repo is `atomickit-xyz/atomickit`, and inline scan suppressions are `atomickit-scan-ignore`. Key derivation and keystore format identifiers are unchanged.

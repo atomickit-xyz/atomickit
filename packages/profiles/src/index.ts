@@ -67,22 +67,22 @@ export const newl1Devnet3: NetworkProfile = {
   name: "New L1 Devnet-3",
   kind: "newl1",
   deprecated: false,
-  // Not published as of Dec 11, 2026. Fill in on Dec 14 and set status to "confirmed".
-  chainId: null,
-  rpcUrls: [],
-  wsUrls: [],
+  // Filled by `pnpm day-one` on 2026-12-14 from the live network; see docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md.
+  chainId: 1105,
+  rpcUrls: ["https://newl1-devnet-rpc.bnbchain.org/"],
+  wsUrls: ["wss://newl1-devnet-rpc.bnbchain.org/ws"],
   explorerUrl: null,
-  gatewayUrl: null,
-  genesisHash: null,
+  gatewayUrl: "https://newl1-devnet-rpc.bnbchain.org/",
+  genesisHash: "0xe7bcb9be1cd9d7a99c2d8fda6b3a090219101a88572fad1d6c605b4170d6f5b5",
   nativeCurrency: TBNB,
   pqPrecompiles: null,
-  status: { chainId: "unknown", rpcUrls: "unknown", explorerUrl: "unknown", gatewayUrl: "unknown", genesisHash: "unknown" },
+  status: { chainId: "confirmed", rpcUrls: "confirmed", explorerUrl: "unknown", gatewayUrl: "confirmed", genesisHash: "confirmed" },
   notes: [
     "Starts Dec 14, 2026 02:00 UTC (Dec 13, 6:00 PM PT).",
     "No faucet: bridge tBNB from BSC Testnet.",
     "PQ signing for existing addresses is announced; scheme and encoding are unpublished.",
   ],
-  sources: ["https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance"],
+  sources: ["https://docs.bnbchain.org/newl1/get-started/network-info/", "https://www.bnbchain.org/en/blog/new-l1-devnet-3-is-coming-whats-new-and-migration-guidance"],
 };
 
 export const bscTestnet: NetworkProfile = {

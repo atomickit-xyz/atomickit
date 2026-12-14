@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "checkedAt": "2026-12-14T14:45:45.504Z",
+    "profile": "newl1-devnet-3",
+    "rpc": "https://newl1-devnet-rpc.bnbchain.org/",
+    "chainId": 1105,
+    "genesisHash": "0xe7bcb9be1cd9d7a99c2d8fda6b3a090219101a88572fad1d6c605b4170d6f5b5",
+    "clientVersion": "newl1/v0.1.3",
+    "newl1Methods": {
+      "newl1_sendBundle": false,
+      "newl1_getKey": true,
+      "newl1_subscribe": false
+    },
+    "gatewayReachable": false,
+    "codec": {
+      "root-secp256k1": "decoded",
+      "access-key-secp256k1": "decoded",
+      "self-sponsored": "hash-confirmed",
+      "inline-key-grant": "not-supported",
+      "pq-access-key": "signature-rejected"
+    },
+    "getKeyWorks": true,
+    "simWorks": true,
+    "compatible": true
+  },
+  "doctor": {
+    "profile": "newl1-devnet-3",
+    "rpcUrl": "https://newl1-devnet-rpc.bnbchain.org/",
+    "checks": [
+      {
+        "name": "chainId",
+        "status": "warn",
+        "detail": "Node reports 1105; profile has no pinned chain ID. Pin it before signing."
+      },
+      {
+        "name": "clientVersion",
+        "status": "pass",
+        "detail": "newl1/v0.1.3"
+      },
+      {
+        "name": "genesis",
+        "status": "warn",
+        "detail": "0xe7bcb9be1cd9d7a99c2d8fda6b3a090219101a88572fad1d6c605b4170d6f5b5"
+      },
+      {
+        "name": "newl1 methods",
+        "status": "pass",
+        "detail": "newl1_getKey"
+      },
+      {
+        "name": "gateway",
+        "status": "warn",
+        "detail": "https://newl1-devnet-rpc.bnbchain.org/"
+      },
+      {
+        "name": "pq signing",
+        "status": "warn",
+        "detail": "New L1 PQ format unpublished; native PQ signing disabled."
+      }
+    ],
+    "capabilities": {
+      "chainId": 1105,
+      "clientVersion": "newl1/v0.1.3",
+      "genesisHash": "0xe7bcb9be1cd9d7a99c2d8fda6b3a090219101a88572fad1d6c605b4170d6f5b5",
+      "newl1Methods": {
+        "newl1_sendBundle": false,
+        "newl1_getKey": true,
+        "newl1_subscribe": false
+      },
+      "gatewayReachable": false,
+      "pqSigning": "unknown",
+      "pqPrecompiles": {}
+    },
+    "ok": true
+  },
+  "codecProbe": [
+    {
+      "variant": "root-secp256k1",
+      "verdict": "decoded",
+      "sender": "0xa5fcc7360fF80346191BA93E860C10671Ad93400",
+      "nodeMessage": "-32000: insufficient funds for gas * price + value: insufficient effective balance: available 0 < needed 200000000000",
+      "explanation": "Node decoded the tx and checked the sender's balance."
+    },
+    {
+      "variant": "access-key-secp256k1",
+      "verdict": "decoded",
+      "sender": "0xa5fcc7360fF80346191BA93E860C10671Ad93400",
+      "nodeMessage": "-32000: keychain key rejected: aa: signing key is not active",
+      "explanation": "Node decoded the keychain signature and looked up the access key (expected: the key is not registered)."
+    },
+    {
+      "variant": "self-sponsored",
+      "verdict": "hash-confirmed",
+      "sender": "0xa5fcc7360fF80346191BA93E860C10671Ad93400",
+      "nodeMessage": "-32000: self-sponsored fee payer",
+      "explanation": "Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct."
+    },
+    {
+      "variant": "inline-key-grant",
+      "verdict": "not-supported",
+      "sender": "0xa5fcc7360fF80346191BA93E860C10671Ad93400",
+      "nodeMessage": "-32000: invalid AA transaction: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)",
+      "explanation": "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents."
+    },
+    {
+      "variant": "pq-access-key",
+      "verdict": "signature-rejected",
+      "sender": "0xa5fcc7360fF80346191BA93E860C10671Ad93400",
+      "nodeMessage": "-32602: invalid params: decode_2718 failed: invalid NewL1 signature kind",
+      "explanation": "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2)."
+    }
+  ]
+}
