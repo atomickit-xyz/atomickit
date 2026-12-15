@@ -44,6 +44,7 @@
           <a href="./status/">Status</a>
           <a href="./status/#notes">Field notes</a>
           <a href="./scan/">Scanner</a>
+          <a class="nav-token" href="./token/">${{TICKER}}</a>
           <a class="nav-connect" href="#start">Get started →</a>
         </nav>
       </div>
@@ -333,6 +334,22 @@
           </div>
         </div>
       </section>
+      <section class="band token-band" id="token" aria-labelledby="token-title">
+        <div class="wrap token-band-grid">
+          <div>
+            <p class="kicker">Token</p>
+            <h2 id="token-title">${{TICKER}}, AtomicKit’s community token</h2>
+            <p class="token-band-copy">Launched on Flap on {{LAUNCH_DATE}}. A 1% buy and 3% sell tax for 730 days: 60% shared with holders in BNB, 20% to liquidity, 10% burned and 10% to a public build fund. No team allocation. The software stays free and open source either way.</p>
+            <p class="token-band-risk">High risk: it can go to zero. Not financial advice.</p>
+          </div>
+          <div class="ca-card">
+            <p class="ca-label">Contract address</p>
+            <div class="code-block-wrap"><pre><code id="token-ca">{{CA}}</code></pre><button type="button" class="copy-btn" data-copy="token-ca">Copy</button></div>
+            <p class="ca-note">Only trust this address, this site and @atomickit_xyz. We never DM first.</p>
+            <a class="btn btn-secondary" href="./token/">Tokenomics and addresses</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -347,6 +364,7 @@
             <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
             <a href="./status/">Status</a>
             <a href="./scan/">Scanner</a>
+            <a href="./token/">${{TICKER}}</a>
           </span>
         </div>
         <p class="footer-note">

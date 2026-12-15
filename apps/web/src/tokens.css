@@ -130,6 +130,7 @@ nav.primary-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px
 nav.primary-nav a { text-decoration: none; color: var(--ink-secondary); padding: 4px 0; border-bottom: 2px solid transparent; }
 nav.primary-nav a:hover, nav.primary-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 nav.primary-nav a.nav-connect { color: var(--accent); font-weight: 600; }
+nav.primary-nav a.nav-token { font-family: var(--mono); font-weight: 600; color: var(--ink); }
 
 /* ---------- shared pieces ---------- */
 .kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 12px; }

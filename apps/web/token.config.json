@@ -1,0 +1,11 @@
+{
+  "_comment": "Fill on launch day. `vite build` refuses while any value is empty; `TOKEN_DRAFT=1` builds with visible [PLACEHOLDERS] for review only.",
+  "TICKER": "",
+  "CA": "",
+  "FLAP_URL": "",
+  "LAUNCH_DATE": "",
+  "SPLIT_VAULT": "",
+  "BUILD_MULTISIG": "",
+  "SECURITY_FUND": "",
+  "SALT_LOCK_TX": ""
+}

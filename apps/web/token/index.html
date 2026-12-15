@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${{TICKER}}: tokenomics, addresses and risks | AtomicKit</title>
+    <meta name="description" content="The ${{TICKER}} token: contract address, tax settings, where the tax goes, every address and our disclosure rules. High risk, not financial advice." />
+    <link rel="canonical" href="https://atomickit.xyz/token/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atomickit.xyz/token/" />
+    <meta property="og:title" content="${{TICKER}}: tokenomics, addresses and risks" />
+    <meta property="og:description" content="Independent TypeScript SDK and CLI, with a Rust port, for New L1: atomic 0x76 batches, Gateway bundles and post-quantum readiness. Devnet only, pre-1.0." />
+    <meta property="og:image" content="https://atomickit.xyz/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@atomickit_xyz" />
+    <meta name="twitter:image" content="https://atomickit.xyz/social.png" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="../logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../src/landing.css" />
+  </head>
+  <body data-page="token">
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-15</span><span class="sep">·</span><span id="countdown">Devnet-3 live demo: 2/3 passed</span></span>
+        <span class="hide-sm">DOMAIN: atomickit.xyz<span class="sep">·</span><a href="https://github.com/atomickit-xyz/atomickit">github.com/atomickit-xyz/atomickit</a><span class="sep">·</span><a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a></span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="wrap masthead-row">
+        <div class="brand-row">
+          <a class="brand-lockup" href="../" aria-label="AtomicKit home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            <span class="brand-text">
+              <span class="wordmark">AtomicKit<span class="accent-dot">.</span></span>
+              <span class="tagline">Independent SDK · BNB Chain New L1 · Post-quantum readiness</span>
+            </span>
+          </a>
+          <button type="button" class="theme-btn" aria-pressed="false">Dark mode</button>
+        </div>
+        <nav class="primary-nav" aria-label="Sections">
+          <a href="../#live">Live demo</a>
+          <a href="../#packages">Packages</a>
+          <a href="../status/">Status</a>
+          <a href="../status/#notes">Field notes</a>
+          <a href="../scan/">Scanner</a>
+          <a class="nav-token" href="./" aria-current="page">${{TICKER}}</a>
+          <a class="nav-connect" href="../#start">Get started →</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="band page-head token-head" aria-labelledby="page-title">
+        <div class="wrap token-head-grid">
+          <div>
+            <p class="kicker">Token · BNB Smart Chain · launched on Flap {{LAUNCH_DATE}}</p>
+            <h1 id="page-title">${{TICKER}}, AtomicKit’s community token</h1>
+            <p class="page-lede">For people who use and follow AtomicKit. The software is MIT licensed and stays free and open source whether or not the token trades.</p>
+            <nav class="page-jump" aria-label="On this page">
+              <a href="#settings">Settings</a>
+              <a href="#split">Where the tax goes</a>
+              <a href="#flap">What Flap charges</a>
+              <a href="#addresses">Addresses</a>
+              <a href="#rules">Our rules</a>
+              <a href="#open">Checked after launch</a>
+              <a href="#log">Disclosures</a>
+            </nav>
+          </div>
+          <div class="ca-card">
+            <p class="ca-label">Contract address</p>
+            <div class="code-block-wrap"><pre><code id="token-ca">{{CA}}</code></pre><button type="button" class="copy-btn" data-copy="token-ca">Copy</button></div>
+            <p class="ca-links"><a href="https://bscscan.com/token/{{CA}}">BscScan</a><a href="{{FLAP_URL}}">Flap</a></p>
+            <p class="ca-note">Only trust this address, this site and <a href="https://x.com/atomickit_xyz">@atomickit_xyz</a>. It ends in 7777. We never DM first.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band risk-band" aria-label="Risk">
+        <div class="wrap">
+          <p class="risk-text"><strong>High risk: it can go to zero.</strong> Every buy and sell is taxed, which reduces what you receive. Nothing here promises a price, payouts or outcomes, and amounts depend on trading. Not financial advice. Not affiliated with or endorsed by BNB Chain or Flap.</p>
+        </div>
+      </section>
+
+      <section class="band" id="settings" aria-labelledby="settings-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Settings</p>
+              <h2 id="settings-title">Fixed when the token launched</h2>
+            </div>
+            <p class="section-note">Each value is a parameter of the token contract. Read them on <a href="https://bscscan.com/token/{{CA}}">BscScan</a>.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">What it means</th></tr></thead>
+              <tbody>
+                <tr><td class="fact">Supply</td><td>1,000,000,000</td><td>Fixed by Flap; nobody can mint more.</td></tr>
+                <tr><td class="fact">Team or insider allocation</td><td>0%</td><td>No presale, no airdrop to insiders. Flap’s curve sells 800M to the public and puts the rest in the pool at graduation.</td></tr>
+                <tr><td class="fact">Creator first buy</td><td>None</td><td>Nothing was bought before the public could trade.</td></tr>
+                <tr><td class="fact">Buy tax</td><td>1%</td><td>The lowest rate Flap allows.</td></tr>
+                <tr><td class="fact">Sell tax</td><td>3%</td><td>A modest exit cost; it funds the split below.</td></tr>
+                <tr><td class="fact">Tax ends</td><td>After 730 days ({{TAX_END}})</td><td>After that the token trades without a tax.</td></tr>
+                <tr><td class="fact">Minimum balance to share in the tax</td><td>10,000 tokens</td><td>0.001% of supply, the lowest Flap allows.</td></tr>
+                <tr><td class="fact">Anti-farmer window</td><td>3 days after launch</td><td>Keeps launch-day bots from farming the holders’ share.</td></tr>
+                <tr><td class="fact">Commission receiver</td><td>None</td><td>No third party takes a cut of the tax.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="split" aria-labelledby="split-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Where the tax goes</p>
+              <h2 id="split-title">60% of the tax goes back to holders</h2>
+            </div>
+            <p class="section-note">Shares of the tax after Flap’s protocol fee. Holders are paid in BNB, not in the token.</p>
+          </div>
+          <div class="bk bk-plain split-bk">
+            <div class="split-bar" role="img" aria-label="Tax split: 60% shared with holders in BNB, 20% to liquidity, 10% burned, 10% to the build fund">
+              <span style="--w: 60; --c: var(--accent)"></span><span style="--w: 20; --c: var(--ok)"></span><span style="--w: 10; --c: var(--ink)"></span><span style="--w: 10; --c: var(--warn)"></span>
+            </div>
+            <ul class="split-legend">
+              <li style="--c: var(--accent)"><b>60%</b><span><strong>Shared with holders, paid in BNB.</strong> Wallets holding at least 10,000 tokens are counted.</span></li>
+              <li style="--c: var(--ok)"><b>20%</b><span><strong>Added to liquidity.</strong> The LP tokens go to the dead address, so this liquidity can’t be pulled.</span></li>
+              <li style="--c: var(--ink)"><b>10%</b><span><strong>Burned.</strong> Reduces supply.</span></li>
+              <li style="--c: var(--warn)"><b>10%</b><span><strong>Build fund, in a public SplitVault.</strong> 7 points to the build multisig (SDK work, infrastructure, audits of our own code) and 3 to a security fund (bug bounties, external audits). Paid in BNB, so there’s no team token stack.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="flap" aria-labelledby="flap-title">
+        <div class="wrap two-col">
+          <div>
+            <p class="kicker">What Flap charges</p>
+            <h2 id="flap-title">Flap’s own fees, which we don’t control</h2>
+          </div>
+          <div class="manifesto-copy">
+            <p>While the token is on Flap’s bonding curve, Flap charges a <strong>1% curve fee</strong>. The token graduates to a PancakeSwap V2 pool once 80% of the supply has sold.</p>
+            <p>On tax tokens Flap also takes a <strong>protocol rate of up to 0.3% of trade volume</strong>. Whether it comes out of the tax or is charged on top isn’t stated in Flap’s docs; see below.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="addresses" aria-labelledby="addresses-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Addresses</p>
+              <h2 id="addresses-title">Every address, so you can check it</h2>
+            </div>
+            <p class="section-note">The build fund is never a private wallet: the SplitVault’s recipients and their shares are readable on chain.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table addr-table">
+              <thead><tr><th scope="col">What</th><th scope="col">Address</th><th scope="col">Share</th></tr></thead>
+              <tbody>
+                <tr><td class="fact">Token</td><td><a class="code-link" href="https://bscscan.com/token/{{CA}}">{{CA}}</a></td><td></td></tr>
+                <tr><td class="fact">SplitVault (build fund)</td><td><a class="code-link" href="https://bscscan.com/address/{{SPLIT_VAULT}}">{{SPLIT_VAULT}}</a></td><td>10% of the tax</td></tr>
+                <tr><td class="fact">Build multisig (2-of-3)</td><td><a class="code-link" href="https://bscscan.com/address/{{BUILD_MULTISIG}}">{{BUILD_MULTISIG}}</a></td><td>70% of the build fund</td></tr>
+                <tr><td class="fact">Security fund</td><td><a class="code-link" href="https://bscscan.com/address/{{SECURITY_FUND}}">{{SECURITY_FUND}}</a></td><td>30% of the build fund</td></tr>
+                <tr><td class="fact">Address salt lock</td><td><a class="code-link" href="https://bscscan.com/tx/{{SALT_LOCK_TX}}">{{SALT_LOCK_TX}}</a></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="rules" aria-labelledby="rules-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Our rules</p>
+              <h2 id="rules-title">What we committed to before launch</h2>
+            </div>
+          </div>
+          <div class="safety-grid rules-grid">
+            <div class="safety-card"><strong>No insiders</strong><span>No team allocation, presale, insider airdrop or creator first buy.</span></div>
+            <div class="safety-card"><strong>Buys disclosed in 24 hours</strong><span>If any project wallet buys the token, we post the transaction within 24 hours.</span></div>
+            <div class="safety-card"><strong>No quiet selling</strong><span>Project wallets don’t sell while the tax runs without a public note first.</span></div>
+            <div class="safety-card"><strong>Monthly build-fund report</strong><span>What came into and went out of the build fund’s wallets, with transaction links.</span></div>
+            <div class="safety-card"><strong>Multisig, not one key</strong><span>The build fund’s wallet needs 2 of 3 signers.</span></div>
+            <div class="safety-card"><strong>No commission</strong><span>The commission receiver stays empty.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="open" aria-labelledby="open-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Checked after launch</p>
+              <h2 id="open-title">What we’ll read on chain, and mark when we have</h2>
+            </div>
+            <p class="section-note">Flap’s docs don’t settle these. Same marks as our <a href="../status/">status ledger</a>: each one turns confirmed once we’ve read it from the contracts.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">Question</th><th scope="col">Mark</th><th scope="col">Where we’ll check</th></tr></thead>
+              <tbody>
+                <tr><td class="fact">Flap’s exact protocol rate for this token, and whether it comes out of the tax</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>Flap’s protocol contract</td></tr>
+                <tr><td class="fact">Who earns nothing during the 3-day anti-farmer window</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The token’s verified source on BscScan</td></tr>
+                <tr><td class="fact">Whether the burn share burns tokens or BNB, and when</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The token’s verified source</td></tr>
+                <tr><td class="fact">That the pool’s LP tokens are at the dead address after graduation</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The PancakeSwap pool on BscScan</td></tr>
+                <tr><td class="fact">That the 730-day tax period can’t be changed</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The token’s verified source</td></tr>
+                <tr><td class="fact">The SplitVault’s recipients and shares match this page</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The SplitVault on BscScan</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="log" aria-labelledby="log-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Disclosures</p>
+              <h2 id="log-title">Project-wallet buys and build-fund reports</h2>
+            </div>
+          </div>
+          <p class="empty-log">Nothing to disclose yet. Project-wallet buys appear here within 24 hours, and build-fund reports once a month.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row">
+          <span class="footer-brand">
+            <svg class="footer-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" style="fill: var(--ink)" /><path d="M22 16h-6v32h6M42 16h6v32h-6" fill="none" stroke-width="4" style="stroke: var(--bg)" /><rect x="25" y="23" width="14" height="18" style="fill: var(--accent)" /></svg>
+            AtomicKit · MIT licensed
+          </span>
+          <span class="footer-links">
+            <a href="https://github.com/atomickit-xyz/atomickit">GitHub</a>
+            <a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a>
+            <a href="../">Home</a>
+            <a href="../scan/">Scanner</a>
+            <a href="./">${{TICKER}}</a>
+          </span>
+        </div>
+        <p class="footer-note">
+          Independent community project. AtomicKit is not affiliated with or endorsed by BNB Chain, and New L1 is still
+          in development: details here may change at any devnet reset.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="../src/theme.ts"></script>
+    <script type="module" src="../src/landing.ts"></script>
+  </body>
+</html>

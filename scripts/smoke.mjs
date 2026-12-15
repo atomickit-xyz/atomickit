@@ -159,13 +159,22 @@ check("send / sim / keys / bundle validate their arguments", () => {
   assert(cli("keys").code === 1, "keys without args");
   assert(cli("bundle").code === 1, "bundle without file");
 });
-check("website (landing, status and scanner pages) type-checks and builds", () => {
-  run("pnpm", ["web:build"]);
+check("website (landing, status, token and scanner pages) type-checks and builds", () => {
+  // The token page's values come from apps/web/token.config.json. Until launch they are empty, and a real
+  // build must refuse; smoke then checks the pages with TOKEN_DRAFT=1 placeholders.
+  const tokenCfg = JSON.parse(readFileSync(join(root, "apps/web/token.config.json"), "utf8"));
+  const filled = Object.entries(tokenCfg).every(([k, v]) => k.startsWith("_") || v);
+  if (!filled) assert(spawnSync("pnpm", ["web:build"], { cwd: root, encoding: "utf8" }).status !== 0, "the site built with an empty token.config.json");
+  run("pnpm", ["web:build"], filled ? {} : { TOKEN_DRAFT: "1" });
   const dist = join(root, "apps/web/dist");
-  for (const f of ["index.html", "status/index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
+  for (const f of ["index.html", "status/index.html", "token/index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
   const html = readFileSync(join(dist, "index.html"), "utf8");
   for (const s of ["Independent community project", "Devnet only, pre-1.0", 'href="./scan/"']) assert(html.includes(s), `landing page lost "${s}"`);
   const status = readFileSync(join(dist, "status/index.html"), "utf8");
+  const token = readFileSync(join(dist, "token/index.html"), "utf8");
+  for (const page of [html, status, token]) assert(!/\{\{[A-Z_]+\}\}/.test(page), "a {{MARKER}} was left unfilled");
+  for (const page of [html, token]) assert(/not financial advice/i.test(page) && /can go to zero/i.test(page), "token text lost its risk line");
+  assert(!/\b(dividends?|yield|passive income|guaranteed)\b/i.test(token.replace(/not guaranteed/gi, "")), "token page uses banned wording");
   for (const page of [html, status]) assert(!/Gateway bundle[^<]{0,40}atomic/i.test(page.replace("never calls a bundle atomic", "")), "a page calls a Gateway bundle atomic");
   const assets = run("ls", [join(dist, "assets")]);
   assert(/demo-[\w-]+\.svg/.test(assets), "demo recording not bundled");

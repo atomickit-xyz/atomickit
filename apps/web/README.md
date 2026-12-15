@@ -9,6 +9,10 @@ Pages to serve it on that domain (DNS setup: development plan item 1.8c).
   post-quantum section. Its New L1 facts mirror [status.md](../../docs/reference/status.md); update both
   together. The terminal demo is `docs/media/demo.svg`, bundled at build time, so `pnpm record-demo` updates
   the page too.
+- `/token/` (`token/index.html`): the token's contract address, settings, tax split, addresses, our rules, what we
+  still have to check on chain and the disclosures log. The token's values live in `token.config.json` and fill
+  every `{{NAME}}` marker on every page (nav link, home band, footer). `vite build` refuses while any value is
+  empty or malformed; `TOKEN_DRAFT=1` previews with `[NAME]` placeholders. Ship only on launch day.
 - `/scan/` (`scan/index.html`): the post-quantum readiness scanner as a static page. Paste a contract address
   (BNB Smart Chain, BSC Testnet, New L1, or any RPC that allows browser requests) or Solidity source and get
   the same findings as `atomickit scan`.
