@@ -104,6 +104,9 @@ strong { font-weight: 600; }
 .topbar-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .topbar a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
 .topbar a:hover { color: var(--ink); }
+.topbar-links { display: flex; align-items: center; }
+.topbar-links > * + * { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--rule); }
+.topbar-links a { color: var(--ink-secondary); text-decoration-color: var(--ink-muted); }
 .live-indicator { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-secondary); text-transform: uppercase; }
 .nocaps { text-transform: none; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); flex: none; }
