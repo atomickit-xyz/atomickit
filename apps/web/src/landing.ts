@@ -181,3 +181,17 @@ function tick() {
 }
 tick();
 setInterval(tick, 30_000);
+
+// ---------- story: reveal the post-quantum scene when it scrolls into view ----------
+document.documentElement.classList.add("js");
+const reveal = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in");
+      reveal.unobserve(e.target);
+    }
+  },
+  { threshold: 0.35 },
+);
+for (const scene of document.querySelectorAll(".scene-pq")) reveal.observe(scene);

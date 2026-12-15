@@ -51,41 +51,150 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="kicker">Independent SDK · BNB Chain New L1 · Built for Devnet-3</p>
-            <h1>Build on BNB Chain New L1 now, and know which parts are still guesses.</h1>
-            <p class="hero-lead">
-              AtomicKit pairs a TypeScript SDK and CLI with a byte-for-byte <strong>Rust port</strong> for New L1’s atomic
-              <code>0x76</code> batches, Gateway bundles and <strong>post-quantum keys</strong>. Every detail we could not
-              confirm is labeled, every claim links to the node response behind it, and the client refuses to sign
-              until it has checked the network.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#start">Install the CLI →</a>
-              <a class="btn btn-secondary" href="#notes">Read the field notes ↓</a>
+      <div class="story">
+      <section class="scene scene-batch" aria-labelledby="s-batch">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h1 id="s-batch">Many calls, one signature, all or nothing.</h1>
+            <p class="scene-lead">BNB Chain’s New L1 has its own transaction type, <code>0x76</code>. One transaction carries 1 to 64 calls, and the network runs them together or not at all.</p>
+            <p class="scene-lead">AtomicKit is an independent TypeScript SDK and CLI, with a Rust port, for building, signing and checking them.</p>
+            <div class="scene-actions">
+              <a class="btn btn-primary" href="#try">Try it on Devnet-3</a>
               <a class="btn btn-secondary" href="./scan/">Check a contract</a>
             </div>
+            <p class="scene-fine">Independent, devnet only, pre-1.0. Not affiliated with BNB Chain.</p>
           </div>
-
-          <aside class="ledger-box" aria-labelledby="ledger-title">
-            <div class="ledger-head"><span id="ledger-title">Last network check</span><span class="badge badge-ok">Devnet-3 · day one</span></div>
-            <p class="ledger-version">Devnet-3 node</p>
-            <p class="ledger-node">Node software <code id="ledger-client">newl1/v0.1.3</code> <span class="ledger-node-note">(BNB's client, as the node reports it)</span></p>
-            <p class="ledger-sub">Day one, Dec 14: chain ID 1105 (kept from Devnet-2) with a new genesis. The node decodes our root, access-key and sponsored transactions and confirms both signing hashes. Inline key grants and the post-quantum candidate are still refused, and <code>newl1_sendBundle</code> isn’t served yet.</p>
-            <div class="progress">
-              <div class="progress-label"><span>Facts confirmed</span><span>4 / 8</span></div>
-              <div class="bar-track" role="img" aria-label="4 of 8 facts about New L1 confirmed"><div class="bar-fill" style="width: 50%"></div></div>
+          <figure class="scene-visual" aria-label="Three calls inside one 0x76 transaction">
+            <div class="bk bk-batch">
+              <ol class="calls">
+                <li><span class="call-n">call 1</span><span class="call-what">send 0.01 tBNB</span><span class="call-to">to 0x5FbD…0aa3</span></li>
+                <li><span class="call-n">call 2</span><span class="call-what">approve</span><span class="call-to">to 0xe7f1…0512</span></li>
+                <li><span class="call-n">call 3</span><span class="call-what">deposit</span><span class="call-to">to 0x9fE4…a6e0</span></li>
+              </ol>
+              <p class="tx-foot"><span class="tx-block" aria-hidden="true"></span>type 0x76 · 3 calls · 1 signature</p>
             </div>
-            <div class="ledger-stats">
-              <div><div class="stat-k">Calls / batch</div><div class="stat-v">1–64</div></div>
-              <div><div class="stat-k">Txs / bundle</div><div class="stat-v">≤ 32</div></div>
-              <div><div class="stat-k">PQ signature</div><div class="stat-v">2,420 B</div></div>
-            </div>
-          </aside>
+            <figcaption>If any call fails, none of them take effect. Limits from the <a href="https://docs.bnbchain.org/newl1/developers/transaction-types/">New L1 docs</a>: 1–64 calls, 128 KiB.</figcaption>
+          </figure>
         </div>
       </section>
+
+      <section class="scene scene-codec" aria-labelledby="s-codec">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h2 id="s-codec">There was no SDK for it.</h2>
+            <blockquote class="docs-quote">
+              <p>“This repository does not include a supported New L1 SDK or a versioned client codec for these transaction types.”</p>
+              <footer><a href="https://docs.bnbchain.org/newl1/developers/transaction-types/">New L1 docs, Transaction types</a></footer>
+            </blockquote>
+            <p class="scene-lead">So we wrote the codec by probing a live node, and we re-run the probe after every network reset. This is what Devnet-3 answered on its first day.</p>
+          </div>
+          <figure class="scene-visual" aria-label="codec-probe results on Devnet-3, December 14">
+            <div class="bk">
+              <p class="cmd"><span class="prompt">$</span> atomickit codec-probe --profile newl1-devnet-3</p>
+              <ul class="probe">
+                <li><span>root-secp256k1</span><span class="v" data-v="ok">decoded</span></li>
+                <li><span>access-key-secp256k1</span><span class="v" data-v="ok">decoded</span></li>
+                <li><span>self-sponsored</span><span class="v" data-v="ok">hash-confirmed</span></li>
+                <li><span>inline-key-grant</span><span class="v" data-v="no">not-supported</span></li>
+                <li><span>pq-access-key</span><span class="v" data-v="bad">signature-rejected</span></li>
+              </ul>
+            </div>
+            <figcaption>Devnet-3, Dec 14. Full output in the <a href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md">day-one report</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="scene scene-check" aria-labelledby="s-check">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h2 id="s-check">It checks the network before it signs.</h2>
+            <p class="scene-lead">Devnet-3 kept Devnet-2’s chain ID. Only the genesis hash tells them apart, so the Devnet-3 profile pins it, and the client won’t sign for a node that doesn’t match.</p>
+            <dl class="genesis">
+              <div><dt>Devnet-2</dt><dd>chain 1105</dd><dd><code>0x0f4f…8a13</code></dd></div>
+              <div><dt>Devnet-3</dt><dd>chain 1105</dd><dd><code>0xe7bc…f5b5</code></dd></div>
+            </dl>
+          </div>
+          <div class="scene-visual">
+            <div class="bk bk-plain">
+      <aside class="ledger-box" aria-labelledby="ledger-title">
+        <div class="ledger-head"><span id="ledger-title">Last network check</span><span class="badge badge-ok">Devnet-3 · day one</span></div>
+        <p class="ledger-version">Devnet-3 node</p>
+        <p class="ledger-node">Node software <code id="ledger-client">newl1/v0.1.3</code> <span class="ledger-node-note">(BNB's client, as the node reports it)</span></p>
+        <p class="ledger-sub">Day one, Dec 14: chain ID 1105 (kept from Devnet-2) with a new genesis. The node decodes our root, access-key and sponsored transactions and confirms both signing hashes. Inline key grants and the post-quantum candidate are still refused, and <code>newl1_sendBundle</code> isn’t served yet.</p>
+        <div class="progress">
+          <div class="progress-label"><span>Facts confirmed</span><span>4 / 8</span></div>
+          <div class="bar-track" role="img" aria-label="4 of 8 facts about New L1 confirmed"><div class="bar-fill" style="width: 50%"></div></div>
+        </div>
+        <div class="ledger-stats">
+          <div><div class="stat-k">Calls / batch</div><div class="stat-v">1–64</div></div>
+          <div><div class="stat-k">Txs / bundle</div><div class="stat-v">≤ 32</div></div>
+          <div><div class="stat-k">PQ signature</div><div class="stat-v">2,420 B</div></div>
+        </div>
+      </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-pq" aria-labelledby="s-pq">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h2 id="s-pq">Post-quantum signatures don’t fit in 65 bytes.</h2>
+            <p class="scene-lead">Today’s signatures are 65 bytes, and many contracts check for exactly that. The post-quantum signatures in BSC’s BEP-736 draft are 2,420 and 7,856 bytes.</p>
+            <p class="scene-lead">Code that checks the length, calls <code>ecrecover</code> or only trusts plain accounts will lock those users out. The scanner finds it, in your browser or in CI.</p>
+            <div class="scene-actions"><a class="btn btn-primary" href="./scan/">Check a contract</a></div>
+          </div>
+          <figure class="scene-visual" aria-label="A 65-byte signature fits a 65-byte check; 2,420 and 7,856-byte signatures do not">
+            <div class="pq-stage">
+              <p class="cmd pq-check">require(sig.length == 65)</p>
+              <div class="bk bk-pq">
+                <div class="sig" data-k="ecdsa"><span class="sig-bar"></span><span class="sig-label">ECDSA, today <b>65 B</b></span></div>
+                <div class="sig" data-k="mldsa"><span class="sig-bar"></span><span class="sig-label">ML-DSA-44 <b>2,420 B</b></span></div>
+                <div class="sig" data-k="slh"><span class="sig-bar"></span><span class="sig-label">SLH-DSA-128s <b>7,856 B</b></span></div>
+              </div>
+            </div>
+            <figcaption>The brackets are 65 bytes wide. At this scale the larger signatures run far off the page: 37 and 121 times longer.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="scene scene-facts" aria-labelledby="s-facts">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h2 id="s-facts">Every fact says how sure we are.</h2>
+            <p class="scene-lead">Each one is confirmed, draft, candidate or unknown, and links to the node response or document behind it. Right now 4 of 8 facts about New L1 are confirmed.</p>
+            <div class="scene-actions"><a class="btn btn-secondary" href="#status">See all eight</a></div>
+          </div>
+          <div class="scene-visual">
+            <ul class="bk facts">
+              <li><span class="mark" data-s="confirmed">Confirmed</span><span>The 0x76 layout and signing hashes, re-checked on Devnet-3</span></li>
+              <li><span class="mark" data-s="draft">Draft</span><span>Post-quantum signature sizes and gas, from BEP-736</span></li>
+              <li><span class="mark" data-s="candidate">Candidate</span><span>Our post-quantum access-key format, until New L1 publishes one</span></li>
+              <li><span class="mark" data-s="unknown">Unknown</span><span>Where Devnet-3 accepts Gateway bundles</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-try" id="try" aria-labelledby="s-try">
+        <div class="wrap scene-grid">
+          <div class="scene-text">
+            <h2 id="s-try">Try it on Devnet-3.</h2>
+            <p class="scene-lead">Checking a network needs no key and no funds.</p>
+            <div class="scene-actions">
+              <a class="btn btn-primary" href="#start">Install</a>
+              <a class="btn btn-secondary" href="#notes">Read the field notes</a>
+            </div>
+          </div>
+          <div class="scene-visual">
+            <div class="bk">
+              <div class="code-block-wrap"><pre class="cmd cmd-try"><code id="cmd-try">npx @atomickit/newl1-cli doctor --profile newl1-devnet-3 --rpc https://newl1-devnet-rpc.bnbchain.org/</code></pre><button type="button" class="copy-btn" data-copy="cmd-try">Copy</button></div>
+            </div>
+            <p class="scene-fine">The npm release, 0.0.1, came out before Devnet-3, so pass the RPC URL. The repo’s profile already pins it.</p>
+          </div>
+        </div>
+      </section>
+      </div>
 
       <section class="band" id="live" aria-labelledby="live-title" data-state="waiting">
         <div class="wrap">
