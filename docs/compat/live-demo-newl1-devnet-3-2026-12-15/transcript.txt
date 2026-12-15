@@ -1,0 +1,21 @@
+AtomicKit live demo · New L1 Devnet-3 · 2026-12-15T00:55:46.345Z
+  rpc https://newl1-devnet-rpc.bnbchain.org/ · gateway https://newl1-devnet-rpc.bnbchain.org/
+  demo account 0x91c5f26650dAa54534224c92c23ab19eB8dB778C
+  doctor warn: gateway: https://newl1-devnet-rpc.bnbchain.org/
+  doctor warn: pq signing: New L1 PQ format unpublished; native PQ signing disabled.
+  network check passed: chain 1105 · newl1/v0.1.3 · genesis 0xe7bcb9be1cd9d7a99c2d8fda6b3a090219101a88572fad1d6c605b4170d6f5b5
+  balance 0.051 (needs about 0.000001249)
+
+▸ One 0x76 transaction, three calls
+  sent 0x550de6948d66238b983cdcc02cf885f5b18f0a40583fe58e35ba096f53cb188f (node's hash differs from ours: 0x6ce4cb7298f81589c0a8c58b2f9b074fcae75efb59317fc0c26d59f6f4a9735f)
+  block 393617 · status 0x1 · gas used 150000
+  ✓ all 3 calls executed in one transaction (block 393617); each new address received 0.000000001
+
+▸ An empty account sends; another key pays the fee
+  sender 0x7189dAeD02A55B6b3fd91a5834603083367A21C2 (empty) · sent 0xbef1ebe7f5dcac5335bee4dc3f353fd15b97e9fdd9f2c13a3aecf927b9a9d073
+  block 393628 · status 0x1 · sender balance 0 · sender nonce 1 · sponsor paid 0.00000015
+  ✓ an account holding nothing sent a transaction (block 393628); the demo key paid 0.00000015 in fees
+
+▸ A three-transaction bundle through the Gateway
+  ✗ newl1_sendBundle at the Gateway failed (-32601): Method not found
+

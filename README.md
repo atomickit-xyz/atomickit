@@ -111,7 +111,7 @@ The SDK never reports a Gateway bundle as atomic.
 | PQ readiness scanner | Works (heuristic, advisory); CLI and web page |
 | ML-DSA-44 / SLH-DSA keys and signatures | Works (BEP-736 sizes) |
 | Gateway `newl1_sendBundle` | Experimental (docs PR #983, unmerged). Devnet-3 answers `Method not found` (Dec 14) |
-| `0x76` codec, incl. sponsored | **Layout and signing hashes confirmed on Devnet-2 and Devnet-3** (our own codec, found by probing the node; see docs/reference/0x76-format.md). Execution not yet seen (needs funds) |
+| `0x76` codec, incl. sponsored | **Layout and signing hashes confirmed on Devnet-2 and Devnet-3** (our own codec, found by probing the node; see docs/reference/0x76-format.md). Executed on Devnet-3 (Dec 15 live demo: 3-call batch and sponsored send). The node's tx hash differs from `rawTxHash`; use the hash the node returns |
 | viem extension, nonce manager, retry, bundle tracking | Works (unit-tested with a mock node) |
 | Inline key authorization | Not supported on Devnet-2 or Devnet-3 (rejected before signature checks) |
 | New L1 native PQ signing | **Candidate** (SLH-DSA access key on your existing address); rejected by Devnet-2 and Devnet-3, as expected (`atomickit codec-probe`) |

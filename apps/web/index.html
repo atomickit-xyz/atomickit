@@ -196,7 +196,7 @@
       </section>
       </div>
 
-      <section class="band" id="live" aria-labelledby="live-title" data-state="waiting">
+      <section class="band" id="live" aria-labelledby="live-title" data-state="done">
         <div class="wrap">
           <div class="section-head">
             <div>
@@ -204,26 +204,26 @@
               <h2 id="live-title">Real transactions on Devnet-3</h2>
             </div>
             <p class="section-note" id="live-note">
-              Devnet-3 opened Dec 14. These three run from a devnet-only key once its bridged tBNB reaches Devnet-3 (the
-              bridge deposit hasn’t arrived yet). Each result appears here with its block and explorer link, failures included.
+              Ran Dec 15, 2026 with @atomickit/newl1-sdk 0.0.1: 2 of 3 steps passed. Devnet-3 has no public explorer yet, so
+              check a hash with <code>eth_getTransactionReceipt</code> at the RPC.
             </p>
           </div>
 
           <ol class="live-grid" id="live-steps">
             <li class="live-step" data-step="batch">
-              <div class="live-top"><span class="agent-num">Step 1</span><span class="badge badge-muted live-badge">Not run yet</span></div>
+              <div class="live-top"><span class="agent-num">Step 1</span><span class="badge badge-ok live-badge">Passed</span></div>
               <h3 class="live-title">One 0x76 transaction, three calls</h3>
               <p class="live-detail">Three transfers to new addresses in one transaction. Passes only if all three addresses received the funds.</p>
               <ul class="live-txs"></ul>
             </li>
             <li class="live-step" data-step="sponsored">
-              <div class="live-top"><span class="agent-num">Step 2</span><span class="badge badge-muted live-badge">Not run yet</span></div>
+              <div class="live-top"><span class="agent-num">Step 2</span><span class="badge badge-ok live-badge">Passed</span></div>
               <h3 class="live-title">An empty account sends; another key pays the fee</h3>
               <p class="live-detail">A brand-new account with no funds sends a transaction. Passes only if it still holds nothing afterwards and its nonce moved.</p>
               <ul class="live-txs"></ul>
             </li>
             <li class="live-step" data-step="bundle">
-              <div class="live-top"><span class="agent-num">Step 3</span><span class="badge badge-muted live-badge">Not run yet</span></div>
+              <div class="live-top"><span class="agent-num">Step 3</span><span class="badge badge-danger live-badge">Failed</span></div>
               <h3 class="live-title">A three-transaction bundle through the Gateway</h3>
               <p class="live-detail">A 0x76, an EIP-1559 and another 0x76, sent together with <code>newl1_sendBundle</code>. Reports whether they landed in one block, in order. On Dec 14, Devnet-3 answers <code>newl1_sendBundle</code> with “Method not found”, so this step can’t pass yet.</p>
               <ul class="live-txs"></ul>

@@ -85,7 +85,7 @@ function renderLive(r: LiveRecord) {
   section.dataset.state = "done";
   const when = r.finishedAt ? new Date(r.finishedAt).toUTCString().replace(/:\d\d GMT$/, " UTC") : "";
   const note = document.getElementById("live-note");
-  if (note) note.textContent = `Ran ${when} with ${r.sdk ?? "the AtomicKit SDK"}: ${r.summary?.passed ?? 0} of ${r.summary?.total ?? 3} steps passed. Every hash links to the explorer.`;
+  if (note) note.textContent = `Ran ${when} with ${r.sdk ?? "the AtomicKit SDK"}: ${r.summary?.passed ?? 0} of ${r.summary?.total ?? 3} steps passed. ${hasExplorer(r) ? "Every hash links to the explorer." : "Devnet-3 has no public explorer yet, so check a hash with eth_getTransactionReceipt at the RPC."}`;
   for (const s of r.steps) {
     const card = section.querySelector<HTMLElement>(`.live-step[data-step="${s.id}"]`);
     if (!card) continue;
@@ -96,7 +96,7 @@ function renderLive(r: LiveRecord) {
       badge.textContent = s.ok ? "Passed" : "Failed";
     }
     const detail = card.querySelector(".live-detail");
-    if (detail) detail.textContent = s.detail.charAt(0).toUpperCase() + s.detail.slice(1) + ".";
+    if (detail) detail.textContent = (/^[a-z][a-z0-9]*_/.test(s.detail) ? s.detail : s.detail.charAt(0).toUpperCase() + s.detail.slice(1)) + ".";
     const list = card.querySelector(".live-txs");
     if (!list) continue;
     list.replaceChildren();
@@ -147,7 +147,7 @@ function renderLive(r: LiveRecord) {
     const client = document.getElementById("ledger-client");
     if (client && r.clientVersion) client.textContent = r.clientVersion.split(" ")[0] ?? r.clientVersion;
     const sub = box.querySelector(".ledger-sub");
-    if (sub) sub.textContent = `Real transactions on Devnet-3, ${when}: ${r.steps.map((s) => `${s.id} ${s.ok ? "passed" : "failed"}`).join(", ")}. Details and explorer links below.`;
+    if (sub) sub.textContent = `Real transactions on Devnet-3, ${when}: ${r.steps.map((s) => `${s.id} ${s.ok ? "passed" : "failed"}`).join(", ")}. ${hasExplorer(r) ? "Details and explorer links below." : "Details below."}`;
   }
 }
 
@@ -195,3 +195,7 @@ const reveal = new IntersectionObserver(
   { threshold: 0.35 },
 );
 for (const scene of document.querySelectorAll(".scene-pq")) reveal.observe(scene);
+
+function hasExplorer(r: { steps?: { txs?: LiveTx[] }[] }): boolean {
+  return (r.steps ?? []).some((s) => (s.txs ?? []).some((t) => !!t.explorerUrl));
+}
