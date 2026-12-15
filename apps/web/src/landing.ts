@@ -8,6 +8,10 @@ if (import.meta.env.DEV) {
   if (demo instanceof HTMLImageElement) demo.src = demoUrl;
 }
 
+// The status ledger, field notes and reference sections moved to /status/ on Dec 15, 2026.
+// Keep old links such as atomickit.xyz/#notes working.
+const MOVED = new Set(["#status", "#notes", "#doctor", "#bundles", "#pq"]);
+if (document.body.dataset.page === "home" && MOVED.has(location.hash)) location.replace(`./status/${location.hash}`);
 
 // Copy buttons for the install commands.
 for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-copy]")) {
@@ -155,7 +159,7 @@ function renderLive(r: LiveRecord) {
   }
 }
 
-fetch("./live.json", { cache: "no-store" })
+fetch(document.body.dataset.page === "home" ? "./live.json" : "../live.json", { cache: "no-store" })
   .then((res) => (res.ok ? res.json() : null))
   .then((r: LiveRecord | null) => {
     if (r && Array.isArray(r.steps)) {
