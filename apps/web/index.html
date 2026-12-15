@@ -21,7 +21,7 @@
   <body>
     <div class="topbar">
       <div class="wrap topbar-inner">
-        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-14</span><span class="sep">·</span><span id="countdown">Devnet-3 is live</span></span>
+        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-15</span><span class="sep">·</span><span id="countdown">Devnet-3 is live</span></span>
         <span class="hide-sm">DOMAIN: atomickit.xyz<span class="sep">·</span><a href="https://github.com/atomickit-xyz/atomickit">github.com/atomickit-xyz/atomickit</a><span class="sep">·</span><a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a></span>
       </div>
     </div>
@@ -303,10 +303,10 @@
             </article>
           </div>
           <div class="fleet-stats">
-            <div class="fleet-stat-card"><div class="stat-k">TypeScript tests</div><div class="stat-v">76</div></div>
-            <div class="fleet-stat-card"><div class="stat-k">Rust tests</div><div class="stat-v">36</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">TypeScript tests</div><div class="stat-v">80</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">Rust tests</div><div class="stat-v">38</div></div>
             <div class="fleet-stat-card"><div class="stat-k">CLI commands</div><div class="stat-v">12</div></div>
-            <div class="fleet-stat-card"><div class="stat-k">Release checks</div><div class="stat-v">32</div></div>
+            <div class="fleet-stat-card"><div class="stat-k">Release checks</div><div class="stat-v">33</div></div>
             <div class="fleet-stat-card"><div class="stat-k">Probe variants</div><div class="stat-v">5</div></div>
           </div>
         </div>
@@ -316,7 +316,7 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="kicker">Status ledger · as of December 14, 2026</p>
+              <p class="kicker">Status ledger · as of December 15, 2026</p>
               <h2 id="status-title">What is known about New L1</h2>
             </div>
             <p class="section-note">
@@ -346,14 +346,14 @@
                 <tr data-tag="confirmed">
                   <td class="fact">The <code>0x76</code> wire layout and its signing hashes</td>
                   <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-                  <td>Devnet-2, by probing the node; hashes re-confirmed on Devnet-3</td>
+                  <td>Devnet-2, by probing the node; hashes re-confirmed on Devnet-3; a 3-call batch executed there on Dec 15</td>
                   <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/reference/0x76-format.md">0x76-format.md</a></td>
                 </tr>
                 <tr data-tag="confirmed">
                   <td class="fact">Sponsored transactions, where a second key pays the fee</td>
                   <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-                  <td>Devnet-2, both hashes</td>
-                  <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/reference/0x76-format.md">0x76-format.md</a></td>
+                  <td>Devnet-2, both hashes; a sponsored send from an empty account executed on Devnet-3 on Dec 15</td>
+                  <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/live-demo-newl1-devnet-3-2026-12-15/REPORT.md">live demo</a></td>
                 </tr>
                 <tr data-tag="draft">
                   <td class="fact">Gateway bundles: up to 32 transactions, kept in order, not all-or-nothing</td>
@@ -406,9 +406,27 @@
               <button type="button" class="filter-btn" data-filter="gateway" aria-pressed="false">Gateway</button>
             </div>
           </div>
-          <div class="pagination-bar"><span id="notes-count">Showing 8 of 8 entries</span><span>Every transaction signed by an empty key: nothing could execute</span></div>
+          <div class="pagination-bar"><span id="notes-count">Showing 9 of 9 entries</span><span>Probes sign with an empty key; only the live demo spends devnet funds</span></div>
 
           <div class="debate-list" id="notes-list">
+            <article class="debate-entry" data-tag="codec">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #0f766e"></span>live demo</div>
+                <div>Devnet-3 · newl1/v0.1.3</div>
+                <span class="badge badge-ok">Codec</span>
+                <div class="meta-date">2026-12-15</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Do funded <code>0x76</code> transactions execute on Devnet-3?</h3>
+                <p class="debate-summary">Yes. A 3-call batch from the funded demo key executed in block 393617, and each new address received its transfer. A sponsored send from an account holding nothing executed in block 393628, with the demo key paying the fee. One surprise: the node stores signatures with v as 27/28, while we sign with 0/1, so its transaction hash isn’t the hash of the bytes we sent. The SDK now computes the node’s hash. The bundle step failed: <code>newl1_sendBundle</code> still answers “Method not found”.</p>
+                <div class="tags"><span>batch · block 393617 · success</span><span>sponsored · block 393628 · success</span><span>tx hash · v stored as 27/28</span><span>newl1_sendBundle → -32601</span></div>
+                <a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/live-demo-newl1-devnet-3-2026-12-15/REPORT.md">report: live demo, Devnet-3 →</a>
+                <details class="raw-log"><summary>▸ Inspect raw node response</summary><pre>eth_getTransactionReceipt 0x550de6948d66238b983cdcc02cf885f5b18f0a40583fe58e35ba096f53cb188f
+status 0x1 · block 393617 · gasUsed 150000
+
+eth_getRawTransactionByHash → 0x76f8b0…e75b7b1b   (signature ends in 1b: v = 27; we sent 00)</pre></details>
+              </div>
+            </article>
             <article class="debate-entry" data-tag="codec">
               <div class="debate-meta">
                 <div class="debate-agent-line"><span class="agent-swatch" style="--c: #0f766e"></span>day one</div>
@@ -572,10 +590,10 @@
         </div>
         <div class="wrap">
           <figure class="demo">
-            <div class="demo-head"><span>Terminal · recorded 2026-12-11</span><span>doctor · codec-probe · scan</span></div>
+            <div class="demo-head"><span>Terminal · recorded 2026-12-15</span><span>doctor · codec-probe · scan</span></div>
             <div class="scroll" tabindex="0" role="region" aria-label="Terminal output, scrolls sideways on small screens">
-              <img id="demo" width="883" height="958" loading="lazy"
-                alt="Terminal output. atomickit doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. atomickit codec-probe on Devnet-2: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes; it rejects inline key grants and the candidate post-quantum signature, as expected. atomickit scan: two high and two medium post-quantum findings in an example contract." />
+              <img id="demo" src="../../docs/media/demo.svg" width="883" height="958" loading="lazy"
+                alt="Terminal output. atomickit doctor on BSC Testnet: chain ID, client and genesis pass; both post-quantum precompiles are not active yet. atomickit codec-probe on Devnet-3: the node decodes our root, access-key and sponsored transactions and confirms both signing hashes; it rejects inline key grants and the candidate post-quantum signature, as expected. atomickit scan: two high and two medium post-quantum findings in an example contract." />
             </div>
           </figure>
         </div>
@@ -645,7 +663,7 @@
             <p class="section-note">
               The <a href="https://github.com/atomickit-xyz/atomickit#readme">README</a> has a quickstart for each, and the
               <a href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/development-plan.md">development plan</a>
-              lists what is built and what waits on Devnet-3.
+              lists what is built and what waits on New L1 publishing its formats.
             </p>
           </div>
           <div class="safety-grid">

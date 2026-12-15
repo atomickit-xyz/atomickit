@@ -27,10 +27,10 @@
   <text x="16" y="435" fill="#c9d1d9">  Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct.</text>
   <text x="16" y="452" fill="#c9d1d9">  node said: -32000: self-sponsored fee payer</text>
   <text x="16" y="469" fill="#c9d1d9">[not-supported] inline-key-grant</text>
-  <text x="16" y="486" fill="#c9d1d9">  Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this,…</text>
+  <text x="16" y="486" fill="#c9d1d9">  Node rejects this transaction shape before checking signatures. Devnet-2 and Devnet-3 refuse every inline key…</text>
   <text x="16" y="503" fill="#c9d1d9">  node said: -32000: invalid AA transaction: AA shape is not executable (self-sponsorship, invalid inline autho…</text>
   <text x="16" y="520" fill="#e3b341">[signature-rejected] pq-access-key</text>
-  <text x="16" y="537" fill="#c9d1d9">  Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).</text>
+  <text x="16" y="537" fill="#c9d1d9">  Node parsed the tx but does not accept this signature encoding (expected while New L1's post-quantum format i…</text>
   <text x="16" y="554" fill="#c9d1d9">  node said: -32602: invalid params: decode_2718 failed: invalid NewL1 signature kind</text>
   <text x="16" y="571" fill="#c9d1d9"></text>
   <text x="16" y="588" fill="#7ee787">$ atomickit scan examples --fail-on high</text>

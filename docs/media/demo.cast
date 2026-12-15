@@ -1,4 +1,4 @@
-{"version":2,"width":112,"height":36,"timestamp":1797028790,"title":"atomickit demo"}
+{"version":2,"width":112,"height":36,"timestamp":1797318578,"title":"atomickit demo"}
 [0.9,"o","\u001b[32m$\u001b[0m "]
 [0.935,"o","a"]
 [0.97,"o","t"]
@@ -131,10 +131,10 @@
 [7.37,"o","  Node recovered the same address from the account hash and the sponsor hash: both signing hashes are correct.\r\n"]
 [7.4,"o","  node said: -32000: self-sponsored fee payer\r\n"]
 [7.43,"o","[not-supported] inline-key-grant\r\n"]
-[7.46,"o","  Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this,…\r\n"]
+[7.46,"o","  Node rejects this transaction shape before checking signatures. Devnet-2 and Devnet-3 refuse every inline key…\r\n"]
 [7.49,"o","  node said: -32000: invalid AA transaction: AA shape is not executable (self-sponsorship, invalid inline autho…\r\n"]
 [7.52,"o","[signature-rejected] pq-access-key\r\n"]
-[7.55,"o","  Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).\r\n"]
+[7.55,"o","  Node parsed the tx but does not accept this signature encoding (expected while New L1's post-quantum format i…\r\n"]
 [7.58,"o","  node said: -32602: invalid params: decode_2718 failed: invalid NewL1 signature kind\r\n"]
 [8.78,"o","\r\n"]
 [9.18,"o","\u001b[32m$\u001b[0m "]
