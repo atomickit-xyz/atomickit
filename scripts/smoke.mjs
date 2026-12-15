@@ -160,11 +160,11 @@ check("send / sim / keys / bundle validate their arguments", () => {
   assert(cli("bundle").code === 1, "bundle without file");
 });
 check("website (landing, status, token and scanner pages) type-checks and builds", () => {
-  // The token page's values come from apps/web/token.config.json. Until launch they are empty, and a real
-  // build must refuse; smoke then checks the pages with TOKEN_DRAFT=1 placeholders.
+  // The token page's values come from apps/web/token.config.json. A real build needs TICKER and CA; until
+  // they are filled it must refuse, and smoke checks the pages with TOKEN_DRAFT=1 placeholders.
   const tokenCfg = JSON.parse(readFileSync(join(root, "apps/web/token.config.json"), "utf8"));
-  const filled = Object.entries(tokenCfg).every(([k, v]) => k.startsWith("_") || v);
-  if (!filled) assert(spawnSync("pnpm", ["web:build"], { cwd: root, encoding: "utf8" }).status !== 0, "the site built with an empty token.config.json");
+  const filled = Boolean(tokenCfg.TICKER && tokenCfg.CA);
+  if (!filled) assert(spawnSync("pnpm", ["web:build"], { cwd: root, encoding: "utf8" }).status !== 0, "the site built without TICKER and CA");
   run("pnpm", ["web:build"], filled ? {} : { TOKEN_DRAFT: "1" });
   const dist = join(root, "apps/web/dist");
   for (const f of ["index.html", "status/index.html", "token/index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
@@ -173,6 +173,7 @@ check("website (landing, status, token and scanner pages) type-checks and builds
   const status = readFileSync(join(dist, "status/index.html"), "utf8");
   const token = readFileSync(join(dist, "token/index.html"), "utf8");
   for (const page of [html, status, token]) assert(!/\{\{[A-Z_]+\}\}/.test(page), "a {{MARKER}} was left unfilled");
+  if (filled) for (const page of [html, status, token]) assert(!/\[[A-Z_]{3,}\]|<!--(if:|else|end)/.test(page), "a [PLACEHOLDER] or if-block reached a real build");
   for (const page of [html, token]) assert(/not financial advice/i.test(page) && /can go to zero/i.test(page), "token text lost its risk line");
   assert(!/\b(dividends?|yield|passive income|guaranteed)\b/i.test(token.replace(/not guaranteed/gi, "")), "token page uses banned wording");
   for (const page of [html, status]) assert(!/Gateway bundle[^<]{0,40}atomic/i.test(page.replace("never calls a bundle atomic", "")), "a page calls a Gateway bundle atomic");

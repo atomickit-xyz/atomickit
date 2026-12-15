@@ -1,7 +1,7 @@
 {
-  "_comment": "Fill on launch day. `vite build` refuses while any value is empty; `TOKEN_DRAFT=1` builds with visible [PLACEHOLDERS] for review only.",
-  "TICKER": "",
-  "CA": "",
+  "_comment": "Fill on launch day. `vite build` refuses while TICKER or CA is empty; other empty values show as \"Published after launch\"; `TOKEN_DRAFT=1` builds with visible [PLACEHOLDERS] for review only.",
+  "TICKER": "AKIT",
+  "CA": "0x5929BFCFdcFffcC8E388A2Bf15Cc6c74A6697777",
   "FLAP_URL": "",
   "LAUNCH_DATE": "",
   "SPLIT_VAULT": "",

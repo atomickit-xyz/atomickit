@@ -10,7 +10,8 @@ function tokenValues(): Plugin {
   const v: Record<string, string> = Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith("_")));
   const addr = /^0x[0-9a-fA-F]{40}$/;
   const problems: string[] = [];
-  for (const [k, x] of Object.entries(v)) if (!x) problems.push(`${k} is empty`);
+  // TICKER and CA are needed to publish; the rest show "Published after launch" until filled.
+  for (const k of ["TICKER", "CA"]) if (!v[k]) problems.push(`${k} is empty`);
   if (v.CA && !(addr.test(v.CA) && v.CA.endsWith("7777"))) problems.push("CA must be a 0x address ending in 7777");
   for (const k of ["SPLIT_VAULT", "BUILD_MULTISIG", "SECURITY_FUND"]) if (v[k] && !addr.test(v[k])) problems.push(`${k} must be a 0x address`);
   if (v.SALT_LOCK_TX && !/^0x[0-9a-fA-F]{64}$/.test(v.SALT_LOCK_TX)) problems.push("SALT_LOCK_TX must be a transaction hash");
@@ -32,7 +33,10 @@ function tokenValues(): Plugin {
       draft ||= c.command === "serve";
       if (problems.length && !draft) throw new Error(`token.config.json: ${problems.join("; ")}. Set TOKEN_DRAFT=1 to preview with placeholders.`);
     },
-    transformIndexHtml: (html) => html.replace(/\{\{([A-Z_]+)\}\}/g, (_, k: string) => v[k] || `[${k}]`),
+    transformIndexHtml: (html) =>
+      html
+        .replace(/<!--if:([A-Z_]+)-->([\s\S]*?)<!--else-->([\s\S]*?)<!--end-->/g, (_, k: string, yes: string, no: string) => (v[k] || draft ? yes : no))
+        .replace(/\{\{([A-Z_]+)\}\}/g, (_, k: string) => v[k] || `[${k}]`),
   };
 }
 

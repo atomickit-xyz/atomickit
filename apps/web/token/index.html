@@ -54,7 +54,7 @@
       <section class="band page-head token-head" aria-labelledby="page-title">
         <div class="wrap token-head-grid">
           <div>
-            <p class="kicker">Token · BNB Smart Chain · launched on Flap {{LAUNCH_DATE}}</p>
+            <p class="kicker">Token · BNB Smart Chain · <!--if:LAUNCH_DATE-->launched on Flap {{LAUNCH_DATE}}<!--else-->launched on Flap<!--end--></p>
             <h1 id="page-title">${{TICKER}}, AtomicKit’s community token</h1>
             <p class="page-lede">For people who use and follow AtomicKit. The software is MIT licensed and stays free and open source whether or not the token trades.</p>
             <nav class="page-jump" aria-label="On this page">
@@ -70,7 +70,7 @@
           <div class="ca-card">
             <p class="ca-label">Contract address</p>
             <div class="code-block-wrap"><pre><code id="token-ca">{{CA}}</code></pre><button type="button" class="copy-btn" data-copy="token-ca">Copy</button></div>
-            <p class="ca-links"><a href="https://bscscan.com/token/{{CA}}">BscScan</a><a href="{{FLAP_URL}}">Flap</a></p>
+            <p class="ca-links"><a href="https://bscscan.com/token/{{CA}}">BscScan</a><!--if:FLAP_URL--><a href="{{FLAP_URL}}">Flap</a><!--else--><!--end--></p>
             <p class="ca-note">Only trust this address, this site and <a href="https://x.com/atomickit_xyz">@atomickit_xyz</a>. It ends in 7777. We never DM first.</p>
           </div>
         </div>
@@ -100,7 +100,7 @@
                 <tr><td class="fact">Creator first buy</td><td>None</td><td>Nothing was bought before the public could trade.</td></tr>
                 <tr><td class="fact">Buy tax</td><td>3%</td><td>The same rate as sells.</td></tr>
                 <tr><td class="fact">Sell tax</td><td>3%</td><td>After Flap’s protocol rate, 2.7% of each trade funds the split below.</td></tr>
-                <tr><td class="fact">Tax ends</td><td>After 730 days ({{TAX_END}})</td><td>After that the token trades without a tax.</td></tr>
+                <tr><td class="fact">Tax ends</td><td>After 730 days<!--if:TAX_END--> ({{TAX_END}})<!--else--><!--end--></td><td>After that the token trades without a tax.</td></tr>
                 <tr><td class="fact">Minimum balance to share in the tax</td><td>10,000 tokens</td><td>0.001% of supply, the lowest Flap allows.</td></tr>
                 <tr><td class="fact">Anti-farmer window</td><td>3 days after launch</td><td>Keeps launch-day bots from farming the holders’ share.</td></tr>
                 <tr><td class="fact">Commission receiver</td><td>None</td><td>No third party takes a cut of the tax.</td></tr>
@@ -160,10 +160,10 @@
               <thead><tr><th scope="col">What</th><th scope="col">Address</th><th scope="col">Share</th></tr></thead>
               <tbody>
                 <tr><td class="fact">Token</td><td><a class="code-link" href="https://bscscan.com/token/{{CA}}">{{CA}}</a></td><td></td></tr>
-                <tr><td class="fact">SplitVault (build fund)</td><td><a class="code-link" href="https://bscscan.com/address/{{SPLIT_VAULT}}">{{SPLIT_VAULT}}</a></td><td>10% of the tax</td></tr>
-                <tr><td class="fact">Build multisig (2-of-3)</td><td><a class="code-link" href="https://bscscan.com/address/{{BUILD_MULTISIG}}">{{BUILD_MULTISIG}}</a></td><td>70% of the build fund</td></tr>
-                <tr><td class="fact">Security fund</td><td><a class="code-link" href="https://bscscan.com/address/{{SECURITY_FUND}}">{{SECURITY_FUND}}</a></td><td>30% of the build fund</td></tr>
-                <tr><td class="fact">Address salt lock</td><td><a class="code-link" href="https://bscscan.com/tx/{{SALT_LOCK_TX}}">{{SALT_LOCK_TX}}</a></td><td></td></tr>
+                <tr><td class="fact">SplitVault (build fund)</td><td><!--if:SPLIT_VAULT--><a class="code-link" href="https://bscscan.com/address/{{SPLIT_VAULT}}">{{SPLIT_VAULT}}</a><!--else--><span class="later">Published after launch</span><!--end--></td><td>10% of the tax</td></tr>
+                <tr><td class="fact">Build multisig (2-of-3)</td><td><!--if:BUILD_MULTISIG--><a class="code-link" href="https://bscscan.com/address/{{BUILD_MULTISIG}}">{{BUILD_MULTISIG}}</a><!--else--><span class="later">Published after launch</span><!--end--></td><td>70% of the build fund</td></tr>
+                <tr><td class="fact">Security fund</td><td><!--if:SECURITY_FUND--><a class="code-link" href="https://bscscan.com/address/{{SECURITY_FUND}}">{{SECURITY_FUND}}</a><!--else--><span class="later">Published after launch</span><!--end--></td><td>30% of the build fund</td></tr>
+                <tr><td class="fact">Address salt lock</td><td><!--if:SALT_LOCK_TX--><a class="code-link" href="https://bscscan.com/tx/{{SALT_LOCK_TX}}">{{SALT_LOCK_TX}}</a><!--else--><span class="later">Published after launch</span><!--end--></td><td></td></tr>
               </tbody>
             </table>
           </div>
