@@ -159,13 +159,14 @@ check("send / sim / keys / bundle validate their arguments", () => {
   assert(cli("keys").code === 1, "keys without args");
   assert(cli("bundle").code === 1, "bundle without file");
 });
-check("website (landing page and scanner) type-checks and builds", () => {
+check("website (landing, status and scanner pages) type-checks and builds", () => {
   run("pnpm", ["web:build"]);
   const dist = join(root, "apps/web/dist");
-  for (const f of ["index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
+  for (const f of ["index.html", "status/index.html", "scan/index.html"]) assert(existsSync(join(dist, f)), `missing ${f}`);
   const html = readFileSync(join(dist, "index.html"), "utf8");
   for (const s of ["Independent community project", "Devnet only, pre-1.0", 'href="./scan/"']) assert(html.includes(s), `landing page lost "${s}"`);
-  assert(!/Gateway bundle[^<]{0,40}atomic/i.test(html.replace("never calls a bundle atomic", "")), "landing page calls a Gateway bundle atomic");
+  const status = readFileSync(join(dist, "status/index.html"), "utf8");
+  for (const page of [html, status]) assert(!/Gateway bundle[^<]{0,40}atomic/i.test(page.replace("never calls a bundle atomic", "")), "a page calls a Gateway bundle atomic");
   const assets = run("ls", [join(dist, "assets")]);
   assert(/demo-[\w-]+\.svg/.test(assets), "demo recording not bundled");
 });

@@ -1,5 +1,5 @@
 name: site
-# Publishes apps/web to GitHub Pages: the landing page at / and the web scanner at /scan/. Until atomickit.xyz has
+# Publishes apps/web to GitHub Pages: the landing page at /, the status page at /status/ and the web scanner at /scan/. Until atomickit.xyz has
 # DNS (development plan 1.8c) and is set as the custom domain in Settings > Pages, the site is served at
 # https://atomickit-xyz.github.io/atomickit/. Runs on every push to main that touches the site or what it
 # shows (including apps/web/public/live.json from `pnpm live-demo --publish`), and by hand.
