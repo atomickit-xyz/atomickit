@@ -173,8 +173,14 @@ pub struct BundleTracking {
     pub expired: bool,
 }
 
+/// The hash the node reports for a signed raw tx. For 0x76 this is not `keccak256(raw)`: the node
+/// stores signatures with v = 27/28 (see [`crate::tx::canonical_batch_raw`]). Other types hash as sent.
 pub fn raw_tx_hash(raw: &[u8]) -> B256 {
-    keccak256(raw)
+    if raw.first() == Some(&crate::tx::TX_TYPE) {
+        crate::tx::batch_hash(raw)
+    } else {
+        keccak256(raw)
+    }
 }
 
 /// Poll receipts for a submitted bundle (default 65 s, every 1 s). Bundles expire after

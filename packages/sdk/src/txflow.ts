@@ -1,5 +1,6 @@
 import { keccak256, type Hex } from "viem";
 import { rpcCall, RpcError } from "./rpc.js";
+import { batchHash, TX_TYPE_0X76 } from "./tx0x76.js";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -100,7 +101,19 @@ export interface BundleTracking {
   expired: boolean;
 }
 
-export const rawTxHash = (raw: Hex): Hex => keccak256(raw);
+/**
+ * The hash the node reports for a signed raw tx. For 0x76 this is not keccak256(raw): the node
+ * stores signatures with v = 27/28 (see canonicalBatchRaw). Other types, and input that doesn't decode
+ * as 0x76, hash as sent.
+ */
+export function rawTxHash(raw: Hex): Hex {
+  if (!raw.toLowerCase().startsWith(TX_TYPE_0X76)) return keccak256(raw);
+  try {
+    return batchHash(raw);
+  } catch {
+    return keccak256(raw); // doesn't decode as 0x76: hash as sent
+  }
+}
 
 /**
  * Poll receipts for a submitted bundle and report per-tx outcomes. Bundles expire after

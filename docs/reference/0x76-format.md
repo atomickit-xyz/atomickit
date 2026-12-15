@@ -69,6 +69,20 @@ when the address it recovers from the account signature equals the one from the 
 hashes are right. Every other construction we tried recovered two different addresses (`insufficient fee-payer
 balance`). `atomickit codec-probe` repeats this check as the `self-sponsored` variant (`hash-confirmed`).
 
+## Transaction hash (confirmed Dec 15 on Devnet-3, with funds)
+
+```
+tx hash = keccak256(0x76 ‖ rlp(fields 0–12, signature))   with every plain 65-byte signature's v as 27/28
+```
+
+We sign with v = 0/1 (`r ‖ s ‖ yParity`). The node accepts that, but stores the sender signature (field 13)
+and the sponsor signature (field 10) with v = 27/28, and the hash `eth_sendRawTransaction` returns is keccak256
+of that stored form. So keccak256 of the bytes we sent is not the tx hash. `eth_getRawTransactionByHash` returns
+the stored form. Evidence: the two live-demo transactions (blocks 393617 and 393628); the bytes and hashes are in
+`rust/newl1/tests/fixtures/devnet3-0x76-hashes.json`. `rawTxHash` / `batchHash` (TS) and `raw_tx_hash` /
+`batch_hash` (Rust) compute the node's hash. Not confirmed: keychain-wrapped signatures and key-grant
+signatures, which are left as sent.
+
 ## Not confirmed yet
 
 | Item | Status | How to confirm |

@@ -100,7 +100,7 @@ async function prepare(raw, pending) {
   pending.balances.set(k(from), balOf(from) - need);
   if (k(payer) !== k(from)) pending.balances.set(k(payer), balOf(payer) - fee);
   for (const [to, v] of transfers) if (to) pending.balances.set(k(to), balOf(to) + v);
-  const hash = viem.keccak256(raw);
+  const hash = sdk.rawTxHash(raw); // like the node: 0x76 hashes with v = 27/28
   return { hash, from, payer, gas, price, type, to: transfers[0]?.[0] ?? null };
 }
 

@@ -367,7 +367,40 @@ pub fn parse_batch(raw: &[u8]) -> Result<BatchTx, Error> {
     })
 }
 
-/// Transaction hash: `keccak256(raw)`.
+/// A plain 65-byte `r || s || v` signature with v = 0/1, rewritten with v = 27/28. Anything else is unchanged.
+fn canonical_sig65(item: &mut Item) {
+    if let Item::Bytes(b) = item {
+        if b.len() == 65 && b[64] < 2 {
+            b[64] += 27;
+        }
+    }
+}
+
+/// The encoding the node keeps and hashes. Observed on Devnet-3 (Dec 15, 2026): the node accepts the
+/// sender and fee-payer signatures with v = 0/1 but stores them with v = 27/28, so the tx hash it
+/// returns is keccak256 of that form, not of the bytes we sent. Keychain-wrapped and key-grant
+/// signatures are left as they are: how the node stores those is not confirmed.
+pub fn canonical_batch_raw(raw: &[u8]) -> Result<Vec<u8>, Error> {
+    let (&ty, body) = raw.split_first().ok_or_else(|| Error::Decode("empty input".into()))?;
+    if ty != TX_TYPE {
+        return Err(Error::Decode(format!("not a 0x76 transaction (type byte 0x{ty:02x})")));
+    }
+    let mut f = match rlp::decode(body)? {
+        Item::List(f) => f,
+        Item::Bytes(_) => return Err(Error::Decode("expected a list".into())),
+    };
+    if f.len() != FIELD_COUNT {
+        return Err(Error::Decode(format!("expected {FIELD_COUNT} fields, got {}", f.len())));
+    }
+    canonical_sig65(&mut f[10]);
+    canonical_sig65(&mut f[13]);
+    let mut out = vec![TX_TYPE];
+    out.extend(rlp::encode(&Item::List(f)));
+    Ok(out)
+}
+
+/// The tx hash the node reports for a raw 0x76 transaction: keccak256 of its canonical encoding.
+/// Input that doesn't decode as 0x76 hashes as sent.
 pub fn batch_hash(raw: &[u8]) -> B256 {
-    keccak256(raw)
+    canonical_batch_raw(raw).map_or_else(|_| keccak256(raw), keccak256)
 }

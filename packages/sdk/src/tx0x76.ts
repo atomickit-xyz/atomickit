@@ -254,6 +254,29 @@ export function parseBatch(raw: Hex): BatchTx {
   };
 }
 
+/** A plain 65-byte r || s || v signature with v = 0/1, rewritten with v = 27/28. Anything else is returned unchanged. */
+function canonicalSig65(sig: unknown): unknown {
+  if (typeof sig !== "string" || sig.length !== 132) return sig;
+  const v = parseInt(sig.slice(130), 16);
+  return v === 0 || v === 1 ? `${sig.slice(0, 130)}${(v + 27).toString(16)}` : sig;
+}
+
+/**
+ * The encoding the node keeps and hashes. Observed on Devnet-3 (Dec 15, 2026): the node accepts the
+ * sender and fee-payer signatures with v = 0/1 but stores them with v = 27/28, so the tx hash it
+ * returns is keccak256 of that form, not of the bytes we sent. Keychain-wrapped and key-grant
+ * signatures are left as they are: how the node stores those is not confirmed.
+ */
+export function canonicalBatchRaw(raw: Hex): Hex {
+  if (!raw.toLowerCase().startsWith(TX_TYPE_0X76)) throw new Error("not a 0x76 transaction");
+  const f = fromRlp(`0x${raw.slice(4)}`) as unknown[];
+  if (f.length !== 14) throw new Error(`expected 14 fields, got ${f.length}`);
+  f[10] = canonicalSig65(f[10]);
+  f[13] = canonicalSig65(f[13]);
+  return concatHex([TX_TYPE_0X76, toRlp(f as never)]);
+}
+
+/** The tx hash the node reports for a raw 0x76 transaction: keccak256 of its canonical encoding. */
 export function batchHash(raw: Hex): Hex {
-  return keccak256(raw);
+  return keccak256(canonicalBatchRaw(raw));
 }

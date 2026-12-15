@@ -126,3 +126,29 @@ describe("PQ access key (candidate, unverified on chain)", () => {
     expect(SlhDsaShake128s.verify({ payload: batchAccessKeySignPayload(tx, B), publicKey: key.publicKey, signature: `0x${sig.slice(110)}` })).toBe(false);
   });
 });
+
+describe("0x76 tx hash matches the node (real Devnet-3 txs, Dec 15, 2026)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const fx = JSON.parse(readFileSync(new URL("../../../rust/newl1/tests/fixtures/devnet3-0x76-hashes.json", import.meta.url), "utf8")) as {
+    txs: { name: string; hash: Hex; nodeRaw: Hex; sentRaw: Hex; keccakOfSent: Hex }[];
+  };
+  const { rawTxHash, batchHash, canonicalBatchRaw } = await import("../src/index.js");
+  for (const t of fx.txs) {
+    it(`${t.name}: hashes the bytes we sent to the node's hash`, () => {
+      expect(keccak256(t.sentRaw)).toBe(t.keccakOfSent); // the old, wrong answer
+      expect(rawTxHash(t.sentRaw)).toBe(t.hash);
+      expect(batchHash(t.sentRaw)).toBe(t.hash);
+      expect(canonicalBatchRaw(t.sentRaw)).toBe(t.nodeRaw);
+      expect(rawTxHash(t.nodeRaw)).toBe(t.hash); // already canonical: unchanged
+    });
+  }
+  it("the batch we sent was signed by the demo account with v = 0/1", async () => {
+    const t = fx.txs.find((x) => x.name === "batch")!;
+    const tx = parseBatch(t.sentRaw);
+    expect(tx.signature!.slice(-2)).toBe("00");
+    expect(await recoverAddress({ hash: batchSignPayload(tx), signature: tx.signature! })).toBe("0x91c5f26650dAa54534224c92c23ab19eB8dB778C");
+  });
+  it("other tx types, and input that isn't 0x76, hash as sent", () => {
+    for (const raw of ["0x02f86c", "0x01", "0x76c0"] as Hex[]) expect(rawTxHash(raw)).toBe(keccak256(raw));
+  });
+});
