@@ -172,7 +172,7 @@ function tick() {
   }
   const ms = DEVNET3 - Date.now();
   if (ms <= 0) {
-    countdown.textContent = "Devnet-3 is live · demo running";
+    countdown.textContent = "Devnet-3 is live";
     return;
   }
   const h = Math.floor(ms / 3_600_000);

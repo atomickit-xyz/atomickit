@@ -28,8 +28,8 @@ export function classifyProbe(variant: ProbeVariant, sender: Hex, msg: string, s
   if (FUNDS_RE.test(msg)) return r("decoded", "Node decoded the tx and checked the sender's balance.");
   if (KEY_INACTIVE_RE.test(msg)) return r("decoded", "Node decoded the keychain signature and looked up the access key (expected: the key is not registered).");
   if (/shape is not executable/i.test(msg))
-    return r("not-supported", "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents.");
-  if (/invalid NewL1 signature/i.test(msg)) return r("signature-rejected", "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).");
+    return r("not-supported", "Node rejects this transaction shape before checking signatures. Devnet-2 and Devnet-3 refuse every inline key grant this way, whatever its contents.");
+  if (/invalid NewL1 signature/i.test(msg)) return r("signature-rejected", "Node parsed the tx but does not accept this signature encoding (expected while New L1's post-quantum format is unpublished).");
   if (FORMAT_RE.test(msg)) return r("format-rejected", "Node could not decode the tx: the 0x76 layout changed. Re-run packages/sdk/scripts/discover-0x76.mjs.");
   if (SIG_RE.test(msg)) return r("signature-rejected", "Node decoded the tx but rejected the signature or key authorization.");
   return r("unknown", "Unrecognized response. Read nodeMessage and update the classifier.");

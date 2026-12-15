@@ -4,7 +4,7 @@
 
 **Independent** TypeScript SDK, CLI and post-quantum readiness scanner for BNB Chain **New L1**, with a Rust port.
 Website: [atomickit.xyz](https://atomickit.xyz) · X: [@atomickit_xyz](https://x.com/atomickit_xyz)
-Built for Devnet-3 (starts Dec 14, 2026 02:00 UTC / Dec 13, 6:00 PM PT). Not affiliated with or endorsed by BNB Chain.
+Built for Devnet-3 (live since Dec 14, 2026; chain ID 1105, RPC https://newl1-devnet-rpc.bnbchain.org/). Not affiliated with or endorsed by BNB Chain.
 
 > **Pre-1.0, devnet only.** Do not use keys that control real value. Parts of New L1 are unpublished; this SDK labels every assumption and refuses to sign when it can't verify the network.
 
@@ -52,7 +52,7 @@ node packages/cli/dist/index.js codec-probe --rpc <rpc url>
 
 # Probe a network before you sign anything
 node packages/cli/dist/index.js doctor --profile bsc-testnet
-node packages/cli/dist/index.js doctor --profile newl1-devnet-3 --rpc <devnet-3 rpc url>
+node packages/cli/dist/index.js doctor --profile newl1-devnet-3
 
 # Scan a codebase for post-quantum blockers (text, json or sarif)
 node packages/cli/dist/index.js scan examples
@@ -60,8 +60,8 @@ node packages/cli/dist/index.js scan ./contracts --format sarif --out pq.sarif -
 
 # Keys (encrypted keystore; password from NEWL1_PASSWORD or a prompt) and a 0x76 batch
 node packages/cli/dist/index.js keygen --out me.keystore.json
-node packages/cli/dist/index.js sim  --profile newl1-devnet-3 --rpc <url> --from 0x… --call 0xTo:0:0xdata --call 0xTo2
-node packages/cli/dist/index.js send --profile newl1-devnet-3 --rpc <url> --key me.keystore.json --call 0xTo --call 0xTo2 --wait
+node packages/cli/dist/index.js sim  --profile newl1-devnet-3 --from 0x… --call 0xTo:0:0xdata --call 0xTo2
+node packages/cli/dist/index.js send --profile newl1-devnet-3 --key me.keystore.json --call 0xTo --call 0xTo2 --wait
 
 # Is everything still compatible after a devnet reset?
 pnpm compat --rpc <url>
@@ -72,9 +72,9 @@ pnpm live-demo --rpc <url> --gateway <url> --explorer <url>
 ```
 
 ```ts
-import { createNewL1Client, networks, mldsa44Signer, withOverrides } from "@atomickit/newl1-sdk";
+import { createNewL1Client, networks, mldsa44Signer } from "@atomickit/newl1-sdk";
 
-const profile = withOverrides(networks.newl1Devnet3, { chainId: 0 /* day-one value */, rpcUrls: ["https://..."] });
+const profile = networks.newl1Devnet3; // chain ID, RPC and genesis pinned on Dec 14
 const client = await createNewL1Client({ profile, signer: mldsa44Signer(seed) });
 
 const report = await client.doctor();           // chain ID, client, genesis, newl1_* methods, Gateway
@@ -107,14 +107,14 @@ The SDK never reports a Gateway bundle as atomic.
 
 | Feature | Status |
 | --- | --- |
-| Network profiles + `doctor` | Works (Devnet-3 values pending) |
+| Network profiles + `doctor` | Works (Devnet-3 values pinned Dec 14) |
 | PQ readiness scanner | Works (heuristic, advisory); CLI and web page |
 | ML-DSA-44 / SLH-DSA keys and signatures | Works (BEP-736 sizes) |
-| Gateway `newl1_sendBundle` | Experimental (docs PR #983, unmerged) |
-| `0x76` codec, incl. sponsored | **Layout and signing hashes confirmed on Devnet-2** (our own codec, found by probing the node; see docs/reference/0x76-format.md). Execution not yet seen (needs funds) |
+| Gateway `newl1_sendBundle` | Experimental (docs PR #983, unmerged). Devnet-3 answers `Method not found` (Dec 14) |
+| `0x76` codec, incl. sponsored | **Layout and signing hashes confirmed on Devnet-2 and Devnet-3** (our own codec, found by probing the node; see docs/reference/0x76-format.md). Execution not yet seen (needs funds) |
 | viem extension, nonce manager, retry, bundle tracking | Works (unit-tested with a mock node) |
-| Inline key authorization | Not supported on Devnet-2 (rejected before signature checks); retest on Devnet-3 with `codec-probe` |
-| New L1 native PQ signing | **Candidate** (SLH-DSA access key on your existing address); test with `atomickit codec-probe` on Devnet-3 |
+| Inline key authorization | Not supported on Devnet-2 or Devnet-3 (rejected before signature checks) |
+| New L1 native PQ signing | **Candidate** (SLH-DSA access key on your existing address); rejected by Devnet-2 and Devnet-3, as expected (`atomickit codec-probe`) |
 | BSC ERC-4337 PQ account helper | Works offline, compatible with BNB's demo; live once BEP-736 is active ([notes](docs/reference/bsc-pq-accounts.md)) |
 | Rust port (`rust/`) | Works: every CLI command except `scan`, checked byte-for-byte against the TypeScript CLI in `pnpm smoke` |
 | ML-DSA-44 correctness | Byte-identical to an independent implementation (`pnpm kat`) |

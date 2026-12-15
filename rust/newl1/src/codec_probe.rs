@@ -76,12 +76,12 @@ pub fn classify_probe(variant: &str, sender: Address, msg: &str, sent: bool) -> 
         );
     }
     if m.contains("shape is not executable") {
-        return r(ProbeVerdict::NotSupported, "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents.");
+        return r(ProbeVerdict::NotSupported, "Node rejects this transaction shape before checking signatures. Devnet-2 and Devnet-3 refuse every inline key grant this way, whatever its contents.");
     }
     if m.contains("invalid newl1 signature") {
         return r(
             ProbeVerdict::SignatureRejected,
-            "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2).",
+            "Node parsed the tx but does not accept this signature encoding (expected while New L1's post-quantum format is unpublished).",
         );
     }
     if any(&m, &["decode", "rlp", "unexpected", "input too short", "overflow", "trailing", "unsupported", "malformed"])

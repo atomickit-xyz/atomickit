@@ -57,7 +57,7 @@
         "verdict": "not-supported",
         "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
         "nodeMessage": "-32000: AA shape is not executable (self-sponsorship, invalid inline authorization binding, keychain-signed CREATE, or unsupported form)",
-        "explanation": "Node rejects this transaction shape before checking signatures. On Devnet-2 every inline key grant gets this, whatever its contents."
+        "explanation": "Node rejects this transaction shape before checking signatures. Devnet-2 and Devnet-3 refuse every inline key grant this way, whatever its contents."
       }
     },
     {
@@ -69,7 +69,7 @@
         "verdict": "signature-rejected",
         "sender": "0x19E7E376E7C213B7E7e7e46cc70A5dD086DAff2A",
         "nodeMessage": "-32000: invalid NewL1 signature kind",
-        "explanation": "Node parsed the tx but does not accept this signature encoding (expected for PQ on Devnet-2)."
+        "explanation": "Node parsed the tx but does not accept this signature encoding (expected while New L1's post-quantum format is unpublished)."
       }
     },
     {

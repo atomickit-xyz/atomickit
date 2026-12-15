@@ -4,6 +4,9 @@
 
 - Devnet-3 profile filled from the live network (Dec 14): chain ID 1105 (unchanged from Devnet-2), RPC and WebSocket, Gateway at the RPC address, genesis `0xe7bcb9be…f5b5`. Day-one report in `docs/compat/day-one-newl1-devnet-3-2026-12-14/`: our 0x76 codec is compatible; `newl1_sendBundle` and `newl1_subscribe` answer "Method not found".
 - `pnpm live-demo`: says to bridge tBNB from BSC Testnet (New L1 has no faucet); `--rehearsal` lets `--chain-id` replace the profile's pinned chain ID and genesis, so rehearsals on the mock node keep working now that Devnet-3 is pinned.
+- Website, README and `docs/reference/status.md` updated for Devnet-3: the hero card shows the day-one check (newl1/v0.1.3, 4 of 8 facts confirmed), the live demo says it waits on bridged funds and that Gateway bundles can't pass yet, and a Devnet-3 field note links the day-one report.
+- Web scanner: the New L1 network option is now Devnet-3 (same RPC address; old `#network=newl1-devnet-2` links still open it).
+- `codec-probe` (TypeScript and Rust): explanations no longer say "Devnet-2" when run on another network.
 
 ## 0.0.1 (2026-12-12)
 

@@ -4,7 +4,7 @@ import { RULES } from "../../../packages/scanner/src/rules.ts";
 import { buildReport, toSarif, type Finding, type ScanReport } from "../../../packages/scanner/src/report.ts";
 import exampleSource from "../../../examples/contracts/LegacyVault.sol?raw";
 
-type NetworkId = "bsc" | "bsc-testnet" | "newl1-devnet-2" | "custom";
+type NetworkId = "bsc" | "bsc-testnet" | "newl1-devnet-3" | "custom";
 interface Network {
   name: string;
   rpc: string;
@@ -16,7 +16,7 @@ interface Network {
 const NETWORKS: Record<Exclude<NetworkId, "custom">, Network> = {
   bsc: { name: "BNB Smart Chain", rpc: "https://bsc-dataseed.bnbchain.org", chainId: 56, newl1: false, explorer: "https://bscscan.com/address/" },
   "bsc-testnet": { name: "BSC Testnet", rpc: "https://data-seed-prebsc-1-s1.bnbchain.org:8545", chainId: 97, newl1: false, explorer: "https://testnet.bscscan.com/address/" },
-  "newl1-devnet-2": { name: "New L1 Devnet-2", rpc: "https://newl1-devnet-rpc.bnbchain.org/", chainId: 1105, newl1: true },
+  "newl1-devnet-3": { name: "New L1 Devnet-3", rpc: "https://newl1-devnet-rpc.bnbchain.org/", chainId: 1105, newl1: true },
 };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -69,7 +69,7 @@ async function rpcCall<T>(url: string, method: string, params: unknown[]): Promi
     throw new RpcProblem(
       ctrl.signal.aborted
         ? `${host} did not answer within 15 seconds. Try again, or pick another RPC URL.`
-        : `The browser could not reach ${host}. The node may not accept requests from web pages (New L1 Devnet-2 does not). Use the CLI instead: atomickit scan --address <address> --rpc ${url}`,
+        : `The browser could not reach ${host}. The node may not accept requests from web pages (New L1 Devnet-3 does not). Use the CLI instead: atomickit scan --address <address> --rpc ${url}`,
     );
   } finally {
     clearTimeout(timer);
@@ -231,7 +231,8 @@ $("load-example").addEventListener("click", () => {
 function fromHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   const a = p.get("address");
-  const n = p.get("network");
+  // Devnet-2 links still open: Devnet-3 replaced it at the same RPC address.
+  const n = p.get("network") === "newl1-devnet-2" ? "newl1-devnet-3" : p.get("network");
   if (n && [...network.options].some((o) => o.value === n)) network.value = n;
   if (p.get("rpc")) rpc.value = p.get("rpc")!;
   syncNetworkFields();

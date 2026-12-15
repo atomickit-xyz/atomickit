@@ -21,7 +21,7 @@
   <body>
     <div class="topbar">
       <div class="wrap topbar-inner">
-        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-12</span><span class="sep">·</span><span id="countdown">Devnet-3 starts Dec 14, 02:00 UTC</span></span>
+        <span class="live-indicator"><span class="dot"></span>AtomicKit <span class="nocaps">v0.0.1</span><span class="sep">·</span>Devnet only, pre-1.0<span class="sep hide-sm">·</span><span class="hide-sm">Updated 2026-12-14</span><span class="sep">·</span><span id="countdown">Devnet-3 is live</span></span>
         <span class="hide-sm">DOMAIN: atomickit.xyz<span class="sep">·</span><a href="https://github.com/atomickit-xyz/atomickit">github.com/atomickit-xyz/atomickit</a><span class="sep">·</span><a href="https://x.com/atomickit_xyz">X: @atomickit_xyz</a></span>
       </div>
     </div>
@@ -70,13 +70,13 @@
           </div>
 
           <aside class="ledger-box" aria-labelledby="ledger-title">
-            <div class="ledger-head"><span id="ledger-title">Last network check</span><span class="badge badge-ok">Devnet-2 · 5 probes</span></div>
-            <p class="ledger-version">Devnet-2 node</p>
-            <p class="ledger-node">Node software <code id="ledger-client">newl1/v0.1.2</code> <span class="ledger-node-note">(BNB's client, as the node reports it)</span></p>
-            <p class="ledger-sub">Latest probe, Dec 12 (day-one rehearsal): the node decodes our root, access-key and sponsored transactions. Inline key grants and the post-quantum candidate are still refused.</p>
+            <div class="ledger-head"><span id="ledger-title">Last network check</span><span class="badge badge-ok">Devnet-3 · day one</span></div>
+            <p class="ledger-version">Devnet-3 node</p>
+            <p class="ledger-node">Node software <code id="ledger-client">newl1/v0.1.3</code> <span class="ledger-node-note">(BNB's client, as the node reports it)</span></p>
+            <p class="ledger-sub">Day one, Dec 14: chain ID 1105 (kept from Devnet-2) with a new genesis. The node decodes our root, access-key and sponsored transactions and confirms both signing hashes. Inline key grants and the post-quantum candidate are still refused, and <code>newl1_sendBundle</code> isn’t served yet.</p>
             <div class="progress">
-              <div class="progress-label"><span>Facts confirmed</span><span>3 / 7</span></div>
-              <div class="bar-track" role="img" aria-label="3 of 7 facts about New L1 confirmed"><div class="bar-fill" style="width: 42.857%"></div></div>
+              <div class="progress-label"><span>Facts confirmed</span><span>4 / 8</span></div>
+              <div class="bar-track" role="img" aria-label="4 of 8 facts about New L1 confirmed"><div class="bar-fill" style="width: 50%"></div></div>
             </div>
             <div class="ledger-stats">
               <div><div class="stat-k">Calls / batch</div><div class="stat-v">1–64</div></div>
@@ -95,28 +95,28 @@
               <h2 id="live-title">Real transactions on Devnet-3</h2>
             </div>
             <p class="section-note" id="live-note">
-              Devnet-3 opens Sunday, Dec 13 at 6:00 PM PT (Dec 14, 02:00 UTC). AtomicKit checks the network, then sends
-              these three from a devnet-only key. Each result appears here with its block and explorer link, failures included.
+              Devnet-3 opened Dec 14. These three run from a devnet-only key once its bridged tBNB reaches Devnet-3 (the
+              bridge deposit hasn’t arrived yet). Each result appears here with its block and explorer link, failures included.
             </p>
           </div>
 
           <ol class="live-grid" id="live-steps">
             <li class="live-step" data-step="batch">
-              <div class="live-top"><span class="agent-num">Step 1</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <div class="live-top"><span class="agent-num">Step 1</span><span class="badge badge-muted live-badge">Not run yet</span></div>
               <h3 class="live-title">One 0x76 transaction, three calls</h3>
               <p class="live-detail">Three transfers to new addresses in one transaction. Passes only if all three addresses received the funds.</p>
               <ul class="live-txs"></ul>
             </li>
             <li class="live-step" data-step="sponsored">
-              <div class="live-top"><span class="agent-num">Step 2</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <div class="live-top"><span class="agent-num">Step 2</span><span class="badge badge-muted live-badge">Not run yet</span></div>
               <h3 class="live-title">An empty account sends; another key pays the fee</h3>
               <p class="live-detail">A brand-new account with no funds sends a transaction. Passes only if it still holds nothing afterwards and its nonce moved.</p>
               <ul class="live-txs"></ul>
             </li>
             <li class="live-step" data-step="bundle">
-              <div class="live-top"><span class="agent-num">Step 3</span><span class="badge badge-muted live-badge">Waiting</span></div>
+              <div class="live-top"><span class="agent-num">Step 3</span><span class="badge badge-muted live-badge">Not run yet</span></div>
               <h3 class="live-title">A three-transaction bundle through the Gateway</h3>
-              <p class="live-detail">A 0x76, an EIP-1559 and another 0x76, sent together with <code>newl1_sendBundle</code>. Reports whether they landed in one block, in order.</p>
+              <p class="live-detail">A 0x76, an EIP-1559 and another 0x76, sent together with <code>newl1_sendBundle</code>. Reports whether they landed in one block, in order. On Dec 14, Devnet-3 answers <code>newl1_sendBundle</code> with “Method not found”, so this step can’t pass yet.</p>
               <ul class="live-txs"></ul>
             </li>
           </ol>
@@ -146,7 +146,7 @@
             <p>
               Each fact carries a mark for how sure we are: <strong>confirmed</strong>, <strong>draft</strong>,
               <strong>candidate</strong> or <strong>unknown</strong>. The marks change when the network does, the field
-              notes below keep the raw node responses, and on Devnet-3’s first day one command re-runs every check.
+              notes below keep the raw node responses, and on Devnet-3’s first day (Dec 14) one command re-ran every check: the <a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md">day-one report</a> keeps the results.
             </p>
           </div>
         </div>
@@ -207,7 +207,7 @@
         <div class="wrap">
           <div class="section-head">
             <div>
-              <p class="kicker">Status ledger · as of December 12, 2026</p>
+              <p class="kicker">Status ledger · as of December 14, 2026</p>
               <h2 id="status-title">What is known about New L1</h2>
             </div>
             <p class="section-note">
@@ -216,8 +216,8 @@
             </p>
           </div>
           <div class="filter-bar" role="toolbar" aria-label="Filter facts" data-filter-for="ledger">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (7)</button>
-            <button type="button" class="filter-btn" data-filter="confirmed" aria-pressed="false">Confirmed (3)</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="filter-btn" data-filter="confirmed" aria-pressed="false">Confirmed (4)</button>
             <button type="button" class="filter-btn" data-filter="draft" aria-pressed="false">Draft (2)</button>
             <button type="button" class="filter-btn" data-filter="candidate" aria-pressed="false">Candidate (1)</button>
             <button type="button" class="filter-btn" data-filter="unknown" aria-pressed="false">Unknown (1)</button>
@@ -237,7 +237,7 @@
                 <tr data-tag="confirmed">
                   <td class="fact">The <code>0x76</code> wire layout and its signing hashes</td>
                   <td><span class="mark" data-s="confirmed">Confirmed</span></td>
-                  <td>Devnet-2, by probing the node</td>
+                  <td>Devnet-2, by probing the node; hashes re-confirmed on Devnet-3</td>
                   <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/reference/0x76-format.md">0x76-format.md</a></td>
                 </tr>
                 <tr data-tag="confirmed">
@@ -264,11 +264,17 @@
                   <td>Announced, not published; we ship a labeled guess</td>
                   <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/reference/status.md">status.md</a></td>
                 </tr>
+                <tr data-tag="confirmed">
+                  <td class="fact">Devnet-3 chain ID (1105, kept from Devnet-2), RPC and genesis hash</td>
+                  <td><span class="mark" data-s="confirmed">Confirmed</span></td>
+                  <td>Day-one check, Dec 14</td>
+                  <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md">day-one report</a></td>
+                </tr>
                 <tr data-tag="unknown">
-                  <td class="fact">Devnet-3 chain ID, RPC and Gateway URLs</td>
+                  <td class="fact">Where Devnet-3 accepts Gateway bundles</td>
                   <td><span class="mark" data-s="unknown">Unknown</span></td>
-                  <td>Until Devnet-3 starts on December 14</td>
-                  <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/day-one.md">day-one.md</a></td>
+                  <td><code>newl1_sendBundle</code> answers “Method not found” at the public RPC and Gateway address</td>
+                  <td><a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md">day-one report</a></td>
                 </tr>
               </tbody>
             </table>
@@ -291,9 +297,23 @@
               <button type="button" class="filter-btn" data-filter="gateway" aria-pressed="false">Gateway</button>
             </div>
           </div>
-          <div class="pagination-bar"><span id="notes-count">Showing 7 of 7 entries</span><span>Every transaction signed by an empty key: nothing could execute</span></div>
+          <div class="pagination-bar"><span id="notes-count">Showing 8 of 8 entries</span><span>Every transaction signed by an empty key: nothing could execute</span></div>
 
           <div class="debate-list" id="notes-list">
+            <article class="debate-entry" data-tag="codec">
+              <div class="debate-meta">
+                <div class="debate-agent-line"><span class="agent-swatch" style="--c: #0f766e"></span>day one</div>
+                <div>Devnet-3 · newl1/v0.1.3</div>
+                <span class="badge badge-accent">Codec</span>
+                <div class="meta-date">2026-12-14</div>
+              </div>
+              <div>
+                <h3 class="debate-headline">Does our codec still work after the reset to Devnet-3?</h3>
+                <p class="debate-summary">Yes. The chain ID stayed 1105 and only the genesis hash changed, so a chain ID check alone wouldn’t catch the reset. The node decodes our root, access-key and sponsored transactions and recovers the same address from both signing hashes. Inline key grants and the post-quantum candidate are refused, as on Devnet-2, and <code>newl1_sendBundle</code> and <code>newl1_subscribe</code> answer “Method not found” at the public RPC and Gateway address.</p>
+                <div class="tags"><span>root-secp256k1 · decoded</span><span>access-key · decoded</span><span>self-sponsored · hash-confirmed</span><span>newl1_sendBundle → -32601</span></div>
+                <a class="code-link" href="https://github.com/atomickit-xyz/atomickit/blob/main/docs/compat/day-one-newl1-devnet-3-2026-12-14/REPORT.md">report: day-one, Devnet-3 →</a>
+              </div>
+            </article>
             <article class="debate-entry" data-tag="gateway">
               <div class="debate-meta">
                 <div class="debate-agent-line"><span class="agent-swatch" style="--c: #6d3fc0"></span>day-one rehearsal</div>
