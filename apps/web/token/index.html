@@ -98,8 +98,8 @@
                 <tr><td class="fact">Supply</td><td>1,000,000,000</td><td>Fixed by Flap; nobody can mint more.</td></tr>
                 <tr><td class="fact">Team or insider allocation</td><td>0%</td><td>No presale, no airdrop to insiders. Flap’s curve sells 800M to the public and puts the rest in the pool at graduation.</td></tr>
                 <tr><td class="fact">Creator first buy</td><td>None</td><td>Nothing was bought before the public could trade.</td></tr>
-                <tr><td class="fact">Buy tax</td><td>1%</td><td>The lowest rate Flap allows.</td></tr>
-                <tr><td class="fact">Sell tax</td><td>3%</td><td>A modest exit cost; it funds the split below.</td></tr>
+                <tr><td class="fact">Buy tax</td><td>3%</td><td>The same rate as sells.</td></tr>
+                <tr><td class="fact">Sell tax</td><td>3%</td><td>After Flap’s protocol rate, 2.7% of each trade funds the split below.</td></tr>
                 <tr><td class="fact">Tax ends</td><td>After 730 days ({{TAX_END}})</td><td>After that the token trades without a tax.</td></tr>
                 <tr><td class="fact">Minimum balance to share in the tax</td><td>10,000 tokens</td><td>0.001% of supply, the lowest Flap allows.</td></tr>
                 <tr><td class="fact">Anti-farmer window</td><td>3 days after launch</td><td>Keeps launch-day bots from farming the holders’ share.</td></tr>
@@ -117,7 +117,7 @@
               <p class="kicker">Where the tax goes</p>
               <h2 id="split-title">60% of the tax goes back to holders</h2>
             </div>
-            <p class="section-note">Shares of the tax after Flap’s protocol fee. Holders are paid in BNB, not in the token.</p>
+            <p class="section-note">Shares of what’s left of the 3% tax after Flap’s protocol rate: 2.7% of each trade, as Flap shows it. Holders are paid in BNB, not in the token.</p>
           </div>
           <div class="bk bk-plain split-bk">
             <div class="split-bar" role="img" aria-label="Tax split: 60% shared with holders in BNB, 20% to liquidity, 10% burned, 10% to the build fund">
@@ -140,8 +140,8 @@
             <h2 id="flap-title">Flap’s own fees, which we don’t control</h2>
           </div>
           <div class="manifesto-copy">
-            <p>While the token is on Flap’s bonding curve, Flap charges a <strong>1% curve fee</strong>. The token graduates to a PancakeSwap V2 pool once 80% of the supply has sold.</p>
-            <p>On tax tokens Flap also takes a <strong>protocol rate of up to 0.3% of trade volume</strong>. Whether it comes out of the tax or is charged on top isn’t stated in Flap’s docs; see below.</p>
+            <p>While the token is on Flap’s bonding curve, Flap adds a <strong>1% curve fee</strong>, so a trade costs 4% in total: the 3% tax plus 1%. The token graduates to a PancakeSwap V2 pool once 80% of the supply has sold, and the curve fee stops.</p>
+            <p>On tax tokens Flap also takes a <strong>protocol rate of up to 0.3% of trade volume</strong>. Flap’s launch screen shows it taken out of the 3% tax, leaving 2.7% of each trade for the split. We’ll confirm the exact rate in Flap’s protocol contract; see below.</p>
           </div>
         </div>
       </section>
@@ -202,7 +202,7 @@
             <table class="data-table">
               <thead><tr><th scope="col">Question</th><th scope="col">Mark</th><th scope="col">Where we’ll check</th></tr></thead>
               <tbody>
-                <tr><td class="fact">Flap’s exact protocol rate for this token, and whether it comes out of the tax</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>Flap’s protocol contract</td></tr>
+                <tr><td class="fact">Flap’s exact protocol rate for this token (its launch screen shows 0.3%, out of the tax)</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>Flap’s protocol contract</td></tr>
                 <tr><td class="fact">Who earns nothing during the 3-day anti-farmer window</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The token’s verified source on BscScan</td></tr>
                 <tr><td class="fact">Whether the burn share burns tokens or BNB, and when</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The token’s verified source</td></tr>
                 <tr><td class="fact">That the pool’s LP tokens are at the dead address after graduation</td><td><span class="mark" data-s="unknown">Unknown</span></td><td>The PancakeSwap pool on BscScan</td></tr>
